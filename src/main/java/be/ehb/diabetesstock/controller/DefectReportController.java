@@ -1,12 +1,10 @@
 
 package be.ehb.diabetesstock.controller;
 
+import be.ehb.diabetesstock.dto.DefectReportResponse;
 import be.ehb.diabetesstock.entity.DefectReport;
 import be.ehb.diabetesstock.services.DefectReportService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -20,11 +18,27 @@ public class DefectReportController {
         this.defectReportService = defectReportService;
     }
 
-    // Alle defectmeldingen van een patiënt ophalen
     @GetMapping("/patient/{patientId}")
-    public List<DefectReport> getDefectReportsByPatientId(
+    public List<DefectReportResponse> getDefectReportsByPatientId(
             @PathVariable Integer patientId) {
 
-        return defectReportService.findByPatientId(patientId);
+        List<DefectReport> reports =
+                defectReportService.findByPatientId(patientId);
+
+        return reports.stream()
+                .map(report -> new DefectReportResponse(
+                        report.getId(),
+                        report.getPatient().getId(),
+                        report.getPatient().getNaam(),
+                        report.getMaterial().getId(),
+                        report.getMaterial().getNaam(),
+                        report.getSerienummer(),
+                        report.getInstallatiedatum(),
+                        report.getDefectdatum(),
+                        report.getReden(),
+                        report.getStatus(),
+                        report.getOpmerking()
+                ))
+                .toList();
     }
 }
