@@ -1,6 +1,7 @@
 
 package be.ehb.diabetesstock.controller;
 
+import be.ehb.diabetesstock.dto.AppointmentResponse;
 import be.ehb.diabetesstock.entity.Appointment;
 import be.ehb.diabetesstock.services.AppointmentService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,9 +23,23 @@ public class AppointmentController {
 
     // Alle afspraken van een gebruiker ophalen
     @GetMapping("/user/{userId}")
-    public List<Appointment> getAppointmentsByUserId(
+    public List<AppointmentResponse> getAppointmentsByUserId(
             @PathVariable Integer userId) {
 
-        return appointmentService.findByUserId(userId);
+        List<Appointment> appointments =
+                appointmentService.findByUserId(userId);
+
+        return appointments.stream()
+                .map(appointment -> new AppointmentResponse(
+                        appointment.getId(),
+                        appointment.getType(),
+                        appointment.getDatum(),
+                        appointment.getStatus(),
+                        appointment.getOpmerking(),
+                        appointment.getUser().getId(),
+                        appointment.getUser().getNaam()
+                ))
+                .toList();
     }
 }
+
