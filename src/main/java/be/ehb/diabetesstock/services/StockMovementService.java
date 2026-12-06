@@ -1,8 +1,10 @@
+
 package be.ehb.diabetesstock.services;
 
 import be.ehb.diabetesstock.entity.StockMovement;
 import be.ehb.diabetesstock.repository.StockMovementRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -12,7 +14,8 @@ public class StockMovementService {
 
     private final StockMovementRepository stockMovementRepository;
 
-    public StockMovementService(StockMovementRepository stockMovementRepository) {
+    public StockMovementService(
+            StockMovementRepository stockMovementRepository) {
         this.stockMovementRepository = stockMovementRepository;
     }
 
@@ -40,6 +43,7 @@ public class StockMovementService {
         return stockMovementRepository.findByNaarUserId(userId);
     }
 
+    @Transactional
     public StockMovement save(StockMovement stockMovement) {
         return stockMovementRepository.save(stockMovement);
     }
