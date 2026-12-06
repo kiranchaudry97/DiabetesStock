@@ -1,6 +1,7 @@
 
 package be.ehb.diabetesstock.controller;
 
+import be.ehb.diabetesstock.dto.StockResponse;
 import be.ehb.diabetesstock.entity.Stock;
 import be.ehb.diabetesstock.services.StockService;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,9 +23,20 @@ public class StockController {
 
     // De voorraad van een gebruiker ophalen
     @GetMapping("/user/{userId}")
-    public List<Stock> getStocksByUserId(
+    public List<StockResponse> getStocksByUserId(
             @PathVariable Integer userId) {
 
-        return stockService.findByUserId(userId);
+        List<Stock> stocks = stockService.findByUserId(userId);
+
+        return stocks.stream()
+                .map(stock -> new StockResponse(
+                        stock.getId(),
+                        stock.getAantal(),
+                        stock.getMaterial().getId(),
+                        stock.getMaterial().getNaam(),
+                        stock.getMaterial().getAantalPerVerpakking(),
+                        stock.getMaterial().getGebruiksduurDagen()
+                ))
+                .toList();
     }
 }
