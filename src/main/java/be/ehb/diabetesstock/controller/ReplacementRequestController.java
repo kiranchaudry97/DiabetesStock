@@ -1,12 +1,10 @@
 
 package be.ehb.diabetesstock.controller;
 
+import be.ehb.diabetesstock.dto.ReplacementRequestResponse;
 import be.ehb.diabetesstock.entity.ReplacementRequest;
 import be.ehb.diabetesstock.services.ReplacementRequestService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,19 +19,63 @@ public class ReplacementRequestController {
         this.replacementRequestService = replacementRequestService;
     }
 
-    // Alle vervangingsaanvragen van een patiënt ophalen
     @GetMapping("/patient/{patientId}")
-    public List<ReplacementRequest> getRequestsByPatientId(
+    public List<ReplacementRequestResponse> getRequestsByPatientId(
             @PathVariable Integer patientId) {
 
-        return replacementRequestService.findByPatientId(patientId);
+        List<ReplacementRequest> requests =
+                replacementRequestService.findByPatientId(patientId);
+
+        return requests.stream()
+                .map(request -> new ReplacementRequestResponse(
+                        request.getId(),
+                        request.getDefectReport().getId(),
+                        request.getDefectReport().getSerienummer(),
+                        request.getDefectReport().getReden(),
+                        request.getDefectReport().getStatus(),
+                        request.getAppointment() != null
+                                ? request.getAppointment().getId() : null,
+                        request.getAppointment() != null
+                                ? request.getAppointment().getDatum() : null,
+                        request.getAppointment() != null
+                                ? request.getAppointment().getStatus() : null,
+                        request.getBehandelaar().getId(),
+                        request.getBehandelaar().getNaam(),
+                        request.getAantal(),
+                        request.getStatus(),
+                        request.getAanvraagdatum(),
+                        request.getOpmerking()
+                ))
+                .toList();
     }
 
-    // Alle vervangingsaanvragen van een zorgverlener ophalen
     @GetMapping("/caregiver/{caregiverId}")
-    public List<ReplacementRequest> getRequestsByCaregiverId(
+    public List<ReplacementRequestResponse> getRequestsByCaregiverId(
             @PathVariable Integer caregiverId) {
 
-        return replacementRequestService.findByBehandelaarId(caregiverId);
+        List<ReplacementRequest> requests =
+                replacementRequestService.findByBehandelaarId(caregiverId);
+
+        return requests.stream()
+                .map(request -> new ReplacementRequestResponse(
+                        request.getId(),
+                        request.getDefectReport().getId(),
+                        request.getDefectReport().getSerienummer(),
+                        request.getDefectReport().getReden(),
+                        request.getDefectReport().getStatus(),
+                        request.getAppointment() != null
+                                ? request.getAppointment().getId() : null,
+                        request.getAppointment() != null
+                                ? request.getAppointment().getDatum() : null,
+                        request.getAppointment() != null
+                                ? request.getAppointment().getStatus() : null,
+                        request.getBehandelaar().getId(),
+                        request.getBehandelaar().getNaam(),
+                        request.getAantal(),
+                        request.getStatus(),
+                        request.getAanvraagdatum(),
+                        request.getOpmerking()
+                ))
+                .toList();
     }
 }
