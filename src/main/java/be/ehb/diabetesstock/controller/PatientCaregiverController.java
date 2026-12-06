@@ -1,12 +1,10 @@
 
 package be.ehb.diabetesstock.controller;
 
+import be.ehb.diabetesstock.dto.PatientCaregiverResponse;
 import be.ehb.diabetesstock.entity.PatientCaregiver;
 import be.ehb.diabetesstock.services.PatientCaregiverService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,19 +19,39 @@ public class PatientCaregiverController {
         this.patientCaregiverService = patientCaregiverService;
     }
 
-    // Alle zorgverleners van een patiënt ophalen
     @GetMapping("/patient/{patientId}")
-    public List<PatientCaregiver> getCaregiversByPatientId(
+    public List<PatientCaregiverResponse> getCaregiversByPatientId(
             @PathVariable Integer patientId) {
 
-        return patientCaregiverService.findByPatientId(patientId);
+        List<PatientCaregiver> relationships =
+                patientCaregiverService.findByPatientId(patientId);
+
+        return relationships.stream()
+                .map(relationship -> new PatientCaregiverResponse(
+                        relationship.getId(),
+                        relationship.getPatient().getId(),
+                        relationship.getPatient().getNaam(),
+                        relationship.getCaregiver().getId(),
+                        relationship.getCaregiver().getNaam()
+                ))
+                .toList();
     }
 
-    // Alle patiënten van een zorgverlener ophalen
     @GetMapping("/caregiver/{caregiverId}")
-    public List<PatientCaregiver> getPatientsByCaregiverId(
+    public List<PatientCaregiverResponse> getPatientsByCaregiverId(
             @PathVariable Integer caregiverId) {
 
-        return patientCaregiverService.findByCaregiverId(caregiverId);
+        List<PatientCaregiver> relationships =
+                patientCaregiverService.findByCaregiverId(caregiverId);
+
+        return relationships.stream()
+                .map(relationship -> new PatientCaregiverResponse(
+                        relationship.getId(),
+                        relationship.getPatient().getId(),
+                        relationship.getPatient().getNaam(),
+                        relationship.getCaregiver().getId(),
+                        relationship.getCaregiver().getNaam()
+                ))
+                .toList();
     }
 }
