@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Instellingen</title>
+
+    <link rel="stylesheet" href="../../css/patient.css">
+    <link rel="stylesheet" href="../../css/patient-nav.css">
+    <script src="../../js/patient/settings.js" defer></script>
+
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+
+        .topbar-title h1 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .settings-page-title-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #eaf2ff;
+            color: #2863bd;
+        }
+
+        .settings-page-title-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 600px) {
+            .settings-page-title-icon {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+            }
+        }
+
+
+        /* Transparante header zoals op de andere patiëntenpagina's */
+        .topbar {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: none !important;
+            box-shadow: none !important;
+        }
+
+        .topbar-title {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+
+
+        /* ==========================================
+           SETTINGS ACCOUNT - BEWERKMODUS
+           Lokale styling voor deze pagina.
+        ========================================== */
+        .settings-container .account-content {
+            display: grid !important;
+            grid-template-columns: 95px minmax(0, 1fr) !important;
+            align-items: start !important;
+            column-gap: 30px !important;
+            width: 100% !important;
+        }
+        .settings-container .profile-picture-wrapper {
+            grid-column: 1;
+            grid-row: 1;
+        }
+        .settings-container .account-details {
+            grid-column: 2;
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            gap: 20px 25px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+        .settings-container .account-row {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 8px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+        .settings-container .account-edit-input-wrapper {
+            display: block !important;
+            width: 100% !important;
+            min-width: 0 !important;
+        }
+        .settings-container .account-edit-input-wrapper .settings-account-input {
+            display: block !important;
+            width: 100% !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            height: 42px !important;
+            box-sizing: border-box !important;
+        }
+        .settings-container .settings-edit-actions {
+            grid-column: 2;
+            display: flex !important;
+            justify-content: flex-end !important;
+            flex-wrap: wrap;
+            width: 100% !important;
+            margin-top: 20px !important;
+        }
+        @media (max-width: 600px) {
+            .settings-container .account-content {
+                grid-template-columns: minmax(0, 1fr) !important;
+                row-gap: 24px !important;
+            }
+            .settings-container .profile-picture-wrapper {
+                grid-column: 1;
+                justify-self: center;
+            }
+            .settings-container .account-details {
+                grid-column: 1;
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+            .settings-container .settings-edit-actions {
+                grid-column: 1;
+                flex-direction: column !important;
+            }
+            .settings-container .settings-edit-actions button {
+                width: 100% !important;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">D</div>
+
+            <div class="brand-text">
+                <h2>DiabetesStock</h2>
+                <span>Materiaalbeheer</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="patient-dashboard.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="stock.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </span>
+                <span>Mijn voorraad</span>
+            </a>
+
+            <a href="receive-materials.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/></svg>
+                </span>
+                <span>Materialen ontvangen</span>
+            </a>
+
+            <a href="defect-report.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <span>Defect melden</span>
+            </a>
+
+            <a href="appointment.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </span>
+                <span>Mijn afspraken en meldingen</span>
+            </a>
+
+            <div class="navigation-divider"></div>
+
+            <a href="settings.html" class="nav-item active">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../../login.html"
+               class="nav-item logout-link"
+               id="logoutButton">
+
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </span>
+
+                <span>Uitloggen</span>
+
+            </a>
+
+            <div class="sidebar-footer">
+                DiabetesStock © 2026
+            </div>
+
+        </div>
+
+    </aside>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-title">
+                <h1><span class="settings-page-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 2z"/></svg></span>Instellingen</h1>
+                <p>Beheer jouw persoonlijke accountgegevens en wachtwoord.</p>
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-avatar" id="userAvatar">P</div>
+
+                <div class="user-details">
+                    <strong id="userName">Patiënt</strong>
+                    <span>Mijn account</span>
+                </div>
+
+                <span class="user-arrow">▾</span>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <div class="content-wrapper">
+
+
+            <div class="settings-container">
+
+                <!-- MIJN ACCOUNT -->
+                <section class="settings-card">
+
+                    <div class="settings-card-header">
+
+                        <div class="settings-heading">
+
+                            <div class="settings-heading-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h2>Mijn account</h2>
+                                <p>Bekijk en werk jouw persoonlijke gegevens bij.</p>
+                            </div>
+
+                        </div>
+
+                        <button type="button" class="settings-edit-button">
+
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <path d="m16 4 4 4"/>
+                                <path d="m4 20 4-.8L20 7a2.8 2.8 0 0 0-4-4L4.8 15.2 4 20z"/>
+                            </svg>
+
+                            Bewerken
+
+                        </button>
+
+                    </div>
+
+                    <div class="account-content">
+
+                        <div class="profile-picture-wrapper">
+
+                            <div class="profile-picture">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <circle cx="12" cy="8" r="4"/>
+                                    <path d="M3 21a9 9 0 0 1 18 0z"/>
+                                </svg>
+                            </div>
+
+                            <button type="button" class="profile-camera"
+                                    aria-label="Profielfoto wijzigen">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14 4H10L8 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-4z"/>
+                                    <circle cx="12" cy="13" r="3"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                        <div class="account-details">
+
+                            <div class="account-row">
+                                <span class="account-label">Voornaam</span>
+                                <span class="account-value">--</span>
+                            </div>
+
+                            <div class="account-row">
+                                <span class="account-label">Achternaam</span>
+                                <span class="account-value">--</span>
+                            </div>
+
+                            <div class="account-row">
+                                <span class="account-label">E-mailadres</span>
+                                <span class="account-value">--</span>
+                            </div>
+
+                            <div class="account-row">
+                                <span class="account-label">Rijksregisternummer</span>
+
+                                <span class="account-value national-number">
+                                    --
+
+                                    <span class="national-info"
+                                          title="Persoonlijk identificatienummer">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="2"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <path d="M12 11v5M12 7h.01"/>
+                                        </svg>
+                                    </span>
+                                </span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- WACHTWOORD WIJZIGEN -->
+                <section class="settings-card">
+
+                    <div class="settings-card-header">
+
+                        <div class="settings-heading">
+
+                            <div class="settings-heading-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                    <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                    <circle cx="12" cy="15" r="1"/>
+                                    <path d="M12 16v2"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <h2>Wachtwoord wijzigen</h2>
+                                <p>Stel een nieuw wachtwoord in voor jouw account.</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="password-layout">
+
+                        <div class="password-form">
+
+                            <!-- HUIDIG WACHTWOORD -->
+                            <div class="password-field-row">
+
+                                <label for="currentPassword">
+                                    Huidig wachtwoord <span class="required">*</span>
+                                </label>
+
+                                <div class="password-input-wrapper">
+
+                                    <span class="password-lock">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.8"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                        </svg>
+                                    </span>
+
+                                    <input type="password"
+                                           id="currentPassword"
+                                           placeholder="Huidig wachtwoord">
+
+                                    <button type="button" class="password-toggle"
+                                            aria-label="Wachtwoord tonen">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.8"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- NIEUW WACHTWOORD -->
+                            <div class="password-field-row">
+
+                                <label for="newPassword">
+                                    Nieuw wachtwoord <span class="required">*</span>
+                                </label>
+
+                                <div class="password-input-wrapper">
+
+                                    <span class="password-lock">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.8"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                        </svg>
+                                    </span>
+
+                                    <input type="password"
+                                           id="newPassword"
+                                           placeholder="Nieuw wachtwoord">
+
+                                    <button type="button" class="password-toggle"
+                                            aria-label="Wachtwoord tonen">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.8"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- BEVESTIG WACHTWOORD -->
+                            <div class="password-field-row">
+
+                                <label for="confirmPassword">
+                                    Bevestig nieuw wachtwoord
+                                    <span class="required">*</span>
+                                </label>
+
+                                <div class="password-input-wrapper">
+
+                                    <span class="password-lock">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.8"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                                        </svg>
+                                    </span>
+
+                                    <input type="password"
+                                           id="confirmPassword"
+                                           placeholder="Wachtwoord herhalen">
+
+                                    <button type="button" class="password-toggle"
+                                            aria-label="Wachtwoord tonen">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="1.8"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                        </svg>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- WACHTWOORDVEREISTEN -->
+                        <aside class="password-requirements">
+
+                            <div class="requirements-title">
+
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 11v5M12 7h.01"/>
+                                </svg>
+
+                                Wachtwoordvereisten
+
+                            </div>
+
+                            <ul>
+
+                                <li>
+                                    <span class="requirement-check">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="2.2"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m5 12 4 4L19 6"/>
+                                        </svg>
+                                    </span>
+                                    Minstens 8 tekens
+                                </li>
+
+                                <li>
+                                    <span class="requirement-check">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="2.2"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m5 12 4 4L19 6"/>
+                                        </svg>
+                                    </span>
+                                    Minstens 1 hoofdletter
+                                </li>
+
+                                <li>
+                                    <span class="requirement-check">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="2.2"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m5 12 4 4L19 6"/>
+                                        </svg>
+                                    </span>
+                                    Minstens 1 cijfer
+                                </li>
+
+                                <li>
+                                    <span class="requirement-check">
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke="currentColor" stroke-width="2.2"
+                                             stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="m5 12 4 4L19 6"/>
+                                        </svg>
+                                    </span>
+                                    Minstens 1 speciaal teken
+                                    (bv. ! @ # $ %)
+                                </li>
+
+                            </ul>
+
+                        </aside>
+
+                    </div>
+
+                    <button type="button" class="password-save-button">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                            <path d="M17 21v-8H7v8M7 3v5h8"/>
+                        </svg>
+
+                        Wachtwoord opslaan
+
+                    </button>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <span>
+                © 2026 DiabetesStock. Alle rechten voorbehouden.
+            </span>
+
+            <span>
+                Beheer jouw diabetesmateriaal op één plek.
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
