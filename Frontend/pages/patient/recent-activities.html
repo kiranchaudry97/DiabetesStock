@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Recente activiteiten</title>
+
+    <link rel="stylesheet" href="../../css/patient.css">
+    <link rel="stylesheet" href="../../css/patient-nav.css">
+
+    <!-- Google Font: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="../../js/patient/recent-activities.js" defer></script>
+
+    <style>
+        /* =========================================
+           GLOBAL FONT
+        ========================================= */
+
+        body,
+        button,
+        input,
+        select,
+        textarea {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* =========================================
+           PATIENT TOPBAR
+        ========================================= */
+
+        .patient-topbar {
+            min-height: 76px;
+            padding: 14px 28px;
+            background: transparent;
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .patient-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        .patient-topbar-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            background: #e8efff;
+            border-radius: 12px;
+            font-size: 18px;
+        }
+
+        .patient-topbar-title {
+            min-width: 0;
+        }
+
+        .patient-topbar-title h1 {
+            margin: 0;
+            color: #172033;
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.4;
+            letter-spacing: -0.3px;
+        }
+
+        .patient-topbar-title p {
+            margin: 3px 0 0;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        /* USER PROFILE */
+
+        .patient-topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .patient-topbar-user .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: #e8efff;
+            color: #2563eb;
+            border-radius: 50%;
+            font-size: 13px;
+        }
+
+        .patient-topbar-user .user-details strong {
+            color: #172033;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .patient-topbar-user .user-details span {
+            color: #475569;
+            font-size: 10px;
+        }
+
+        .patient-topbar-user .user-menu-button {
+            color: #64748b;
+        }
+
+        /* =========================================
+           ACTIVITIES PAGE
+        ========================================= */
+
+        .activities-page-heading {
+            margin-bottom: 24px;
+        }
+
+        .activities-eyebrow {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: #2563eb;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .activities-page-heading h2 {
+            margin: 0 0 8px;
+            color: #172033;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .activities-page-heading p {
+            margin: 0;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* ACTIVITIES CARD */
+
+        .activity-card {
+            background: #ffffff;
+            border: 1px solid #e6e8f2;
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h2 {
+            margin: 0;
+            color: #172033;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .section-heading p {
+            margin: 5px 0 0;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .refresh-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 9px;
+            background: #2563eb;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .refresh-button:hover {
+            background: #1d4ed8;
+        }
+
+        /* STATE MESSAGES */
+
+        .state-message {
+            padding: 24px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .error-message {
+            color: #dc2626;
+        }
+
+        /* ACTIVITIES LIST */
+
+        .activities-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+
+        /* =========================================
+           ACTIVITEITEN PER DAG
+        ========================================= */
+
+        .activities-list {
+            gap: 18px;
+        }
+
+        .day-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .day-group h3 {
+            align-self: flex-start;
+            min-width: 98px;
+            margin: 0 0 2px;
+            padding: 5px 16px;
+            border-radius: 7px;
+            background: #203b68;
+            color: #ffffff;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-height: 76px;
+            padding: 10px 14px;
+            border: 1px solid #dfe3e9;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .activity-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            border-radius: 9px;
+            font-size: 23px;
+            font-weight: 700;
+        }
+
+        .activity-icon.received {
+            background: #e0f3e5;
+            color: #39a34a;
+        }
+
+        .activity-icon.consumed {
+            background: #e5eef8;
+            color: #3978ae;
+        }
+
+        .activity-icon.defect {
+            background: #fde7e7;
+            color: #d65b5b;
+        }
+
+        .activity-icon.other {
+            background: #eef1f4;
+            color: #64748b;
+        }
+
+        .activity-main {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .activity-main h4 {
+            margin: 0 0 2px;
+            color: #172033;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .activity-main p {
+            margin: 0;
+            color: #475569;
+            font-size: 11px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .activity-main p:last-child {
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        .activity-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex: 0 0 auto;
+            min-width: 100px;
+            min-height: 42px;
+            padding-left: 14px;
+            border-left: 1px solid #d1d5db;
+            color: #475569;
+            font-size: 10px;
+            text-align: right;
+        }
+
+        .edit-button {
+            margin-left: 8px;
+            padding: 5px 8px;
+            border: 0;
+            border-radius: 6px;
+            background: #eaf0ff;
+            color: #244b99;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .activity-item {
+                align-items: flex-start;
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .activity-icon {
+                flex-basis: 40px;
+                width: 40px;
+                height: 40px;
+                font-size: 19px;
+            }
+
+            .activity-meta {
+                min-width: 65px;
+                padding-left: 8px;
+                font-size: 9px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .patient-topbar {
+                padding: 12px 16px;
+                gap: 10px;
+            }
+
+            .patient-topbar-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .patient-topbar-title h1 {
+                font-size: 16px;
+            }
+
+            .patient-topbar-title p {
+                font-size: 10px;
+            }
+
+            .patient-topbar-user .user-details {
+                display: none;
+            }
+
+            .activity-card {
+                padding: 16px;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .refresh-button {
+                width: 100%;
+            }
+
+            .activities-page-heading h2 {
+                font-size: 19px;
+            }
+        }
+
+        /* =========================================
+           ACTIVITEITENKAART EN FOOTER
+        ========================================= */
+
+        /* Laat de hoofdcontent minstens de volledige schermhoogte innemen. */
+        .activities-page .dashboard-layout {
+            min-height: 100vh;
+        }
+
+        .activities-page .main-content {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* De content neemt de beschikbare ruimte in zodat de footer
+           bij weinig activiteiten onderaan het scherm komt. */
+        .activities-page .content-wrapper {
+            flex: 1 0 auto;
+            min-height: 0;
+            height: auto;
+            overflow: visible;
+            padding-top: 20px;
+            padding-bottom: 24px;
+        }
+
+        .activities-page .activity-card {
+            flex: 0 1 auto;
+            min-height: auto;
+            height: auto;
+            max-height: calc(100vh - 135px);
+        }
+
+        .activities-page .activities-list {
+            flex: 0 1 auto;
+            min-height: auto;
+            max-height: min(62vh, 680px);
+            overflow-y: auto;
+        }
+
+        /* Footer blijft onderaan bij weinig inhoud en volgt de content
+           wanneer de pagina hoger wordt dan het scherm. */
+        .activities-page .dashboard-footer {
+            margin-top: auto;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 600px) {
+            .activities-page .content-wrapper {
+                padding: 14px 16px 20px;
+            }
+
+            .activities-page .activity-card {
+                max-height: calc(100vh - 120px);
+            }
+
+            .activities-page .activities-list {
+                max-height: 65vh;
+            }
+        }
+
+    </style>
+</head>
+
+<body class="activities-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">D</div>
+
+            <div class="brand-text">
+                <h2>DiabetesStock</h2>
+                <span>Materiaalbeheer</span>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="sidebar-navigation">
+
+            <a href="patient-dashboard.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="stock.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </span>
+                <span>Mijn voorraad</span>
+            </a>
+
+            <a href="receive-materials.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-plus"></i>
+                </span>
+                <span>Materiaal ontvangen</span>
+            </a>
+
+            <a href="defect-reports.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <span>Defect melden</span>
+            </a>
+
+            <a href="appointment.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </span>
+                <span>Mijn afspraken en meldingen</span>
+            </a>
+
+            <div class="navigation-divider"></div>
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <a href="../../login.html" class="nav-item logout-link">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </span>
+                <span>Uitloggen</span>
+            </a>
+
+            <div class="sidebar-footer">
+                DiabetesStock © 2026
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="patient-topbar">
+
+            <div class="patient-topbar-left">
+
+                <div class="patient-topbar-icon" aria-hidden="true">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+
+                <div class="patient-topbar-title">
+                    <h1>Recente activiteiten</h1>
+                    <p>Bekijk al je geregistreerde materiaalactiviteiten.</p>
+                </div>
+
+            </div>
+
+            <div class="patient-topbar-user">
+
+                <div class="user-avatar" id="userAvatar">
+                    P
+                </div>
+
+                <div class="user-details">
+                    <strong id="userName">Patiënt</strong>
+                    <span>Mijn account</span>
+                </div>
+
+                <button
+                        class="user-menu-button"
+                        type="button"
+                        aria-label="Gebruikersmenu">
+                    ▾
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="content-wrapper">
+
+            <!-- ACTIVITEITENKAART -->
+            <section class="activity-card">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>Alle activiteiten</h2>
+
+                        <p id="activityCount">
+                            Activiteiten laden...
+                        </p>
+
+                    </div>
+
+                    <button
+                            type="button"
+                            class="refresh-button"
+                            id="refreshActivities">
+
+                        <i class="fa-solid fa-rotate-right"></i>
+                        Vernieuwen
+
+                    </button>
+
+                </div>
+
+
+                <!-- LAADSTATUS -->
+                <div
+                        id="activitiesLoading"
+                        class="state-message">
+
+                    Je activiteiten worden geladen...
+
+                </div>
+
+
+                <!-- FOUTMELDING -->
+                <div
+                        id="activitiesError"
+                        class="state-message error-message"
+                        hidden
+                        role="alert">
+                </div>
+
+
+                <!-- GEEN ACTIVITEITEN -->
+                <div
+                        id="activitiesEmpty"
+                        class="state-message"
+                        hidden>
+
+                    Er zijn nog geen activiteiten geregistreerd.
+
+                </div>
+
+
+                <!-- ACTIVITEITENLIJST -->
+                <div
+                        id="activitiesList"
+                        class="activities-list"
+                        aria-live="polite">
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+
+            <span>
+                © 2026 DiabetesStock. Alle rechten voorbehouden.
+            </span>
+
+            <span>
+                Beheer jouw diabetesmateriaal op één plek.
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
