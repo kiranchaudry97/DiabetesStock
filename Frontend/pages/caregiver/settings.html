@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Instellingen | DiabetesStock</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../css/nav.css">
+
+    <style>
+        :root {
+            --primary: #2874df;
+            --primary-dark: #1d62c2;
+            --primary-light: #edf4ff;
+            --background: #f5f7fb;
+            --surface: #ffffff;
+            --text: #26374c;
+            --muted: #8995a5;
+            --border: #e8edf3;
+            --success: #238653;
+            --danger: #cf4c43;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .caregiver-main {
+            min-height: 100vh;
+            min-width: 0;
+            width: calc(100% - var(--nav-width));
+            padding: 22px 24px;
+        }
+
+        /* HEADER */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            margin-bottom: 21px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .page-heading-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .page-heading h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .header-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .header-avatar {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .header-user span {
+            font-size: 10px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        /* TABS */
+        .settings-tabs {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            width: 100%;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
+        }
+
+        .settings-tab {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 3px 12px;
+            margin-bottom: -1px;
+            border: none;
+            border-bottom: 2px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 500;
+            transition: .2s;
+        }
+
+        .settings-tab:hover {
+            color: var(--primary);
+        }
+
+        .settings-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* CONTENT */
+        .settings-content {
+            display: none;
+            width: 100%;
+        }
+
+        .settings-content.active {
+            display: block;
+            animation: fadeIn .2s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(4px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CARDS */
+        .settings-card {
+            width: 100%;
+            padding: 22px;
+            margin-bottom: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(30, 50, 80, .025);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .card-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 9px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .card-heading h2 {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .card-heading p {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* PROFIEL */
+        .profile-summary {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 58px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            border: 1px solid #edf1f7;
+            border-radius: 9px;
+            background: #f8faff;
+        }
+
+        .profile-summary .profile-avatar {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #e5efff;
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .profile-summary strong {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .profile-summary p {
+            margin-top: 3px;
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        /* FORMULIEREN */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 10px;
+            font-weight: 500;
+            color: #536176;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 38px;
+            padding: 0 11px;
+            border: 1px solid #e1e6ed;
+            border-radius: 7px;
+            outline: none;
+            background: #fff;
+            color: var(--text);
+            font-size: 10px;
+            transition: .2s;
+        }
+
+        .form-group input:focus {
+            border-color: #4388e8;
+            box-shadow: 0 0 0 3px #eaf2ff;
+        }
+
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-wrapper input {
+            padding-right: 38px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 11px;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #8995a5;
+            font-size: 12px;
+        }
+
+        /* BUTTONS */
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 17px;
+        }
+
+        .primary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 34px;
+            padding: 8px 13px;
+            border: none;
+            border-radius: 7px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 500;
+            transition: .2s;
+        }
+
+        .primary-button:hover {
+            background: var(--primary-dark);
+        }
+
+        .primary-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .secondary-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 34px;
+            padding: 8px 12px;
+            border: 1px solid #e1e6ed;
+            border-radius: 7px;
+            background: #fff;
+            color: #657387;
+            font-size: 10px;
+            transition: .2s;
+        }
+
+        .secondary-button:hover {
+            background: #f5f7fa;
+        }
+
+        /* FEEDBACK */
+        .feedback {
+            display: none;
+            margin-top: 12px;
+            padding: 9px 11px;
+            border-radius: 7px;
+            font-size: 10px;
+        }
+
+        .feedback.success {
+            display: block;
+            background: #eaf8f0;
+            color: var(--success);
+        }
+
+        .feedback.error {
+            display: block;
+            background: #fff0ef;
+            color: var(--danger);
+        }
+
+        /* PATIËNTEN */
+        .patients-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 17px;
+        }
+
+        .patients-toolbar h2 {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .patients-toolbar p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .patient-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 21px;
+            padding: 0 7px;
+            border-radius: 20px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 10px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .patients-table {
+            width: 100%;
+            min-width: 580px;
+            border-collapse: collapse;
+        }
+
+        .patients-table th {
+            padding: 12px;
+            background: #f7f9fc;
+            color: #8995a5;
+            text-align: left;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .patients-table td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #edf0f4;
+            color: #536176;
+            font-size: 10px;
+        }
+
+        .patient-name {
+            color: var(--text) !important;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eaf8f0;
+            color: var(--success);
+            font-size: 9px;
+        }
+
+        .status.inactive {
+            background: #f1f3f6;
+            color: #657387;
+        }
+
+        .table-action {
+            width: 29px;
+            height: 29px;
+            margin-right: 4px;
+            border: 1px solid #e5eaf0;
+            border-radius: 7px;
+            background: #fff;
+            color: #718096;
+            transition: .2s;
+        }
+
+        .table-action:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+            border-color: #d7e7ff;
+        }
+
+        .table-action.danger:hover {
+            background: #fff0ef;
+            color: var(--danger);
+            border-color: #f5d2cf;
+        }
+
+        .empty-state {
+            display: none;
+            padding: 32px 15px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .empty-state i {
+            display: block;
+            margin-bottom: 11px;
+            color: #b5c0ce;
+            font-size: 25px;
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(25, 39, 58, .48);
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: 100%;
+            max-width: 510px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 23px;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 15px 50px rgba(20, 35, 55, .15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .modal-header h2 {
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .modal-header p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .modal-close {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 7px;
+            background: #f3f5f8;
+            color: #657387;
+        }
+
+        /* WIZARD */
+        .wizard-progress {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 23px;
+        }
+
+        .wizard-step-indicator {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #9aa5b3;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .wizard-step-indicator span {
+            width: 24px;
+            height: 24px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #edf0f4;
+            color: #8792a0;
+            font-weight: 600;
+        }
+
+        .wizard-step-indicator.active {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .wizard-step-indicator.active span,
+        .wizard-step-indicator.completed span {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .wizard-line {
+            height: 1px;
+            flex: 1;
+            background: #e5eaf0;
+        }
+
+        .wizard-panel {
+            display: none;
+        }
+
+        .wizard-panel.active {
+            display: block;
+        }
+
+        .wizard-panel h3 {
+            margin-bottom: 5px;
+            color: var(--text);
+            font-size: 13px;
+        }
+
+        .wizard-panel > p {
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .preview-box {
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #edf0f4;
+            border-radius: 8px;
+            background: #f7f9fc;
+        }
+
+        .preview-box small {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .preview-box strong {
+            color: var(--text);
+            font-size: 11px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .modal-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+
+        /* SUCCES */
+        .success-state {
+            display: none;
+            padding: 20px 10px;
+            text-align: center;
+        }
+
+        .success-state.active {
+            display: block;
+        }
+
+        .success-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #eaf8f0;
+            color: #23945b;
+            font-size: 23px;
+        }
+
+        .success-state h3 {
+            margin-bottom: 7px;
+            font-size: 15px;
+        }
+
+        .success-state p {
+            margin-bottom: 18px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .success-state .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .success-state .form-group input {
+            background: #f7f9fc;
+        }
+
+        .success-copy-button {
+            width: 100%;
+            margin-bottom: 9px;
+        }
+
+        .success-finish-button {
+            width: 100%;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 760px) {
+            .caregiver-main {
+                padding: 16px 13px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .page-header {
+                align-items: flex-start;
+            }
+
+            .header-user {
+                display: none;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .settings-card {
+                padding: 16px;
+            }
+
+            .patients-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .modal {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="caregiver-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="caregiver-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h2>Diabetes<span>Stock</span></h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="caregiver-dashboard.html" class="sidebar-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="patients.html" class="sidebar-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Patiënten</span>
+            </a>
+
+            <a href="general-stock.html" class="sidebar-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Voorraad materialen</span>
+            </a>
+
+            <a href="transfer-materials.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Materiaal toewijzen</span>
+            </a>
+
+            <a class="sidebar-link active" href="appointments_notifcations.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Afspraken &amp; meldingen</span>
+            </a>
+
+            <a href="settings.html" class="sidebar-link active">
+                <i class="fa-solid fa-gear"></i>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-logout">
+            <a href="../../login.html"
+               class="sidebar-link"
+               id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Uitloggen</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="caregiver-main">
+
+        <header class="page-header">
+
+            <div class="page-heading">
+
+                <div class="page-heading-icon">
+                    <i class="fa-solid fa-gear"></i>
+                </div>
+
+                <div>
+                    <h1>Instellingen</h1>
+                    <p>Beheer je account en patiëntaccounts.</p>
+                </div>
+
+            </div>
+
+            <div class="header-user">
+                <div class="header-avatar" id="caregiverAvatar">Z</div>
+                <span id="caregiverName">Zorgverlener</span>
+            </div>
+
+        </header>
+
+
+        <!-- TABS -->
+        <div class="settings-tabs">
+
+            <button type="button"
+                    class="settings-tab active"
+                    data-tab="account"
+                    aria-selected="true">
+
+                <i class="fa-regular fa-user"></i>
+                Account
+
+            </button>
+
+            <button type="button"
+                    class="settings-tab"
+                    data-tab="patients"
+                    aria-selected="false">
+
+                <i class="fa-solid fa-users"></i>
+                Patiënten
+
+            </button>
+
+        </div>
+
+
+        <!-- ACCOUNT TAB -->
+        <div id="accountTab" class="settings-content active">
+
+            <section class="settings-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h2>Accountgegevens</h2>
+                        <p>Beheer je persoonlijke gegevens.</p>
+                    </div>
+
+                </div>
+
+                <div class="profile-summary">
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <strong id="accountDisplayName">Zorgverlener</strong>
+                        <p>Account van de zorgverlener</p>
+                    </div>
+
+                </div>
+
+                <form id="accountForm" novalidate>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="accountFirstName">Voornaam</label>
+                            <input type="text"
+                                   id="accountFirstName"
+                                   placeholder="Voornaam"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accountLastName">Achternaam</label>
+                            <input type="text"
+                                   id="accountLastName"
+                                   placeholder="Achternaam"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accountEmail">E-mailadres</label>
+                            <input type="email"
+                                   id="accountEmail"
+                                   placeholder="E-mailadres"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accountNationalNumber">Rijksregisternummer</label>
+                            <input type="text"
+                                   id="accountNationalNumber"
+                                   placeholder="XX.XX.XX-XXX.XX">
+                        </div>
+
+                    </div>
+
+                    <div id="accountFeedback" class="feedback" role="status"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            <i class="fa-solid fa-check"></i>
+                            Gegevens opslaan
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- WACHTWOORD WIJZIGEN -->
+            <section class="settings-card">
+
+                <div class="card-heading">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+
+                    <div>
+                        <h2>Wachtwoord wijzigen</h2>
+                        <p>Gebruik een sterk wachtwoord om je account te beveiligen.</p>
+                    </div>
+
+                </div>
+
+                <form id="passwordForm" novalidate>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full">
+
+                            <label for="currentPassword">Huidig wachtwoord</label>
+
+                            <div class="password-wrapper">
+                                <input type="password"
+                                       id="currentPassword"
+                                       placeholder="Vul je huidige wachtwoord in"
+                                       required>
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-password-toggle="currentPassword"
+                                        aria-label="Wachtwoord tonen of verbergen">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="newPassword">Nieuw wachtwoord</label>
+
+                            <div class="password-wrapper">
+                                <input type="password"
+                                       id="newPassword"
+                                       placeholder="Nieuw wachtwoord"
+                                       minlength="8"
+                                       required>
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-password-toggle="newPassword"
+                                        aria-label="Wachtwoord tonen of verbergen">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="confirmPassword">Bevestig nieuw wachtwoord</label>
+
+                            <div class="password-wrapper">
+                                <input type="password"
+                                       id="confirmPassword"
+                                       placeholder="Bevestig nieuw wachtwoord"
+                                       minlength="8"
+                                       required>
+
+                                <button type="button"
+                                        class="password-toggle"
+                                        data-password-toggle="confirmPassword"
+                                        aria-label="Wachtwoord tonen of verbergen">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div id="passwordFeedback" class="feedback" role="status"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            <i class="fa-solid fa-lock"></i>
+                            Wachtwoord wijzigen
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+        </div>
+
+
+        <!-- PATIËNTEN TAB -->
+        <div id="patientsTab" class="settings-content">
+
+            <section class="settings-card">
+
+                <div class="patients-toolbar">
+
+                    <div>
+                        <h2>
+                            Patiënten
+                            <span class="patient-count" id="patientCount">0</span>
+                        </h2>
+
+                        <p>Beheer patiëntaccounts en bekijk de gegevens.</p>
+                    </div>
+
+                    <button type="button"
+                            class="primary-button"
+                            id="openPatientModal">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Patiënt toevoegen
+
+                    </button>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table class="patients-table">
+
+                        <thead>
+                        <tr>
+                            <th>Naam</th>
+                            <th>E-mailadres</th>
+                            <th>Status</th>
+                            <th>Acties</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="patientsTableBody"></tbody>
+
+                    </table>
+
+                    <div class="empty-state" id="patientsEmpty">
+                        <i class="fa-solid fa-users"></i>
+                        Er zijn nog geen patiënten.
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================================
+     PATIËNT TOEVOEGEN MODAL
+===================================================== -->
+
+<div class="modal-overlay" id="patientModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Nieuwe patiënt toevoegen</h2>
+                <p>Maak een patiëntaccount aan.</p>
+            </div>
+
+            <button type="button"
+                    class="modal-close"
+                    id="closePatientModal"
+                    aria-label="Sluiten">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <div id="wizardContent">
+
+            <!-- PROGRESS -->
+            <div class="wizard-progress">
+
+                <div class="wizard-step-indicator active"
+                     data-wizard-step="1">
+
+                    <span>1</span>
+                    Gegevens
+
+                </div>
+
+                <div class="wizard-line"></div>
+
+                <div class="wizard-step-indicator"
+                     data-wizard-step="2">
+
+                    <span>2</span>
+                    Controleren
+
+                </div>
+
+            </div>
+
+
+            <!-- STAP 1 -->
+            <div class="wizard-panel active" id="wizardStep1">
+
+                <h3>Gegevens van de patiënt</h3>
+                <p>Vul de basisgegevens van de patiënt in.</p>
+
+                <form id="patientStepOneForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="patientFirstName">Voornaam *</label>
+
+                            <input type="text"
+                                   id="patientFirstName"
+                                   placeholder="Voornaam"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="patientLastName">Achternaam *</label>
+
+                            <input type="text"
+                                   id="patientLastName"
+                                   placeholder="Achternaam"
+                                   required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="patientEmail">E-mailadres *</label>
+
+                            <input type="email"
+                                   id="patientEmail"
+                                   placeholder="naam@example.com"
+                                   required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="patientNationalNumber">Rijksregisternummer *</label>
+
+                            <input type="text"
+                                   id="patientNationalNumber"
+                                   placeholder="XX.XX.XX-XXX.XX"
+                                   required>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- STAP 2 -->
+            <div class="wizard-panel" id="wizardStep2">
+
+                <h3>Gegevens controleren</h3>
+                <p>Controleer de gegevens voordat je de patiënt aanmaakt.</p>
+
+                <div class="preview-box">
+                    <small>Naam patiënt</small>
+                    <strong id="previewPatientName">-</strong>
+                </div>
+
+                <div class="preview-box">
+                    <small>E-mailadres</small>
+                    <strong id="previewPatientEmail">-</strong>
+                </div>
+
+                <div class="preview-box">
+                    <small>Rijksregisternummer</small>
+                    <strong id="previewPatientNationalNumber">-</strong>
+                </div>
+
+                <div id="patientFormFeedback"
+                     class="feedback"
+                     role="status">
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             SUCCES: PATIËNT TOEGEVOEGD + ACTIVATIELINK
+        ================================================== -->
+
+        <div class="success-state" id="wizardSuccess">
+
+            <div class="success-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3>Patiënt toegevoegd!</h3>
+
+            <p>
+                Het account voor
+                <strong id="successPatientName">de patiënt</strong>
+                is aangemaakt.
+            </p>
+
+            <p>
+                Bezorg deze activatielink aan de patiënt zodat die zelf
+                een wachtwoord kan instellen.
+            </p>
+
+            <div class="form-group">
+
+                <label for="settingsInvitationLink">
+                    Activatielink
+                </label>
+
+                <input
+                        type="text"
+                        id="settingsInvitationLink"
+                        readonly
+                        placeholder="De activatielink verschijnt hier..."
+                >
+
+            </div>
+
+            <button
+                    type="button"
+                    class="primary-button success-copy-button"
+                    id="settingsCopyInvitationLink">
+
+                <i class="fa-solid fa-copy"></i>
+                Link kopiëren
+
+            </button>
+
+            <button
+                    type="button"
+                    class="secondary-button success-finish-button"
+                    id="wizardFinishButton">
+
+                Gereed
+
+            </button>
+
+        </div>
+
+
+        <!-- WIZARD ACTIES -->
+        <div class="modal-actions" id="wizardActions">
+
+            <button
+                    type="button"
+                    class="secondary-button"
+                    id="wizardCancelButton">
+
+                Annuleren
+
+            </button>
+
+            <div class="modal-actions-right">
+
+                <button
+                        type="button"
+                        class="secondary-button"
+                        id="wizardBackButton"
+                        style="display:none;">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Vorige
+
+                </button>
+
+                <button
+                        type="button"
+                        class="primary-button"
+                        id="wizardNextButton">
+
+                    Volgende
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+                <button
+                        type="button"
+                        class="primary-button"
+                        id="wizardCreateButton"
+                        style="display:none;">
+
+                    <i class="fa-solid fa-check"></i>
+                    Patiënt aanmaken
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PATIËNTGEGEVENS BEKIJKEN MODAL
+===================================================== -->
+
+<div class="modal-overlay" id="patientViewModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <h2>Patiëntgegevens</h2>
+                <p>Overzicht van het patiëntaccount.</p>
+            </div>
+
+            <button
+                    type="button"
+                    class="modal-close"
+                    id="closePatientViewModal"
+                    aria-label="Sluiten">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="preview-box">
+            <small>Naam</small>
+            <strong id="viewPatientName">-</strong>
+        </div>
+
+        <div class="preview-box">
+            <small>E-mailadres</small>
+            <strong id="viewPatientEmail">-</strong>
+        </div>
+
+        <div class="preview-box">
+            <small>Rijksregisternummer</small>
+            <strong id="viewPatientNationalNumber">-</strong>
+        </div>
+
+        <div class="preview-box">
+            <small>Accountstatus</small>
+            <strong id="viewPatientStatus">-</strong>
+        </div>
+
+        <div class="modal-actions">
+
+            <button
+                    type="button"
+                    class="secondary-button"
+                    id="closePatientViewButton">
+
+                Sluiten
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SETTINGS JAVASCRIPT -->
+<script src="../../js/caregiver/settings.js"></script>
+
+</body>
+</html>
