@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiabetesStock | Voorraadgeschiedenis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../css/nav.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --background: #f4f6fb;
+            --white: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #16a34a;
+            --orange: #ea580c;
+            --shadow: 0 3px 14px rgba(15, 23, 42, .05);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        button, input { font: inherit; }
+
+        .caregiver-main { padding: 22px 24px; min-width: 0; }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 19px;
+        }
+
+        .page-heading { display: flex; align-items: center; gap: 12px; }
+
+        .page-heading-icon {
+            width: 42px; height: 42px; min-width: 42px;
+            display: grid; place-items: center;
+            background: var(--primary-soft); color: var(--primary);
+            border-radius: 11px; font-size: 18px;
+        }
+
+        .page-heading-text h1 {
+            font-size: 23px; font-weight: 700;
+            letter-spacing: -.4px; color: var(--text);
+        }
+
+        .page-heading-text p { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+        .profile-menu {
+            display: flex; align-items: center; gap: 9px;
+            padding: 6px 11px 6px 7px;
+            border: 1px solid var(--border); background: white; border-radius: 9px;
+        }
+
+        .profile-avatar {
+            width: 29px; height: 29px; border-radius: 50%;
+            display: grid; place-items: center;
+            background: var(--primary-soft); color: var(--primary); font-size: 12px;
+        }
+
+        .profile-name { font-size: 10px; font-weight: 600; }
+
+        .content-section {
+            background: white; border: 1px solid var(--border);
+            border-radius: 11px; box-shadow: var(--shadow);
+            overflow: hidden; min-width: 0;
+        }
+
+        .section-header {
+            min-height: 48px; padding: 12px 15px;
+            display: flex; align-items: center; justify-content: space-between;
+            gap: 10px; border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 { font-size: 12px; font-weight: 700; }
+
+        .filter-bar {
+            padding: 12px 14px;
+            display: flex; justify-content: space-between;
+            align-items: center; gap: 12px; flex-wrap: wrap;
+        }
+
+        .search-box {
+            display: flex; align-items: center; gap: 8px;
+            width: min(100%, 340px); height: 36px;
+            padding: 0 11px; border: 1px solid var(--border);
+            border-radius: 8px; color: #94a3b8;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+        }
+
+        .search-box input {
+            width: 100%; border: 0; outline: 0;
+            background: transparent; font-size: 10px; color: var(--text);
+        }
+
+        .result-count { color: var(--muted); font-size: 9px; }
+
+        .table-container { width: 100%; max-height: 520px; overflow: auto; }
+
+        .data-table { width: 100%; border-collapse: collapse; min-width: 850px; }
+
+        .data-table th {
+            user-select: none;
+            position: sticky; top: 0; z-index: 1;
+            background: #f8fafc; color: #64748b;
+            text-align: left; font-size: 9px; font-weight: 600;
+            padding: 11px 12px; white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 11px 12px; border-bottom: 1px solid #f0f2f6;
+            font-size: 9px; color: #475569; vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover { background: #f8fbff; }
+
+        .sort-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .sort-button:hover { color: var(--primary); }
+        .sort-button i { font-size: 8px; color: #94a3b8; }
+        .sort-button[aria-sort="ascending"] i,
+        .sort-button[aria-sort="descending"] i { color: var(--primary); }
+
+        .movement-type {
+            display: inline-block; padding: 4px 8px;
+            border-radius: 20px; font-size: 8px; font-weight: 600;
+            background: #eff6ff; color: #2563eb; white-space: nowrap;
+        }
+
+        .movement-type.transfer { background: #ecfdf5; color: #15803d; }
+        .movement-type.initial { background: #fff7ed; color: #c2410c; }
+
+        .quantity { font-weight: 700; color: var(--text); white-space: nowrap; }
+
+        .empty-state, .loading {
+            padding: 30px 15px; text-align: center; color: var(--muted);
+        }
+
+        .empty-state > i { font-size: 25px; color: #cbd5e1; margin-bottom: 10px; }
+        .empty-state h3 { font-size: 11px; color: #475569; margin-bottom: 5px; }
+        .empty-state p, .loading { font-size: 9px; line-height: 1.6; }
+
+        .alert {
+            display: none; margin-bottom: 13px; padding: 10px 13px;
+            border: 1px solid #fecaca; border-radius: 8px;
+            background: #fef2f2; color: #b91c1c; font-size: 9px;
+        }
+
+        @media (max-width: 760px) {
+            .caregiver-main { padding: 16px 13px; }
+            .page-header { align-items: flex-start; }
+        }
+
+        @media (max-width: 520px) {
+            .page-heading { gap: 9px; }
+            .page-heading-icon { width: 38px; height: 38px; min-width: 38px; }
+            .page-heading-text h1 { font-size: 18px; }
+            .page-heading-text p { max-width: 230px; line-height: 1.6; }
+            .profile-name { display: none; }
+            .profile-menu { padding: 5px; }
+        }
+    </style>
+
+    <script src="../../js/caregiver/stock-movements.js" defer></script>
+</head>
+<body>
+<div class="caregiver-layout">
+    <aside class="caregiver-sidebar">
+        <div class="sidebar-brand">
+            <div class="profile-avatar"><i class="fa-solid fa-heart-pulse"></i></div>
+            <h2>Diabetes<span>Stock</span></h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+            <a href="caregiver-dashboard.html" class="sidebar-link">
+                <i class="fa-solid fa-house"></i><span>Dashboard</span>
+            </a>
+            <a href="patients.html" class="sidebar-link">
+                <i class="fa-solid fa-users"></i><span>Patiënten</span>
+            </a>
+            <a href="general-stock.html" class="sidebar-link">
+                <i class="fa-solid fa-boxes-stacked"></i><span>Voorraad materialen</span>
+            </a>
+            <a href="transfer-materials.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i><span>Materiaal toewijzen</span>
+            </a>
+            <a class="sidebar-link" href="appointments_notifcations.html">
+                <i class="fa-solid fa-calendar-check"></i><span>Afspraken &amp; meldingen</span>
+            </a>
+            <a href="settings.html" class="sidebar-link">
+                <i class="fa-solid fa-gear"></i><span>Instellingen</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-logout">
+            <a href="../../login.html" class="sidebar-link" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i><span>Uitloggen</span>
+            </a>
+        </div>
+    </aside>
+
+    <main class="caregiver-main">
+        <header class="page-header">
+            <div class="page-heading">
+                <div class="page-heading-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="page-heading-text">
+                    <h1>Voorraadgeschiedenis</h1>
+                    <p>Overzicht van voorraadbewegingen bij je patiënten.</p>
+                </div>
+            </div>
+
+            <div class="profile-menu">
+                <div class="profile-avatar"><i class="fa-solid fa-user"></i></div>
+                <span class="profile-name" id="caregiverName">Zorgverlener</span>
+            </div>
+        </header>
+
+        <div id="pageMessage" class="alert" role="alert"></div>
+
+        <section class="content-section">
+            <div class="section-header">
+                <h2>Alle voorraadbewegingen</h2>
+            </div>
+
+            <div class="filter-bar">
+                <label class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="movementSearch"
+                           placeholder="Zoek op patiënt, materiaal, type of opmerking..."
+                           aria-label="Zoek voorraadbewegingen">
+                </label>
+                <span class="result-count" id="resultCount">Laden...</span>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th><button class="sort-button" type="button" data-sort="datum">Datum en tijd <i class="fa-solid fa-sort"></i></button></th>
+                        <th><button class="sort-button" type="button" data-sort="patientNaam">Patiënt <i class="fa-solid fa-sort"></i></button></th>
+                        <th><button class="sort-button" type="button" data-sort="materialNaam">Materiaal <i class="fa-solid fa-sort"></i></button></th>
+                        <th><button class="sort-button" type="button" data-sort="type">Type beweging <i class="fa-solid fa-sort"></i></button></th>
+                        <th><button class="sort-button" type="button" data-sort="aantal">Aantal <i class="fa-solid fa-sort"></i></button></th>
+                        <th><button class="sort-button" type="button" data-sort="uitgevoerdDoorNaam">Uitgevoerd door <i class="fa-solid fa-sort"></i></button></th>
+                        <th>Van / naar</th>
+                        <th>Opmerking</th>
+                    </tr>
+                    </thead>
+                    <tbody id="movementsTableBody">
+                    <tr>
+                        <td colspan="8"><div class="loading">Voorraadgeschiedenis laden...</div></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
