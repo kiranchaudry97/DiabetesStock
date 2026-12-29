@@ -1,3 +1,4 @@
+
 package be.ehb.diabetesstock.entity;
 
 import jakarta.persistence.*;
@@ -8,7 +9,9 @@ import lombok.Setter;
 @Table(
         name = "stocks",
         uniqueConstraints = {
-                @UniqueConstraint(columnNames = {"user_id", "material_id"})
+                @UniqueConstraint(
+                        columnNames = {"user_id", "material_id"}
+                )
         }
 )
 @Getter
@@ -20,7 +23,7 @@ public class Stock {
     private Integer id;
 
     @ManyToOne
-    @JoinColumn(name = "user_id", nullable = false)
+    @JoinColumn(name = "user_id", nullable = true)
     private User user;
 
     @ManyToOne
