@@ -1,5 +1,5 @@
-package be.ehb.diabetesstock.entity;
 
+package be.ehb.diabetesstock.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -26,4 +26,11 @@ public class User {
 
     @Column(nullable = false, length = 20)
     private String rol;
+
+    @Column(name = "rijksregisternummer", length = 15)
+    private String rijksregisternummer;
+
+    // Accountstatus
+    @Column(nullable = false)
+    private boolean actief = true;
 }
