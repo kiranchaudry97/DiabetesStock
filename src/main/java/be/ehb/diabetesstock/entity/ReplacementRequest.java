@@ -1,3 +1,4 @@
+
 package be.ehb.diabetesstock.entity;
 
 import jakarta.persistence.*;
@@ -16,20 +17,20 @@ public class ReplacementRequest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    @ManyToOne
-    @JoinColumn(name = "defect_report_id", nullable = false)
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "defect_report_id", nullable = false, unique = true)
     private DefectReport defectReport;
 
-    @ManyToOne
-    @JoinColumn(name = "appointment_id")
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "appointment_id", unique = true)
     private Appointment appointment;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "behandelaar_id", nullable = false)
     private User behandelaar;
 
     @Column(nullable = false)
-    private Integer aantal;
+    private Integer aantal = 1;
 
     @Column(nullable = false, length = 30)
     private String status;
