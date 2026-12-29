@@ -1,0 +1,1053 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Zorgverlener Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../../css/nav.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --background: #f4f6fb;
+            --white: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #16a34a;
+            --red: #dc2626;
+            --orange: #ea580c;
+            --shadow: 0 3px 14px rgba(15, 23, 42, .05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        /* PAGINA-INHOUD */
+
+        .caregiver-main {
+            padding: 22px 24px;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 19px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-heading-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .page-heading-text h1 {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -.4px;
+            color: var(--text);
+        }
+
+        .page-heading-text p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .notification-button {
+            position: relative;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 9px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .notification-button:hover {
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .notification-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            border-radius: 20px;
+            background: var(--red);
+            color: white;
+            font-size: 8px;
+            display: grid;
+            place-items: center;
+            border: 2px solid white;
+        }
+
+        .profile-menu {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 11px 6px 7px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 9px;
+        }
+
+        .profile-menu .profile-avatar {
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .profile-name {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* STATISTIEKEN */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow);
+            min-height: 78px;
+        }
+
+        .stat-icon {
+            width: 41px;
+            height: 41px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .stat-icon.orange {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .stat-icon.red {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        .stat-info p:first-child {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .stat-info h3 {
+            font-size: 21px;
+            line-height: 1.4;
+            margin: 1px 0;
+            font-weight: 700;
+        }
+
+        .stat-info p:last-child {
+            font-size: 9px;
+            color: #94a3b8;
+        }
+
+        /* DASHBOARD GRID */
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+            gap: 14px;
+            align-items: start;
+        }
+
+        .dashboard-column {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        /* CONTENT CARDS */
+
+        .content-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .section-header {
+            min-height: 43px;
+            padding: 11px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .section-link {
+            font-size: 9px;
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .section-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ZOEKVELD */
+
+        .filter-bar {
+            padding: 10px 13px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: min(100%, 280px);
+            height: 34px;
+            padding: 0 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #94a3b8;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+        }
+
+        .search-box i {
+            font-size: 11px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            font-size: 9px;
+            color: var(--text);
+        }
+
+        /* PATIËNTENTABEL */
+
+        .table-container {
+            max-height: 260px;
+            overflow: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 460px;
+        }
+
+        .data-table th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: #f8fafc;
+            color: #64748b;
+            text-align: left;
+            font-size: 9px;
+            font-weight: 600;
+            padding: 11px 12px;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 11px 12px;
+            border-bottom: 1px solid #f0f2f6;
+            font-size: 9px;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .data-table button,
+        .data-table .btn,
+        .data-table a.button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 11px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            font-size: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .data-table button:hover,
+        .data-table .btn:hover,
+        .data-table a.button:hover {
+            background: var(--primary-dark);
+        }
+
+        .table-container::-webkit-scrollbar,
+        .material-list::-webkit-scrollbar,
+        #upcomingAppointments::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb,
+        .material-list::-webkit-scrollbar-thumb,
+        #upcomingAppointments::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* VOORRAAD */
+
+        .material-list {
+            padding: 7px 13px;
+            max-height: 270px;
+            overflow: auto;
+        }
+
+        .material-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 4px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .material-item:last-child {
+            border-bottom: none;
+        }
+
+        .material-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 11px;
+            background: #eff6ff;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .material-icon svg {
+            width: 34px;
+            height: 34px;
+            display: block;
+        }
+
+        .material-icon i {
+            font-size: 19px;
+        }
+
+        .material-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .material-details h3 {
+            font-size: 11px;
+            font-weight: 600;
+            color: #172033;
+        }
+
+        .material-details p {
+            font-size: 9px;
+            color: #64748b;
+            margin-top: 3px;
+        }
+
+        .material-details .status-badge {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 8px;
+            font-weight: 600;
+        }
+
+        .material-quantity {
+            font-size: 11px;
+            font-weight: 700;
+            color: #172033;
+            white-space: nowrap;
+        }
+
+        /* VOLGENDE AFSPRAKEN */
+
+        #upcomingAppointments {
+            padding: 10px 13px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        #upcomingAppointments .appointment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            width: 100%;
+        }
+
+        #upcomingAppointments .appointment-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 11px 12px;
+            background: #fff;
+            border: 1px solid #edf0f5;
+            border-radius: 9px;
+            transition: background .2s, border-color .2s;
+        }
+
+        #upcomingAppointments .appointment-item:hover {
+            background: #f8fbff;
+            border-color: #dbeafe;
+        }
+
+        #upcomingAppointments .appointment-date {
+            width: 48px;
+            min-width: 48px;
+            height: 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #eff6ff;
+            color: #2563eb;
+            border-radius: 9px;
+            text-align: center;
+            padding: 5px;
+        }
+
+        #upcomingAppointments .appointment-date strong {
+            display: block;
+            font-size: 15px;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        #upcomingAppointments .appointment-date span {
+            display: block;
+            font-size: 8px;
+            text-transform: lowercase;
+            margin-top: 2px;
+        }
+
+        #upcomingAppointments .appointment-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #upcomingAppointments .appointment-details h4 {
+            font-size: 10px;
+            font-weight: 600;
+            color: #172033;
+            margin: 0;
+        }
+
+        #upcomingAppointments .appointment-details p {
+            font-size: 9px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        #upcomingAppointments .status-badge {
+            flex-shrink: 0;
+            font-size: 8px;
+            font-weight: 600;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        /* RECENTE BEWEGINGEN */
+
+        #recentMovements {
+            padding: 9px 11px;
+        }
+
+        #recentMovements .data-table {
+            min-width: 420px;
+        }
+
+        #recentMovements .data-table th,
+        #recentMovements .data-table td {
+            padding: 9px 10px;
+            font-size: 8px;
+        }
+
+        /* EMPTY STATE / LOADING */
+
+        .empty-state {
+            padding: 23px 14px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state > i {
+            font-size: 23px;
+            color: #cbd5e1;
+            margin-bottom: 9px;
+        }
+
+        .empty-state h3 {
+            font-size: 11px;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+
+        .empty-state p {
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 24px 12px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        /* MELDING */
+
+        .alert {
+            margin-top: 13px;
+            padding: 10px 13px;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 9px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .caregiver-main {
+                padding: 16px 13px;
+            }
+
+            .page-header {
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .page-heading {
+                gap: 9px;
+            }
+
+            .page-heading-icon {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 16px;
+            }
+
+            .page-heading-text h1 {
+                font-size: 18px;
+            }
+
+            .page-heading-text p {
+                max-width: 230px;
+                line-height: 1.6;
+            }
+
+            .header-actions {
+                gap: 7px;
+            }
+
+            .profile-name {
+                display: none;
+            }
+
+            .profile-menu {
+                padding: 5px;
+            }
+
+            .dashboard-grid,
+            .dashboard-column {
+                gap: 10px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+            }
+
+            .section-link {
+                font-size: 8px;
+            }
+
+            #upcomingAppointments .appointment-item {
+                gap: 9px;
+                padding: 9px;
+            }
+
+            #upcomingAppointments .appointment-date {
+                width: 43px;
+                min-width: 43px;
+                height: 43px;
+            }
+
+            #upcomingAppointments .status-badge {
+                font-size: 7px;
+                padding: 4px 6px;
+            }
+        }
+    </style>
+
+    <script src="../../js/caregiver/caregiver-dashboard.js" defer></script>
+</head>
+
+<body>
+
+<div class="caregiver-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="caregiver-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <h2>Diabetes<span>Stock</span></h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="caregiver-dashboard.html" class="sidebar-link active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="patients.html" class="sidebar-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Patiënten</span>
+            </a>
+
+            <a href="general-stock.html" class="sidebar-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Voorraad materialen</span>
+            </a>
+
+            <a href="transfer-materials.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Materiaal toewijzen</span>
+            </a>
+
+            <a class="sidebar-link active" href="appointments_notifcations.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Afspraken &amp; meldingen</span>
+            </a>
+            <a href="settings.html" class="sidebar-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-logout">
+            <a href="../../login.html"
+               class="sidebar-link"
+               id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Uitloggen</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="caregiver-main">
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div class="page-heading">
+
+                <div class="page-heading-icon">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+
+                <div class="page-heading-text">
+                    <h1 id="welcomeMessage">Hallo, Zorgverlener</h1>
+
+                    <p>
+                        Hier is een overzicht van je patiënten,
+                        voorraad, meldingen en komende afspraken.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <button class="notification-button"
+                        type="button"
+                        title="Meldingen"
+                        aria-label="Meldingen"
+                        onclick="window.location.href='appointments_notifcations.html'">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    <span class="notification-count"
+                          id="notificationCount">0</span>
+                </button>
+
+                <div class="profile-menu">
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <span class="profile-name"
+                          id="caregiverName">Zorgverlener</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STATISTIEKEN -->
+
+        <section class="stats-grid">
+
+            <article class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="stat-info">
+                    <p>Gekoppelde patiënten</p>
+                    <h3 id="totalPatients">--</h3>
+                    <p>Actieve patiënten</p>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+
+                <div class="stat-info">
+                    <p>Voorraad materialen</p>
+                    <h3 id="totalStock">--</h3>
+                    <p>Stuks in voorraad</p>
+                </div>
+
+            </article>
+
+
+            <article class="stat-card">
+
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-bell"></i>
+                </div>
+
+                <div class="stat-info">
+                    <p>Nieuwe meldingen</p>
+                    <h3 id="totalDefects">--</h3>
+                    <p>Defectmeldingen</p>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- DASHBOARD -->
+
+        <section class="dashboard-grid">
+
+            <!-- LINKER KOLOM -->
+
+            <div class="dashboard-column">
+
+                <!-- PATIËNTEN -->
+
+                <section class="content-section">
+
+                    <div class="section-header">
+
+                        <h2>Gekoppelde patiënten</h2>
+
+                        <a href="patients.html" class="section-link">
+                            Alle patiënten bekijken
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="filter-bar">
+
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                    type="search"
+                                    id="patientSearch"
+                                    placeholder="Zoek op naam of e-mailadres..."
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table class="data-table">
+
+                            <thead>
+                            <tr>
+                                <th>Patiënt</th>
+                                <th>E-mailadres</th>
+                                <th>Status</th>
+                                <th>Acties</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="patientsTableBody">
+
+                            <tr>
+                                <td colspan="4">
+                                    <div class="loading">
+                                        Patiënten laden...
+                                    </div>
+                                </td>
+                            </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- RECENTE VOORRAADBEWEGINGEN -->
+
+                <section class="content-section">
+
+                    <div class="section-header">
+
+                        <h2>Recente voorraadbewegingen</h2>
+
+                        <a href="stock-movements.html" class="section-link">
+                            Geschiedenis bekijken
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="empty-state" id="recentMovements">
+
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        <h3>Voorraadgeschiedenis</h3>
+
+                        <p>
+                            De voorraadbewegingen worden hier weergegeven.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- RECHTER KOLOM -->
+
+            <div class="dashboard-column">
+
+                <!-- VOORRAAD -->
+
+                <section class="content-section">
+
+                    <div class="section-header">
+
+                        <h2>Voorraad (top 3)</h2>
+
+                        <a href="general-stock.html" class="section-link">
+                            Alle voorraad bekijken
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="material-list" id="dashboardStockList">
+
+                        <div class="loading">
+                            Voorraad laden...
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- AFSPRAKEN -->
+
+                <section class="content-section">
+
+                    <div class="section-header">
+
+                        <h2>Volgende afspraken</h2>
+
+                        <a href="appointments_notifcations.html" class="section-link">
+                            Alle afspraken bekijken
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </div>
+
+                    <div class="empty-state" id="upcomingAppointments">
+
+                        <i class="fa-solid fa-calendar-days"></i>
+
+                        <h3>Afsprakenoverzicht</h3>
+
+                        <p>
+                            De komende afspraken worden hier weergegeven.
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+
+        <!-- ALGEMENE MELDING -->
+
+        <div id="dashboardMessage"
+             class="alert"
+             style="display: none;"
+             role="alert">
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
