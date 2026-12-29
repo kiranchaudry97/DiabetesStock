@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Materiaal toewijzen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../../css/nav.css">
+
+    <script src="../../js/caregiver/transfer-materials.js" defer></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --background: #f4f6fb;
+            --white: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #15803d;
+            --green-soft: #f0fdf4;
+            --red: #dc2626;
+            --red-soft: #fef2f2;
+            --orange: #ea580c;
+            --orange-soft: #fff7ed;
+            --purple: #7c3aed;
+            --purple-soft: #f5f3ff;
+            --shadow: 0 3px 14px rgba(15, 23, 42, .05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* LAYOUT */
+
+        .dashboard-layout {
+            min-height: 100vh;
+        }
+
+        /* Gedeelde navigatie staat in nav.css */
+
+        .caregiver-main {
+            min-height: 100vh;
+            padding: 22px 24px;
+        }
+
+        /* PAGE HEADER */
+
+        .transfer-page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .transfer-page-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-heading-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .transfer-page-header h1 {
+            margin: 0;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .transfer-page-header p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .transfer-user {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 12px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            box-shadow: var(--shadow);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .transfer-user-icon {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        /* TWO COLUMN LAYOUT */
+
+        .transfer-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(280px, .85fr);
+            gap: 16px;
+            align-items: start;
+        }
+
+        .transfer-main-column,
+        .transfer-side-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        /* PANELS */
+
+        .transfer-panel,
+        .transfer-side-panel {
+            padding: 17px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .transfer-section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .transfer-section-heading > i {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .transfer-section-heading h2 {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .transfer-description {
+            margin: 0 0 14px;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        /* PATIENT SELECT */
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            color: #475569;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .form-group select {
+            width: 100%;
+            min-height: 42px;
+            padding: 10px 12px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 10px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-group select:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .09);
+        }
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 10px 12px;
+            margin-top: 12px;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            background: var(--primary-soft);
+            color: #1e40af;
+            font-size: 9px;
+        }
+
+        .patient-info strong {
+            font-weight: 600;
+        }
+
+        /* MATERIAL NEED */
+
+        .need-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .need-item {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 13px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fbfcff;
+        }
+
+        .need-item-icon {
+            width: 31px;
+            height: 31px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .need-item-name {
+            color: #475569;
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        .need-item small {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .need-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: #f8fafc;
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        .need-note i {
+            margin-top: 2px;
+            color: var(--primary);
+        }
+        /* MATERIAL CARDS */
+
+        .material-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .transfer-material-card {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 10px;
+            padding: 13px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .transfer-material-card:hover {
+            border-color: #bfdbfe;
+            background: #fbfdff;
+        }
+
+        .transfer-material-card.selected {
+            border-color: #93c5fd;
+            background: #f8fbff;
+        }
+
+        .transfer-material-select {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .transfer-material-select input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .material-icon {
+            width: 37px;
+            height: 37px;
+            min-width: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .material-icon.sensor {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .material-icon.infusion {
+            background: var(--orange-soft);
+            color: var(--orange);
+        }
+
+        .material-icon.reservoir {
+            background: #ecfeff;
+            color: #0891b2;
+        }
+
+        .sensor-svg {
+            width: 25px;
+            height: 25px;
+            display: block;
+        }
+
+        .transfer-material-select strong {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .transfer-material-card > small {
+            grid-column: 1;
+            margin-left: 62px;
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        /* QUANTITY CONTROL */
+
+        .transfer-quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+        }
+
+        .quantity-btn { display: none; }
+
+        .material-quantity { pointer-events: none; }
+
+        .quantity-btn-original {
+            width: 29px;
+            height: 29px;
+            display: grid;
+            place-items: center;
+            border: none;
+            border-radius: 6px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .quantity-btn:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+        }
+
+        .quantity-btn:disabled {
+            opacity: .35;
+            cursor: not-allowed;
+        }
+
+        .material-quantity {
+            width: 42px;
+            height: 29px;
+            padding: 3px;
+            border: none;
+            outline: none;
+            background: transparent;
+            color: var(--text);
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .material-quantity:disabled {
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        /* NOTE */
+
+        textarea {
+            width: 100%;
+            min-height: 85px;
+            resize: vertical;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-size: 10px;
+            line-height: 1.6;
+            transition: .2s;
+        }
+
+        textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        /* SUMMARY */
+
+        .transfer-summary {
+            padding: 13px 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7;
+        }
+
+        .transfer-summary p {
+            margin: 0;
+        }
+
+        /* FEEDBACK MESSAGE */
+
+        #transferMessage {
+            display: none;
+            padding: 11px 13px;
+            border-radius: 8px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        #transferMessage:not(:empty) {
+            display: block;
+        }
+
+        #transferMessage.success {
+            color: var(--green);
+            background: var(--green-soft);
+            border: 1px solid #bbf7d0;
+        }
+
+        #transferMessage.error {
+            color: var(--red);
+            background: var(--red-soft);
+            border: 1px solid #fecaca;
+        }
+
+        #transferMessage.info {
+            color: var(--primary);
+            background: var(--primary-soft);
+            border: 1px solid #bfdbfe;
+        }
+
+        /* ACTION BUTTONS */
+
+        .transfer-submit-button {
+            width: 100%;
+            min-height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            border: none;
+            border-radius: 9px;
+            background: var(--primary);
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .transfer-submit-button:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .transfer-submit-button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .transfer-reset-button {
+            width: 100%;
+            min-height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: white;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: 500;
+            transition: .2s;
+        }
+
+        .transfer-reset-button:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        /* SIDE PANELS */
+
+        .side-panel-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 13px;
+            margin-bottom: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .side-panel-heading > i {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .side-panel-heading h3 {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .side-panel-heading p {
+            margin: 3px 0 0;
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        /* APPOINTMENT */
+
+        .next-appointment {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            padding: 13px;
+            border-radius: 9px;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .next-appointment strong {
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .next-appointment span {
+            color: var(--muted);
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        /* AVAILABLE STOCK */
+
+        .available-stock-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .available-stock-item {
+            display: grid;
+            grid-template-columns: 35px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f2f6;
+        }
+
+        .available-stock-item:last-child {
+            border-bottom: none;
+        }
+
+        .stock-item-icon {
+            width: 34px;
+            height: 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .stock-item-name strong {
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .stock-item-amount {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .stock-item-amount > strong {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stock-item-amount > span {
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        .stock-item-amount small {
+            color: var(--green);
+            font-size: 8px;
+        }
+
+        .stock-item-amount small b {
+            font-weight: 700;
+        }
+
+        .stock-overview-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 12px;
+            margin-top: 7px;
+            border-top: 1px solid var(--border);
+            color: var(--primary);
+            font-size: 9px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .stock-overview-link:hover {
+            color: var(--primary-dark);
+        }
+
+        /* INFORMATION */
+
+        .transfer-information {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 14px;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            background: var(--primary-soft);
+        }
+
+        .information-icon {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: white;
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .transfer-information h3 {
+            margin: 0 0 5px;
+            color: #1e40af;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .transfer-information p {
+            margin: 0;
+            color: #1e40af;
+            font-size: 8px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        .dashboard-footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 18px 0 5px;
+            margin-top: 18px;
+            color: #94a3b8;
+            font-size: 8px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .transfer-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .transfer-side-column {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .transfer-information {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .caregiver-main {
+                padding: 16px 12px;
+            }
+
+            .transfer-page-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .transfer-user {
+                align-self: flex-start;
+            }
+
+            .need-list {
+                grid-template-columns: 1fr;
+            }
+
+            .transfer-side-column {
+                display: flex;
+            }
+
+            .dashboard-footer {
+                flex-direction: column;
+            }
+
+            .transfer-material-card {
+                grid-template-columns: minmax(0, 1fr) auto;
+                padding: 11px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="caregiver-layout">
+
+    <!-- SIDEBAR: dezelfde gedeelde navigatie als de andere zorgverlenerpagina's -->
+
+    <aside class="caregiver-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h2>Diabetes<span>Stock</span></h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="caregiver-dashboard.html" class="sidebar-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="patients.html" class="sidebar-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Patiënten</span>
+            </a>
+
+            <a href="general-stock.html" class="sidebar-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Voorraad materialen</span>
+            </a>
+
+            <a href="transfer-materials.html" class="sidebar-link active">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Materiaal toewijzen</span>
+            </a>
+
+            <a class="sidebar-link active" href="appointments_notifcations.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Afspraken &amp; meldingen</span>
+            </a>
+
+            <a href="settings.html" class="sidebar-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-logout">
+            <a href="../../login.html" class="sidebar-link" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Uitloggen</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="caregiver-main">
+
+        <!-- HEADER -->
+
+        <header class="transfer-page-header">
+
+            <div class="transfer-page-heading">
+
+                <div class="page-heading-icon">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+
+                <div>
+                    <h1>Materiaal toewijzen</h1>
+                    <p>
+                        Wijs materialen toe vanuit de algemene voorraad
+                        en beheer de materiaalbehoefte van je patiënt.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="transfer-user">
+
+                <div class="transfer-user-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <span id="caregiverName">Zorgverlener</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- TWEEKOLOMS LAYOUT -->
+
+        <div class="transfer-layout">
+
+            <!-- LINKERKOLOM -->
+
+            <section class="transfer-main-column">
+
+                <!-- PATIËNT SELECTEREN -->
+
+                <div class="transfer-panel">
+
+                    <div class="transfer-section-heading">
+                        <i class="fa-solid fa-user"></i>
+                        <h2>Patiënt selecteren</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="patientSelect">
+                            Selecteer patiënt
+                        </label>
+
+                        <select id="patientSelect" required>
+                            <option value="">Selecteer een patiënt</option>
+                        </select>
+                    </div>
+
+                    <div id="patientInfo" class="patient-info" hidden>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <strong>Geselecteerde patiënt:</strong>
+                        <span id="selectedPatientName"></span>
+                    </div>
+
+                </div>
+
+
+                <!-- MATERIAALBEHOEFTE -->
+
+                <div class="transfer-panel">
+
+                    <div class="transfer-section-heading">
+                        <i class="fa-solid fa-calculator"></i>
+                        <h2>Berekende materiaalbehoefte</h2>
+                    </div>
+
+                    <p class="transfer-description">
+                        Benodigde materialen tot de volgende materiaalafspraak.
+                    </p>
+
+                    <div class="need-list" id="materialNeedInfo">
+
+                        <div class="need-item">
+                            <span class="need-item-icon">
+                                <svg class="sensor-svg"
+                                     viewBox="0 0 48 48"
+                                     aria-hidden="true">
+                                    <rect x="14" y="9" width="20" height="30"
+                                          rx="9" fill="white"
+                                          stroke="currentColor" stroke-width="2.5"/>
+                                    <circle cx="24" cy="23" r="5"
+                                            fill="currentColor"/>
+                                    <circle cx="24" cy="23" r="2"
+                                            fill="white"/>
+                                    <path d="M24 9 V6 M19 39 L17 42 M29 39 L31 42"
+                                          stroke="currentColor"
+                                          stroke-width="2"
+                                          stroke-linecap="round"/>
+                                </svg>
+                            </span>
+                            <span class="need-item-name">Sensoren</span>
+                            <small>-- stuks</small>
+                        </div>
+
+                        <div class="need-item">
+                            <span class="need-item-icon">
+                                <i class="fa-solid fa-syringe"></i>
+                            </span>
+                            <span class="need-item-name">Infusiesets</span>
+                            <small>-- stuks</small>
+                        </div>
+
+                        <div class="need-item">
+                            <span class="need-item-icon">
+                                <i class="fa-solid fa-vial"></i>
+                            </span>
+                            <span class="need-item-name">Reservoirs</span>
+                            <small>-- stuks</small>
+                        </div>
+
+                    </div>
+
+                    <p class="need-note">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span>
+                            De berekende behoefte is gebaseerd op de
+                            huidige patiëntenvoorraad en de volgende
+                            materiaalafspraak.
+                        </span>
+                    </p>
+
+                </div>
+
+
+                <!-- MATERIAAL TOEWIJZEN -->
+
+                <div class="transfer-panel">
+
+                    <div class="transfer-section-heading">
+                        <i class="fa-solid fa-box-open"></i>
+                        <h2>Materiaal toewijzen</h2>
+                    </div>
+
+                    <p class="transfer-description">
+                        Selecteer welke materialen je meegeeft. Het aantal wordt automatisch berekend.
+                    </p>
+
+                    <div class="material-list">
+
+                        <!-- SENSOR -->
+
+                        <article class="transfer-material-card"
+                                 data-material-id="1">
+
+                            <label class="transfer-material-select">
+
+                                <input type="checkbox"
+                                       class="material-checkbox"
+                                       value="1">
+
+                                <span class="material-icon sensor">
+                                    <svg class="sensor-svg"
+                                         viewBox="0 0 48 48"
+                                         aria-hidden="true">
+                                        <rect x="14" y="9"
+                                              width="20" height="30"
+                                              rx="9" fill="white"
+                                              stroke="currentColor"
+                                              stroke-width="2.5"/>
+                                        <circle cx="24" cy="23" r="5"
+                                                fill="currentColor"/>
+                                        <circle cx="24" cy="23" r="2"
+                                                fill="white"/>
+                                        <path d="M24 9 V6 M19 39 L17 42 M29 39 L31 42"
+                                              stroke="currentColor"
+                                              stroke-width="2"
+                                              stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+
+                                <strong>Sensoren</strong>
+
+                            </label>
+
+                            <div class="transfer-quantity-control">
+
+                                <button type="button"
+                                        class="quantity-btn"
+                                        data-action="decrease"
+                                        data-material-id="1"
+                                        aria-label="Minder sensoren">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+
+                                <input type="number"
+                                       id="quantity-1"
+                                       class="material-quantity"
+                                       data-material-id="1"
+                                       value="0"
+                                       min="0"
+                                       step="1"
+                                >
+
+                                <button type="button"
+                                        class="quantity-btn"
+                                        data-action="increase"
+                                        data-material-id="1"
+                                        aria-label="Meer sensoren">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+
+                            </div>
+
+                            <small>6 sensoren per verpakking</small>
+
+                        </article>
+
+
+                        <!-- INFUSIESETS -->
+
+                        <article class="transfer-material-card"
+                                 data-material-id="2">
+
+                            <label class="transfer-material-select">
+
+                                <input type="checkbox"
+                                       class="material-checkbox"
+                                       value="2">
+
+                                <span class="material-icon infusion">
+                                    <i class="fa-solid fa-syringe"></i>
+                                </span>
+
+                                <strong>Infusiesets</strong>
+
+                            </label>
+
+                            <div class="transfer-quantity-control">
+
+                                <button type="button"
+                                        class="quantity-btn"
+                                        data-action="decrease"
+                                        data-material-id="2"
+                                        aria-label="Minder infusiesets">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+
+                                <input type="number"
+                                       id="quantity-2"
+                                       class="material-quantity"
+                                       data-material-id="2"
+                                       value="0"
+                                       min="0"
+                                       step="1"
+                                >
+
+                                <button type="button"
+                                        class="quantity-btn"
+                                        data-action="increase"
+                                        data-material-id="2"
+                                        aria-label="Meer infusiesets">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+
+                            </div>
+
+                            <small>10 stuks per verpakking</small>
+
+                        </article>
+                        <!-- RESERVOIRS -->
+
+                        <article class="transfer-material-card"
+                                 data-material-id="3">
+
+                            <label class="transfer-material-select">
+
+                                <input type="checkbox"
+                                       class="material-checkbox"
+                                       value="3">
+
+                                <span class="material-icon reservoir">
+                                    <i class="fa-solid fa-vial"></i>
+                                </span>
+
+                                <strong>Reservoirs</strong>
+
+                            </label>
+
+                            <div class="transfer-quantity-control">
+
+                                <button type="button"
+                                        class="quantity-btn"
+                                        data-action="decrease"
+                                        data-material-id="3"
+                                        aria-label="Minder reservoirs">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+
+                                <input type="number"
+                                       id="quantity-3"
+                                       class="material-quantity"
+                                       data-material-id="3"
+                                       value="0"
+                                       min="0"
+                                       step="1"
+                                >
+
+                                <button type="button"
+                                        class="quantity-btn"
+                                        data-action="increase"
+                                        data-material-id="3"
+                                        aria-label="Meer reservoirs">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+
+                            </div>
+
+                            <small>10 stuks per verpakking</small>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+
+                <!-- OPMERKING -->
+
+                <div class="transfer-panel">
+
+                    <div class="transfer-section-heading">
+                        <i class="fa-solid fa-message"></i>
+                        <h2>Opmerking</h2>
+                    </div>
+
+                    <textarea id="transferNote"
+                              rows="3"
+                              placeholder="Bijvoorbeeld: materiaal meegegeven tijdens afspraak..."></textarea>
+
+                </div>
+
+
+                <!-- SAMENVATTING -->
+
+                <div id="transferSummary" class="transfer-summary">
+                    <p>Nog geen materialen geselecteerd.</p>
+                </div>
+
+
+                <!-- MELDINGEN -->
+
+                <div id="transferMessage" role="status"></div>
+
+
+                <!-- ACTIES -->
+
+                <button type="button"
+                        id="submitTransferButton"
+                        class="transfer-submit-button"
+                        disabled>
+                    <i class="fa-solid fa-box-open"></i>
+                    Toewijzen
+                </button>
+
+                <button type="button"
+                        id="resetTransferButton"
+                        class="transfer-reset-button">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    Formulier wissen
+                </button>
+
+            </section>
+
+
+            <!-- RECHTERKOLOM -->
+
+            <aside class="transfer-side-column">
+
+                <!-- VOLGENDE AFSPRAAK -->
+
+                <div class="transfer-side-panel">
+
+                    <div class="side-panel-heading">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <div>
+                            <h3>Volgende materiaalafspraak</h3>
+                            <p>Geplande afspraak</p>
+                        </div>
+                    </div>
+
+                    <div id="nextMaterialAppointment"
+                         class="next-appointment">
+                        <strong>Nog geen afspraak geselecteerd</strong>
+                        <span>
+                            Selecteer een patiënt om de volgende
+                            materiaalafspraak te bekijken.
+                        </span>
+                    </div>
+
+                </div>
+
+
+                <!-- ALGEMENE VOORRAAD -->
+
+                <div class="transfer-side-panel">
+
+                    <div class="side-panel-heading">
+                        <i class="fa-solid fa-warehouse"></i>
+                        <div>
+                            <h3>Algemene voorraad</h3>
+                            <p>Beschikbare materialen</p>
+                        </div>
+                    </div>
+
+                    <div class="available-stock-list">
+
+                        <!-- SENSORVOORRAAD -->
+
+                        <div class="available-stock-item">
+
+                            <div class="stock-item-icon">
+                                <svg class="sensor-svg"
+                                     viewBox="0 0 48 48"
+                                     aria-hidden="true">
+                                    <rect x="14" y="9"
+                                          width="20" height="30"
+                                          rx="9" fill="white"
+                                          stroke="currentColor"
+                                          stroke-width="2.5"/>
+                                    <circle cx="24" cy="23" r="5"
+                                            fill="currentColor"/>
+                                    <circle cx="24" cy="23" r="2"
+                                            fill="white"/>
+                                    <path d="M24 9 V6 M19 39 L17 42 M29 39 L31 42"
+                                          stroke="currentColor"
+                                          stroke-width="2"
+                                          stroke-linecap="round"/>
+                                </svg>
+                            </div>
+
+                            <div class="stock-item-name">
+                                <strong>Sensoren</strong>
+                            </div>
+
+                            <div class="stock-item-amount">
+                                <strong id="available-1">0</strong>
+                                <span>Beschikbaar</span>
+                                <small>Over: <b id="remaining-1">0</b></small>
+                            </div>
+
+                        </div>
+
+
+                        <!-- INFUSIESETS -->
+
+                        <div class="available-stock-item">
+
+                            <div class="stock-item-icon">
+                                <i class="fa-solid fa-syringe"></i>
+                            </div>
+
+                            <div class="stock-item-name">
+                                <strong>Infusiesets</strong>
+                            </div>
+
+                            <div class="stock-item-amount">
+                                <strong id="available-2">0</strong>
+                                <span>Beschikbaar</span>
+                                <small>Over: <b id="remaining-2">0</b></small>
+                            </div>
+
+                        </div>
+
+
+                        <!-- RESERVOIRS -->
+
+                        <div class="available-stock-item">
+
+                            <div class="stock-item-icon">
+                                <i class="fa-solid fa-vial"></i>
+                            </div>
+
+                            <div class="stock-item-name">
+                                <strong>Reservoirs</strong>
+                            </div>
+
+                            <div class="stock-item-amount">
+                                <strong id="available-3">0</strong>
+                                <span>Beschikbaar</span>
+                                <small>Over: <b id="remaining-3">0</b></small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <a href="general-stock.html"
+                       class="stock-overview-link">
+                        <span>Bekijk volledige voorraad</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <!-- INFORMATIE -->
+
+                <div class="transfer-information">
+
+                    <div class="information-icon">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+
+                    <div>
+                        <h3>Belangrijke informatie</h3>
+                        <p>
+                            De overdracht wordt automatisch geregistreerd.
+                            De algemene voorraad wordt verminderd en de
+                            voorraad van de patiënt wordt bijgewerkt.
+                        </p>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+            <span>© 2026 DiabetesStock. Alle rechten voorbehouden.</span>
+            <span>Beheer jouw diabetesmateriaal op één plek.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
