@@ -1,0 +1,161 @@
+/* ==========================================
+   DIABETESSTOCK - SHARED CAREGIVER NAVIGATION
+   ========================================== */
+
+:root {
+    --nav-width: 250px;
+    --nav-border: #e2e8f0;
+    --nav-text: #475569;
+    --nav-primary: #2563eb;
+    --nav-primary-soft: #eaf2ff;
+}
+
+.caregiver-layout {
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.caregiver-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--nav-width);
+    height: 100vh;
+    padding: 24px 16px;
+    background: #fff;
+    border-right: 1px solid var(--nav-border);
+    box-shadow: 3px 0 15px rgba(15, 23, 42, .035);
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+}
+
+/* BRAND */
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 9px;
+    margin-bottom: 36px;
+}
+
+.sidebar-brand .profile-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--nav-primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.sidebar-brand h2 {
+    font-size: 17px;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #172033;
+}
+
+.sidebar-brand h2 span {
+    color: var(--nav-primary);
+}
+
+/* NAVIGATION */
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: var(--nav-text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    transition: background .2s ease, color .2s ease;
+}
+
+.sidebar-link i {
+    width: 19px;
+    min-width: 19px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: var(--nav-primary-soft);
+    color: var(--nav-primary);
+}
+
+.sidebar-link.active {
+    font-weight: 600;
+}
+
+/* LOGOUT */
+
+.sidebar-logout {
+    margin-top: auto;
+}
+
+.sidebar-logout .sidebar-link {
+    color: #dc2626;
+}
+
+.sidebar-logout .sidebar-link:hover {
+    background: #fef2f2;
+}
+
+/* MAIN CONTENT */
+
+.caregiver-main {
+    margin-left: var(--nav-width);
+    width: calc(100% - var(--nav-width));
+    min-height: 100vh;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    :root {
+        --nav-width: 68px;
+    }
+
+    .caregiver-sidebar {
+        width: 68px;
+        padding: 18px 7px;
+    }
+
+    .sidebar-brand {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 25px;
+    }
+
+    .sidebar-brand h2,
+    .sidebar-link span {
+        display: none;
+    }
+
+    .sidebar-link {
+        justify-content: center;
+        padding: 13px 8px;
+    }
+
+    .sidebar-link i {
+        width: auto;
+        min-width: 0;
+    }
+}
