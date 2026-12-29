@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Mijn voorraad</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/patient.css">
+    <link rel="stylesheet" href="../../css/patient-nav.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ALGEMEEN */
+        .stock-page {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .stock-page button,
+        .stock-page input,
+        .stock-page select {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* TOPBAR */
+        .stock-page .topbar {
+            min-height: 76px;
+            padding: 14px 28px;
+            background: transparent;
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-shrink: 0;
+        }
+
+        .stock-page .topbar-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        .stock-page .topbar-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+            background: #e8efff;
+            border-radius: 12px;
+            font-size: 18px;
+        }
+
+        .stock-page .topbar-title h1 {
+            margin: 0;
+            color: #172033;
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.4;
+            letter-spacing: -0.3px;
+        }
+
+        .stock-page .topbar-title p {
+            margin: 3px 0 0;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .stock-page .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .stock-page .topbar-user .user-avatar {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e8efff;
+            color: #2563eb;
+            border-radius: 50%;
+            font-size: 13px;
+        }
+
+        .stock-page .topbar-user .user-details strong {
+            color: #172033;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .stock-page .topbar-user .user-details span {
+            color: #475569;
+            font-size: 10px;
+        }
+
+        .stock-page .user-arrow {
+            color: #64748b;
+        }
+
+        /* HOOFDINHOUD: MEER NAAR LINKS */
+        .stock-page .content-wrapper {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 0 0 clamp(20px, 4vw, 70px);
+            padding: 28px 36px 36px;
+            box-sizing: border-box;
+        }
+
+        /* ACTIES: LINKS UITGELIJND */
+        .stock-page .page-actions {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .stock-page .refresh-button {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 16px;
+            border: 1px solid #dbeafe;
+            border-radius: 9px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .stock-page .refresh-button:hover {
+            background: #dbeafe;
+        }
+
+        /* STATUSBERICHT */
+        .stock-page .stock-message {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        /* VOORRAADKAARTEN: ONDER ELKAAR */
+        .stock-page .stock-overview {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stock-page .material-card {
+            width: 100%;
+            min-width: 0;
+            min-height: 110px;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+            box-sizing: border-box;
+        }
+
+        /* MATERIAALICONEN */
+        .stock-page .material-icon {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+
+        .stock-page .material-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .stock-page .sensor-icon {
+            color: #0284c7;
+            background: #e0f2fe;
+        }
+
+        .stock-page .infusion-icon {
+            color: #7c3aed;
+            background: #f3e8ff;
+        }
+
+        .stock-page .reservoir-icon {
+            color: #16a34a;
+            background: #dcfce7;
+        }
+
+        /* MATERIAALINFORMATIE */
+        .stock-page .material-information {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .stock-page .material-information h3 {
+            margin: 0 0 5px;
+            color: #172033;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .stock-page .material-information p {
+            margin: 0;
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* VOORRAADHOEVEELHEID */
+        .stock-page .quantity-badge {
+            min-width: 68px;
+            min-height: 64px;
+            flex-shrink: 0;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            background: #eff6ff;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        .stock-page .quantity-badge strong {
+            color: #172033;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .stock-page .quantity-badge span {
+            color: #64748b;
+            font-size: 9px;
+        }
+
+        /* INFORMATIEKAART */
+        .stock-page .dashboard-card {
+            width: 100%;
+            max-width: none !important;
+            margin-top: 0 !important;
+            padding: 24px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+            box-sizing: border-box;
+        }
+
+        .stock-page .dashboard-card .card-header {
+            margin-bottom: 12px;
+        }
+
+        .stock-page .dashboard-card .card-header h2 {
+            margin: 0;
+            color: #172033;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .stock-page .dashboard-card .card-header p {
+            margin: 5px 0 0;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        .stock-page .dashboard-card > p {
+            margin: 0;
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* TERUGLINK */
+        .stock-page .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 22px;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .stock-page .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER: TRANSPARANT */
+        .stock-page .dashboard-footer {
+            background: transparent !important;
+            border-top: none !important;
+            box-shadow: none !important;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .stock-page .content-wrapper {
+                margin-left: 20px;
+                max-width: calc(100% - 20px);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .stock-page .topbar {
+                padding: 12px 16px;
+                gap: 10px;
+            }
+
+            .stock-page .topbar-title {
+                gap: 10px;
+            }
+
+            .stock-page .topbar-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .stock-page .topbar-title h1 {
+                font-size: 16px;
+            }
+
+            .stock-page .topbar-title p {
+                font-size: 10px;
+            }
+
+            .stock-page .topbar-user .user-details {
+                display: none;
+            }
+
+            .stock-page .content-wrapper {
+                width: 100%;
+                max-width: 100%;
+                margin-left: 0;
+                padding: 20px 16px 28px;
+            }
+
+            .stock-page .material-card {
+                min-height: 100px;
+                padding: 16px;
+                gap: 12px;
+            }
+
+            .stock-page .material-icon {
+                width: 42px;
+                height: 42px;
+                flex-basis: 42px;
+            }
+
+            .stock-page .dashboard-card {
+                padding: 18px;
+            }
+        }
+    </style>
+
+    <script src="../../js/patient/stock.js" defer></script>
+</head>
+
+<body class="stock-page">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-logo">D</div>
+
+            <div class="brand-text">
+                <h2>DiabetesStock</h2>
+                <span>Materiaalbeheer</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="patient-dashboard.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="stock.html" class="nav-item active">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </span>
+                <span>Mijn voorraad</span>
+            </a>
+
+            <a href="receive-materials.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-plus"></i>
+                </span>
+                <span>Materialen ontvangen</span>
+            </a>
+
+            <a href="defect-report.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <span>Defect melden</span>
+            </a>
+
+            <a href="appointment.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </span>
+                <span>Mijn afspraken en meldingen</span>
+            </a>
+
+            <div class="navigation-divider"></div>
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../../login.html"
+               class="nav-item logout-link"
+               id="logoutButton">
+
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </span>
+
+                <span>Uitloggen</span>
+
+            </a>
+
+            <div class="sidebar-footer">
+                DiabetesStock © 2026
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <div class="topbar-icon" aria-hidden="true">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+
+                <div>
+                    <h1>Mijn voorraad</h1>
+                    <p>Bekijk je huidige diabetesmateriaalvoorraad.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-avatar" id="userAvatar">
+                    P
+                </div>
+
+                <div class="user-details">
+                    <strong id="userName">Patiënt</strong>
+                    <span>Mijn account</span>
+                </div>
+
+                <span class="user-arrow">▾</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="content-wrapper">
+
+            <!-- VERNIEUWKNOP LINKS -->
+            <section class="page-actions">
+
+                <button
+                        type="button"
+                        class="refresh-button"
+                        id="refreshStock">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round"
+                         width="17" height="17"
+                         aria-hidden="true">
+
+                        <path d="M20 7v5h-5"/>
+                        <path d="M4 17v-5h5"/>
+                        <path d="M5.6 9a7 7 0 0 1 11.6-2L20 12"/>
+                        <path d="M18.4 15a7 7 0 0 1-11.6 2L4 12"/>
+
+                    </svg>
+
+                    Voorraad vernieuwen
+
+                </button>
+
+            </section>
+
+
+            <!-- STATUS MESSAGE -->
+            <div
+                    class="stock-message"
+                    id="stockMessage"
+                    role="status"
+                    aria-live="polite">
+            </div>
+
+
+            <!-- STOCK OVERVIEW -->
+            <section class="stock-overview">
+
+                <!-- SENSORS -->
+                <article class="material-card">
+
+                    <div class="material-icon sensor-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-label="Sensoricoon">
+
+                            <circle cx="12" cy="11" r="8"/>
+                            <circle cx="12" cy="11" r="3"/>
+                            <path d="M12 19v3"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="material-information">
+                        <h3>Sensoren</h3>
+                        <p>Voor je glucosesensor</p>
+                    </div>
+
+                    <div class="quantity-badge">
+                        <strong id="sensorQuantity">—</strong>
+                        <span>stuks</span>
+                    </div>
+
+                </article>
+
+
+                <!-- INFUSION SETS -->
+                <article class="material-card">
+
+                    <div class="material-icon infusion-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-label="Infusieseticoon">
+
+                            <path d="M12 3v5"/>
+                            <path d="M9 8h6l2 3-5 5-5-5 2-3z"/>
+                            <path d="M12 16v4"/>
+                            <path d="M10 20h4"/>
+                            <path d="M17 11h3a2 2 0 0 1 2 2v2"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="material-information">
+                        <h3>Infusiesets</h3>
+                        <p>Voor je insulinepomp</p>
+                    </div>
+
+                    <div class="quantity-badge">
+                        <strong id="infusionQuantity">—</strong>
+                        <span>stuks</span>
+                    </div>
+
+                </article>
+
+
+                <!-- RESERVOIRS -->
+                <article class="material-card">
+
+                    <div class="material-icon reservoir-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             stroke-linecap="round"
+                             stroke-linejoin="round"
+                             aria-label="Reservoiricoon">
+
+                            <path d="M9 3h6v3H9z"/>
+                            <rect x="7" y="6" width="10" height="15" rx="2"/>
+                            <path d="M7 15h10"/>
+                            <path d="M10 3V1h4v2"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="material-information">
+                        <h3>Reservoirs</h3>
+                        <p>Voor je insulinepomp</p>
+                    </div>
+
+                    <div class="quantity-badge">
+                        <strong id="reservoirQuantity">—</strong>
+                        <span>stuks</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- INFORMATION PANEL -->
+            <section class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <h2>
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 width="19"
+                                 height="19"
+                                 style="vertical-align: -4px; margin-right: 5px;"
+                                 aria-hidden="true">
+
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 11v5"/>
+                                <path d="M12 8h.01"/>
+
+                            </svg>
+
+                            Over je voorraad
+                        </h2>
+
+                        <p>Belangrijke informatie over je materiaalbeheer.</p>
+                    </div>
+
+                </div>
+
+                <p>
+                    Je voorraad wordt bijgewerkt wanneer je materiaal ontvangt
+                    of verbruik registreert. Controleer regelmatig of je
+                    voldoende materiaal hebt tot je volgende afspraak.
+                </p>
+
+            </section>
+
+
+            <!-- BACK LINK -->
+            <a href="patient-dashboard.html" class="back-link">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round"
+                     width="17" height="17"
+                     aria-hidden="true">
+
+                    <path d="m15 18-6-6 6-6"/>
+                    <path d="M9 12h12"/>
+
+                </svg>
+
+                Terug naar Dashboard
+
+            </a>
+
+        </div>
+
+
+        <!-- FOOTER: TRANSPARANT -->
+        <footer class="dashboard-footer">
+
+            <span>
+                © 2026 DiabetesStock. Alle rechten voorbehouden.
+            </span>
+
+            <span>
+                Beheer jouw diabetesmateriaal op één plek.
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
