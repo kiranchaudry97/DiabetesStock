@@ -2,6 +2,8 @@
 package be.ehb.diabetesstock.dto;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.List;
 
 public record DefectReportResponse(
         Integer id,
@@ -14,6 +16,12 @@ public record DefectReportResponse(
         LocalDate defectdatum,
         String reden,
         String status,
-        String opmerking
-) {
-}
+        String opmerking,
+        LocalDateTime registratiedatum,
+
+        // Ophaalgegevens
+        LocalDate gekozenOphaaldatum,
+        LocalDateTime opgehaaldOp,
+        List<LocalDate> beschikbareOphaaldata,
+        String ophaalperiode
+) {}
