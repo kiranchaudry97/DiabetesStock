@@ -1,3 +1,4 @@
+
 package be.ehb.diabetesstock.entity;
 
 import jakarta.persistence.*;
