@@ -4,6 +4,8 @@ public record UserResponse(
         Integer id,
         String naam,
         String email,
-        String rol
+        String rol,
+        String rijksregisternummer,
+        boolean actief
 ) {
 }
