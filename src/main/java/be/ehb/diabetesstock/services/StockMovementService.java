@@ -43,6 +43,17 @@ public class StockMovementService {
         return stockMovementRepository.findByNaarUserId(userId);
     }
 
+    // Volledige voorraadgeschiedenis van een gebruiker
+    // Nieuwste voorraadbewegingen eerst
+    public List<StockMovement> findByUserId(Integer userId) {
+        return stockMovementRepository
+                .findByUitgevoerdDoorIdOrVanUserIdOrNaarUserIdOrderByDatumDesc(
+                        userId,
+                        userId,
+                        userId
+                );
+    }
+
     @Transactional
     public StockMovement save(StockMovement stockMovement) {
         return stockMovementRepository.save(stockMovement);
