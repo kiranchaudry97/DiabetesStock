@@ -1,0 +1,390 @@
+
+/* ========================================
+   1. Algemene instellingen
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f4f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    color: #20345e;
+}
+
+
+/* ========================================
+   2. Login container
+======================================== */
+
+.login-container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 550px;
+    background: #f3f4f6;
+    border-radius: 17px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+
+/* ========================================
+   3. Login kaart
+======================================== */
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    min-height: 420px;
+
+    background: #ffffff;
+    border-radius: 18px;
+
+    padding: 38px 42px;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ========================================
+   4. Login header
+======================================== */
+
+.login-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.login-header h1 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #20345e;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    font-size: 13px;
+    color: #999999;
+}
+
+
+/* ========================================
+   5. Login introductie
+======================================== */
+
+.login-intro {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.login-intro h2 {
+    font-size: 23px;
+    margin-bottom: 8px;
+    color: #20345e;
+}
+
+.login-intro p {
+    font-size: 13px;
+    color: #888888;
+}
+
+
+/* ========================================
+   6. Input velden
+======================================== */
+
+.input-group {
+    height: 50px;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+
+    border: 1px solid #dddddd;
+    border-radius: 9px;
+
+    margin-bottom: 20px;
+    padding: 0 13px;
+
+    background: #ffffff;
+
+    transition: border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-group:focus-within {
+    border-color: #20345e;
+    box-shadow: 0 0 0 2px rgba(32, 52, 94, 0.08);
+}
+
+
+/* ========================================
+   7. Input iconen
+======================================== */
+
+.input-icon {
+    width: 19px;
+    height: 19px;
+
+    color: #7d858b;
+
+    display: flex;
+    flex-shrink: 0;
+}
+
+.input-icon svg,
+.toggle-password svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ========================================
+   8. Input tekst
+======================================== */
+
+.input-group input {
+    width: 100%;
+    min-width: 0;
+
+    border: none;
+    outline: none;
+
+    padding: 0 12px;
+
+    font-size: 13px;
+    color: #333333;
+
+    background: transparent;
+}
+
+.input-group input::placeholder {
+    color: #999999;
+}
+
+
+/* ========================================
+   9. Wachtwoordveld
+======================================== */
+
+.password-group {
+    margin-top: 12px;
+}
+
+.toggle-password {
+    border: none;
+    background: none;
+
+    color: #7d858b;
+
+    width: 20px;
+    height: 20px;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    padding: 0;
+}
+
+.toggle-password:hover {
+    color: #20345e;
+}
+
+
+/* ========================================
+   10. Remember me + Wachtwoord vergeten
+======================================== */
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+/* Remember me */
+
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    font-size: 12px;
+    color: #555555;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+.remember-me input {
+    width: 15px;
+    height: 15px;
+
+    margin: 0;
+
+    accent-color: #20345e;
+    cursor: pointer;
+}
+
+.remember-me span {
+    line-height: 1.4;
+}
+
+
+/* Wachtwoord vergeten */
+
+.forgot-password {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.forgot-password a {
+    display: inline-block;
+
+    font-size: 12px;
+    color: #0756b5;
+
+    text-decoration: none;
+    text-align: right;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+
+/* ========================================
+   11. Inloggen knop
+======================================== */
+
+.login-button {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: #20345e;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    transition: background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.login-button:hover {
+    background: #172746;
+}
+
+.login-button:active {
+    transform: scale(0.98);
+}
+
+.login-button span {
+    font-size: 18px;
+}
+
+
+/* ========================================
+   12. Meldingen
+======================================== */
+
+.login-message {
+    font-size: 12px;
+    text-align: center;
+
+    margin-top: 12px;
+
+    color: #c0392b;
+}
+
+
+/* ========================================
+   13. Tablet
+======================================== */
+
+@media (max-width: 768px) {
+
+    .login-container {
+        min-height: 500px;
+        padding: 30px 20px;
+    }
+
+    .login-card {
+        max-width: 400px;
+        padding: 35px 32px;
+    }
+}
+
+
+/* ========================================
+   14. Smartphone
+======================================== */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .login-container {
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .login-card {
+        max-width: 100%;
+        min-height: auto;
+        padding: 32px 24px;
+    }
+
+    .login-header h1 {
+        font-size: 21px;
+    }
+
+    .login-intro h2 {
+        font-size: 21px;
+    }
+
+    .input-group {
+        height: 48px;
+    }
+
+    .login-button {
+        height: 46px;
+    }
+
+    .login-options {
+        gap: 8px;
+    }
+
+    .remember-me,
+    .forgot-password a {
+        font-size: 11px;
+    }
+}
