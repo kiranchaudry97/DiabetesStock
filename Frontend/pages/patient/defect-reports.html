@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Defect melden</title>
+
+    <!-- GOOGLE FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- GEDEELDE CSS -->
+    <link rel="stylesheet" href="../../css/patient.css">
+    <link rel="stylesheet" href="../../css/patient-nav.css">
+
+    <!-- JAVASCRIPT -->
+    <script src="../../js/patient/defect-reports.js" defer></script>
+
+    <style>
+        /* ==========================================
+           TOPBAR - ZONDER ACHTERGROND
+        ========================================== */
+
+        .topbar {
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        .topbar-title {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: transparent !important;
+        }
+
+        .page-title-icon {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #eaf1ff;
+            color: #2563eb;
+            font-size: 19px;
+        }
+
+        .topbar-title h1 {
+            margin: 0;
+            color: #172033;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .topbar-title p {
+            margin: 3px 0 0;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        /* ==========================================
+           DEFECT CARDS
+        ========================================== */
+
+        .defect-form-card,
+        .defect-history-card {
+            margin-bottom: 24px;
+        }
+
+        .defect-form-card .card-header h2,
+        .defect-history-card .card-header h2,
+        .receive-information .card-header h2 {
+            color: #172033;
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .defect-form-card .card-header h2 i {
+            color: #dc2626;
+        }
+
+        .defect-history-card .card-header h2 i,
+        .receive-information .card-header h2 i {
+            color: #2563eb;
+        }
+
+        .defect-form-card .card-header p,
+        .defect-history-card .card-header p {
+            color: #475569;
+        }
+
+        /* ==========================================
+           MATERIAL TYPE
+        ========================================== */
+
+        .defect-type-button {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        .defect-type-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 20px;
+        }
+
+        .defect-type-button strong {
+            display: block;
+            color: #172033;
+            font-weight: 600;
+        }
+
+        .defect-type-button small {
+            display: block;
+            margin-top: 4px;
+            color: #475569;
+        }
+
+        /* ==========================================
+           FORM LABELS AND ICONS
+        ========================================== */
+
+        .defect-form-grid .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #172033;
+            font-weight: 600;
+        }
+
+        .defect-form-grid .form-group label i {
+            width: 20px;
+            margin-right: 5px;
+            color: #475569;
+        }
+
+        .defect-form-grid input,
+        .defect-form-grid select,
+        .defect-form-grid textarea {
+            width: 100%;
+        }
+
+        /* ==========================================
+           DEFECT REPORT LIST
+        ========================================== */
+
+        .defect-reports-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .defect-report-item {
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .defect-report-item-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .defect-report-item-header h3 {
+            margin: 0;
+            color: #172033;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .defect-report-details {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .defect-report-detail {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .defect-detail-label {
+            color: #475569;
+            font-size: 13px;
+        }
+
+        .defect-detail-value {
+            color: #172033;
+            font-weight: 500;
+            overflow-wrap: anywhere;
+        }
+
+        /* ==========================================
+           STATUS BADGES
+        ========================================== */
+
+        .defect-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-new {
+            color: #1d4ed8;
+            background: #dbeafe;
+        }
+
+        .status-processing {
+            color: #92400e;
+            background: #fef3c7;
+        }
+
+        .status-completed {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .status-unknown {
+            color: #475569;
+            background: #f1f5f9;
+        }
+
+        /* ==========================================
+           INFORMATION CARD
+        ========================================== */
+
+        .receive-information p {
+            color: #172033;
+            line-height: 1.7;
+        }
+
+        /* ==========================================
+           EMPTY STATE
+        ========================================== */
+
+        .defect-history-card .empty-state-icon {
+            color: #64748b;
+            font-size: 32px;
+        }
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            .topbar-title h1 {
+                font-size: 18px;
+            }
+
+            .page-title-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .defect-report-details {
+                grid-template-columns: 1fr;
+            }
+
+            .defect-report-item-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="stock-page">
+
+<div class="dashboard-layout">
+
+    <!-- ==========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-logo">D</div>
+
+            <div class="brand-text">
+                <h2>DiabetesStock</h2>
+                <span>Materiaalbeheer</span>
+            </div>
+
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="patient-dashboard.html" class="nav-item">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="stock.html" class="nav-item">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </span>
+                <span>Mijn voorraad</span>
+            </a>
+
+            <a href="receive-materials.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-plus"></i>
+                </span>
+                <span>Materiaal ontvangen</span>
+            </a>
+
+
+
+            <a href="defect-reports.html" class="nav-item active">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <span>Defect melden</span>
+            </a>
+
+            <a href="appointments.html" class="nav-item active">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </span>
+                <span>Mijn afspraken en meldingen</span>
+            </a>
+
+
+            <div class="navigation-divider"></div>
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+            <a href="../../login.html" class="nav-item logout-link">
+                <span class="nav-icon">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </span>
+                <span>Uitloggen</span>
+            </a>
+
+            <div class="sidebar-footer">
+                DiabetesStock © 2026
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR ZOALS MIJN VOORRAAD -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <div class="page-title-icon">
+                    <i class="fa-solid fa-triangle-exclamation"
+                       aria-hidden="true"></i>
+                </div>
+
+                <div>
+                    <h1>Defect melden</h1>
+                    <p>Meld een defect aan je glucosesensor.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-avatar" id="userAvatar">P</div>
+
+                <div class="user-details">
+                    <strong id="userName">Patiënt</strong>
+                    <span>Mijn account</span>
+                </div>
+
+                <span class="user-arrow">▾</span>
+
+            </div>
+
+        </header>
+
+
+        <!-- ==========================================
+             PAGE CONTENT
+        ========================================== -->
+
+        <div class="content-wrapper">
+
+
+            <!-- 1. DEFECTMELDING INDIENEN -->
+
+            <section class="dashboard-card defect-form-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            <i class="fa-solid fa-triangle-exclamation"
+                               aria-hidden="true"></i>
+                            Sensor defect melden
+                        </h2>
+
+                        <p>
+                            Vul de gegevens van je defecte sensor in.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form id="defectReportForm">
+
+                    <!-- MATERIAAL -->
+
+                    <div class="form-group">
+
+                        <label>Materiaal</label>
+
+                        <div class="defect-type-button active">
+
+                            <span class="defect-type-icon">
+                                <i class="fa-solid fa-satellite-dish"
+                                   aria-hidden="true"></i>
+                            </span>
+
+                            <span>
+                                <strong>Defecte glucosesensor</strong>
+                                <small>Probleem met mijn sensor</small>
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FORM GRID -->
+
+                    <div class="defect-form-grid">
+
+                        <div class="form-group">
+
+                            <label for="serialNumber">
+                                <i class="fa-solid fa-barcode"
+                                   aria-hidden="true"></i>
+                                Serienummer
+                            </label>
+
+                            <input
+                                    type="text"
+                                    id="serialNumber"
+                                    name="serialNumber"
+                                    placeholder="Vul het serienummer in"
+                                    maxlength="100"
+                                    required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="reason">
+                                <i class="fa-solid fa-list-check"
+                                   aria-hidden="true"></i>
+                                Reden van het defect
+                            </label>
+
+                            <select
+                                    id="reason"
+                                    name="reason"
+                                    required
+                            >
+
+                                <option value="">
+                                    Selecteer een reden
+                                </option>
+
+                                <option value="FELL_OFF">
+                                    Sensor is losgekomen of afgevallen
+                                </option>
+
+                                <option value="REPLACE_MESSAGE">
+                                    Sensor geeft melding om te vervangen
+                                </option>
+
+                                <option value="NOT_RESPONDING">
+                                    Sensor reageert niet
+                                </option>
+
+                                <option value="NEEDLE_MISSING">
+                                    Naald ontbreekt
+                                </option>
+
+                                <option value="OTHER">
+                                    Andere
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="installationDate">
+                                <i class="fa-solid fa-calendar-plus"
+                                   aria-hidden="true"></i>
+                                Installatiedatum
+                            </label>
+
+                            <input
+                                    type="date"
+                                    id="installationDate"
+                                    name="installationDate"
+                                    required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="defectDate">
+                                <i class="fa-solid fa-calendar-xmark"
+                                   aria-hidden="true"></i>
+                                Defectdatum
+                            </label>
+
+                            <input
+                                    type="date"
+                                    id="defectDate"
+                                    name="defectDate"
+                                    required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label for="description">
+                                <i class="fa-solid fa-comment-dots"
+                                   aria-hidden="true"></i>
+                                Extra toelichting (optioneel)
+                            </label>
+
+                            <textarea
+                                    id="description"
+                                    name="description"
+                                    rows="4"
+                                    maxlength="255"
+                                    placeholder="Beschrijf wat er met je sensor is gebeurd..."
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- FEEDBACK -->
+
+                    <div
+                            class="stock-message"
+                            id="defectMessage"
+                            role="status"
+                            aria-live="polite"
+                            style="display: none;"
+                    ></div>
+
+
+                    <!-- FORM ACTIONS -->
+
+                    <div class="form-actions">
+
+                        <button
+                                type="submit"
+                                class="primary-button"
+                                id="defectSubmitButton"
+                        >
+                            <i class="fa-solid fa-paper-plane"
+                               aria-hidden="true"></i>
+                            Defectmelding indienen
+                        </button>
+
+                        <a
+                                href="patient-dashboard.html"
+                                class="secondary-button"
+                        >
+                            Annuleren
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- 2. MIJN DEFECTMELDINGEN -->
+
+            <section class="dashboard-card defect-history-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            <i class="fa-solid fa-clipboard-list"
+                               aria-hidden="true"></i>
+                            Mijn defectmeldingen
+                        </h2>
+
+                        <p>
+                            Bekijk de defectmeldingen die je eerder hebt
+                            ingediend en volg hun status op.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LOADING -->
+
+                <div
+                        id="defectReportsLoading"
+                        class="stock-message"
+                        style="display: none;"
+                >
+                    Je defectmeldingen worden opgehaald...
+                </div>
+
+
+                <!-- ERROR -->
+
+                <div
+                        id="defectReportsError"
+                        class="stock-message message-error"
+                        style="display: none;"
+                        role="alert"
+                ></div>
+
+
+                <!-- EMPTY STATE -->
+
+                <div
+                        id="defectReportsEmpty"
+                        class="empty-state"
+                        style="display: none;"
+                >
+
+                    <div class="empty-state-icon">
+                        <i class="fa-solid fa-circle-check"
+                           aria-hidden="true"></i>
+                    </div>
+
+                    <h3>Nog geen defectmeldingen</h3>
+
+                    <p>
+                        Je hebt momenteel nog geen defectmeldingen ingediend.
+                    </p>
+
+                </div>
+
+
+                <!-- DEFECT REPORT LIST -->
+
+                <div
+                        id="defectReportsList"
+                        class="defect-reports-list"
+                >
+                    <!-- JavaScript plaatst hier de defectmeldingen -->
+                </div>
+
+            </section>
+
+
+            <!-- 3. BELANGRIJKE INFORMATIE -->
+
+            <section class="dashboard-card receive-information">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2>
+                            <i class="fa-solid fa-circle-info"
+                               aria-hidden="true"></i>
+                            Belangrijke informatie
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <p>
+                    Bewaar indien mogelijk het serienummer van je defecte
+                    sensor. Met de installatie- en defectdatum kan de
+                    melding nauwkeuriger worden opgevolgd.
+                </p>
+
+            </section>
+
+
+            <!-- BACK LINK -->
+
+            <a href="patient-dashboard.html" class="back-link">
+                <i class="fa-solid fa-arrow-left"
+                   aria-hidden="true"></i>
+                Terug naar Dashboard
+            </a>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <span>
+                © 2026 DiabetesStock. Alle rechten voorbehouden.
+            </span>
+
+            <span>
+                Beheer jouw diabetesmateriaal op één plek.
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
