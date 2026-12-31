@@ -1,0 +1,2447 @@
+
+<!DOCTYPE html>
+
+<html lang="nl">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>DiabetesStock | Afspraken en meldingen</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+    <link href="../../css/nav.css" rel="stylesheet"/>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --dark: #172033;
+            --text: #475569;
+            --muted: #94a3b8;
+            --background: #f5f7fb;
+            --white: #fff;
+            --border: #e8edf4;
+            --green: #16a34a;
+            --orange: #d97706;
+            --red: #dc2626;
+            --purple: #7c3aed;
+            --shadow: 0 4px 20px rgba(15,23,42,.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Poppins, sans-serif;
+            background: var(--background);
+            color: var(--dark);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .caregiver-main {
+            min-height: 100vh;
+            padding: 18px 24px;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 14px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-heading-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .page-heading-content h1 {
+            font-size: 22px;
+        }
+
+        .page-heading-content p {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 7px 11px;
+        }
+
+        .profile-icon {
+            width: 32px;
+            height: 32px;
+            background: #e0ecff;
+            color: var(--primary);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .profile strong {
+            font-size: 10px;
+            display: block;
+        }
+
+        .profile small {
+            font-size: 8px;
+            color: var(--muted);
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 9px;
+            font-size: 10px;
+            margin-bottom: 12px;
+        }
+
+        .message.success {
+            color: #166534;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .message.error {
+            color: #991b1b;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        /* STATISTIEKEN */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .stat-card,
+        .content-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card {
+            padding: 11px 13px;
+        }
+
+        .stat-icon {
+            width: 29px;
+            height: 29px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 7px;
+            font-size: 12px;
+        }
+
+        .blue {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .orange {
+            background: #fff7ed;
+            color: #ea580c;
+        }
+
+        .purple {
+            background: #f5f3ff;
+            color: #7c3aed;
+        }
+
+        .green {
+            background: #f0fdf4;
+            color: #16a34a;
+        }
+
+        .stat-number {
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 2px;
+        }
+
+        /* SECTIEKOPPEN */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 17px 0 9px;
+        }
+
+        .section-heading .section-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: #eff6ff;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+        }
+
+        .section-heading h2 {
+            font-size: 13px;
+        }
+
+        .section-heading p {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* TABELLEN */
+
+        .card-header {
+            padding: 12px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h3 {
+            font-size: 12px;
+        }
+
+        .card-header p {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        .table-tools {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--muted);
+        }
+
+        .search-box input {
+            border: 0;
+            outline: 0;
+            width: 165px;
+            font-size: 9px;
+        }
+
+        .filter-select,
+        .field input,
+        .field select,
+        .field textarea {
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--text);
+            font-size: 9px;
+            outline: none;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            max-height: 250px;
+            overflow-y: auto;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            min-width: 700px;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            text-align: left;
+            background: #f8fafc;
+            padding: 10px 13px;
+            color: var(--muted);
+            font-size: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 10px 13px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 9px;
+            color: var(--text);
+        }
+
+        tbody tr:hover {
+            background: #fafcff;
+        }
+
+        .table-wrapper::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .table-wrapper::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        .table-wrapper::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .patient-cell {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .patient-avatar {
+            width: 27px;
+            height: 27px;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-weight: 600;
+            font-size: 9px;
+        }
+
+        .patient-name {
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 9px;
+        }
+
+        .subtext {
+            font-size: 8px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        /* STATUS */
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 7px;
+            border-radius: 20px;
+            font-size: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-badge:before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-new {
+            background: #fff7ed;
+            color: #c2410c;
+        }
+
+        .status-pending {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .status-completed {
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .status-cancelled {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+
+        /* KNOPPEN */
+
+        .btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 9px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--text);
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-danger {
+            background: #fef2f2;
+            color: var(--red);
+        }
+
+        .btn-manage {
+            border: 1px solid #dbeafe;
+            background: #eff6ff;
+            color: var(--primary);
+            border-radius: 8px;
+            padding: 6px 8px;
+            font-size: 8px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            opacity: .9;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px 18px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .empty-state i {
+            font-size: 23px;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+        }
+
+        /* INFOBALK */
+
+        .info-banner {
+            display: flex;
+            gap: 10px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            padding: 11px 14px;
+            border-radius: 10px;
+            margin-top: 12px;
+            color: #1d4ed8;
+        }
+
+        .info-banner p {
+            font-size: 9px;
+            color: #475569;
+            line-height: 1.5;
+            margin-top: 3px;
+        }
+
+        /* MODALS */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(15,23,42,.5);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal {
+            background: #fff;
+            width: 100%;
+            max-width: 570px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px #0002;
+        }
+
+        .modal-header,
+        .modal-footer {
+            padding: 15px 19px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .modal-header h3 {
+            font-size: 13px;
+        }
+
+        .modal-header p {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .modal-body {
+            padding: 19px;
+        }
+
+        .modal-footer {
+            border-top: 1px solid var(--border);
+            border-bottom: 0;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .close-btn {
+            border: 0;
+            background: #f1f5f9;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+        }
+
+
+        .appointment-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+        .appointment-detail-card {
+            background: #f8fafc;
+            border: 1px solid #eef2f7;
+            border-radius: 10px;
+            padding: 12px;
+            min-width: 0;
+        }
+        .appointment-detail-card label {
+            display: block;
+            color: var(--muted);
+            font-size: 9px;
+            margin-bottom: 6px;
+        }
+        .appointment-detail-card strong {
+            display: block;
+            color: var(--text);
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+        .appointment-detail-card.full { grid-column: 1 / -1; }
+        @media (max-width: 560px) {
+            .appointment-detail-grid { grid-template-columns: 1fr; }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field.full {
+            grid-column: 1/-1;
+        }
+
+        .field label {
+            font-size: 9px;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+        }
+
+        .field textarea {
+            min-height: 70px;
+            resize: vertical;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .detail-item {
+            background: #f8fafc;
+            padding: 10px;
+            border-radius: 9px;
+        }
+
+        .detail-item label {
+            display: block;
+            color: var(--muted);
+            font-size: 8px;
+            margin-bottom: 5px;
+        }
+
+        .detail-item strong {
+            font-size: 9px;
+        }
+
+        .section-title {
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 9px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .date-inputs {
+            display: grid;
+            gap: 8px;
+        }
+
+        .date-inputs input {
+            width: 100%;
+            padding: 9px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 9px;
+        }
+
+        .pickup-info {
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 9px;
+            padding: 10px;
+            font-size: 9px;
+            margin-top: 12px;
+        }
+
+        .appointment-details {
+            border-top: 1px solid var(--border);
+            margin-top: 17px;
+            padding-top: 14px;
+        }
+
+        .appointment-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 9px;
+            gap: 12px;
+        }
+
+        .appointment-row span {
+            color: var(--muted);
+        }
+
+        .appointment-row strong {
+            text-align: right;
+        }
+
+        @media(max-width:1100px) {
+            .caregiver-main {
+                padding: 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:750px) {
+            .caregiver-main {
+                padding: 15px 12px;
+            }
+
+            .profile {
+                padding: 7px;
+            }
+
+            .profile > div:last-child {
+                display: none;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+        }
+
+        @media(max-width:520px) {
+            .stats-grid {
+                gap: 7px;
+            }
+
+            .stat-card {
+                padding: 9px;
+            }
+
+            .stat-number {
+                font-size: 17px;
+            }
+
+            .card-header {
+                padding: 10px;
+            }
+
+            .table-tools {
+                width: 100%;
+                align-items: stretch;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            .form-grid,
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .modal-footer .btn {
+                flex: 1;
+            }
+
+            .page-heading-content h1 {
+                font-size: 18px;
+            }
+        }
+
+        /* Gecombineerde, rustige pagina-indeling */
+        .combined-tabs {
+            display:flex; gap:8px; padding:5px; margin: 4px 0 18px;
+            background:#eef2f7; border:1px solid #e5eaf1; border-radius:12px;
+            width:fit-content; max-width:100%;
+        }
+        .combined-tab {
+            display:inline-flex; align-items:center; justify-content:center; gap:8px;
+            border:0; border-radius:9px; padding:10px 18px; background:transparent;
+            color:#64748b; font-size:13px; font-weight:600; transition:.18s ease;
+        }
+        .combined-tab.active { background:#fff; color:#2563eb; box-shadow:0 1px 5px rgba(15,23,42,.08); }
+        .combined-tab:hover { color:#1d4ed8; }
+        .combined-panel { min-width:0; }
+        .combined-panel > .stats-grid { margin-top:0; }
+        .combined-panel .section-heading { margin-top:4px; }
+        .combined-panel .content-card, .combined-panel .content-section,
+        .combined-panel .table-container, .combined-panel .table-wrapper {
+            max-width:100%; min-width:0;
+        }
+        .combined-panel .info-banner { margin-top:12px; }
+        #notificationsPanel .content-section { margin-top:10px; }
+        #notificationsPanel .section-header { margin-bottom:12px; }
+        #notificationsPanel .notification-tabs { margin:12px 0 16px; }
+        #notificationsPanel .filter-bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+        #notificationsPanel .table-container { overflow-x:auto; }
+        @media (max-width:700px) {
+            .combined-tabs { width:100%; }
+            .combined-tab { flex:1; padding:10px 8px; font-size:12px; }
+            .caregiver-main { padding:14px; }
+        }
+
+
+        #reportDateFrom, #reportDateTo { min-height: 38px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: #fff; font: inherit; font-size: 12px; }
+
+    </style>
+    <style>
+        :root {
+            --ds-primary: #2563eb;
+            --ds-primary-dark: #1d4ed8;
+            --ds-primary-soft: #eff6ff;
+            --ds-bg: #f4f6fb;
+            --ds-text: #172033;
+            --ds-muted: #64748b;
+            --ds-border: #e2e8f0;
+            --ds-shadow: 0 3px 14px rgba(15, 23, 42, .05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--ds-bg);
+            color: var(--ds-text);
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* =====================================
+           MAIN CONTENT - NAVIGATIE IN nav.css
+        ===================================== */
+
+        .caregiver-main {
+            min-height: 100vh;
+            padding: 22px 24px;
+        }
+
+        /* =====================================
+           HEADER
+        ===================================== */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 0 0 20px;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-heading-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--ds-primary-soft);
+            color: var(--ds-primary);
+            font-size: 18px;
+        }
+
+        .page-heading-text {
+            min-width: 0;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: var(--ds-text);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .page-heading p {
+            margin: 4px 0 0;
+            color: var(--ds-muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .profile-menu {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 12px;
+            background: #fff;
+            border: 1px solid var(--ds-border);
+            border-radius: 9px;
+            box-shadow: var(--ds-shadow);
+        }
+
+        .caregiver-main .profile-avatar {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--ds-primary-soft);
+            color: var(--ds-primary);
+        }
+
+        .profile-name {
+            color: var(--ds-text);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* =====================================
+           STATISTIEKEN
+        ===================================== */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 17px;
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+            padding: 16px;
+            background: #fff;
+            border: 1px solid var(--ds-border);
+            border-radius: 12px;
+            box-shadow: var(--ds-shadow);
+        }
+
+        .stat-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        .stat-icon.red {
+            color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .stat-icon.orange {
+            color: #ea580c;
+            background: #fff7ed;
+        }
+
+        .stat-icon.blue {
+            color: var(--ds-primary);
+            background: var(--ds-primary-soft);
+        }
+
+        .stat-info p {
+            margin: 0;
+            color: var(--ds-muted);
+            font-size: 9px;
+            line-height: 1.5;
+        }
+
+        .stat-info h3 {
+            margin: 3px 0;
+            color: var(--ds-text);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        /* =====================================
+           CONTENT SECTIONS
+        ===================================== */
+
+        .content-section {
+            padding: 17px;
+            background: #fff;
+            border: 1px solid var(--ds-border);
+            border-radius: 12px;
+            box-shadow: var(--ds-shadow);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 0 0 13px;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            color: var(--ds-text);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            margin: 4px 0 0;
+            color: var(--ds-muted);
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        /* =====================================
+           TABS
+        ===================================== */
+
+        .notification-tabs {
+            display: flex;
+            gap: 7px;
+            padding-bottom: 13px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--ds-border);
+        }
+
+        .notification-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 13px;
+            border: 1px solid var(--ds-border);
+            border-radius: 8px;
+            background: #fff;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .notification-tab:hover,
+        .notification-tab.active {
+            color: var(--ds-primary);
+            background: var(--ds-primary-soft);
+            border-color: #bfdbfe;
+        }
+
+        /* =====================================
+           FILTERS
+        ===================================== */
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 13px 0;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 220px;
+            min-width: 180px;
+        }
+
+        .search-box i {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            color: #94a3b8;
+        }
+
+        .search-box input,
+        .filter-bar select,
+        .filter-bar input,
+        .notification-modal-form select {
+            min-height: 39px;
+            padding: 9px 11px;
+            border: 1px solid var(--ds-border);
+            border-radius: 8px;
+            outline: none;
+            background: #fff;
+            color: var(--ds-text);
+            font-size: 9px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding-left: 34px;
+        }
+
+        .filter-bar select,
+        .filter-bar input {
+            min-width: 145px;
+        }
+
+        .search-box input:focus,
+        .filter-bar select:focus,
+        .filter-bar input:focus,
+        .notification-modal-form select:focus {
+            border-color: var(--ds-primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+        }
+
+        .filter-bar label {
+            color: #475569;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        /* =====================================
+           TABELLEN
+        ===================================== */
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--ds-border);
+            border-radius: 9px;
+        }
+
+        .data-table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .data-table th {
+            padding: 12px 13px;
+            background: #f8fafc;
+            color: #64748b;
+            text-align: left;
+            font-size: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 12px 13px;
+            border-top: 1px solid #f0f2f6;
+            color: #475569;
+            font-size: 9px;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover {
+            background: #fbfdff;
+        }
+
+        .data-table th:last-child,
+        .data-table td:last-child {
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* =====================================
+           STATUS BADGES
+        ===================================== */
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-new {
+            color: #b42332;
+            background: #fdebed;
+        }
+
+        .status-pending {
+            color: #a45b08;
+            background: #fff1d6;
+        }
+
+        .status-completed {
+            color: #167747;
+            background: #e4f6ec;
+        }
+
+        .status-unknown {
+            color: #64748b;
+            background: #edf0f4;
+        }
+
+        /* =====================================
+           ACTIEKNOPPEN IN TABEL
+        ===================================== */
+
+        .table-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .table-actions button {
+            width: 31px;
+            height: 31px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            border: 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-view-report {
+            background: var(--ds-primary-soft);
+            color: var(--ds-primary);
+        }
+
+        .btn-view-report:hover {
+            background: #dbeafe;
+            transform: translateY(-1px);
+        }
+
+        .btn-edit-report {
+            background: #fff7ed;
+            color: #c47a20;
+        }
+
+        .btn-edit-report:hover {
+            background: #ffedd5;
+            transform: translateY(-1px);
+        }
+
+        /* =====================================
+           EMPTY STATE
+        ===================================== */
+
+        .empty-state {
+            padding: 28px 15px;
+            text-align: center;
+            color: var(--ds-muted);
+        }
+
+        .empty-state > i {
+            color: #94a3b8;
+            font-size: 25px;
+        }
+
+        .empty-state h3 {
+            margin: 10px 0 4px;
+            color: var(--ds-text);
+            font-size: 11px;
+        }
+
+        .empty-state p {
+            margin: 0;
+            font-size: 9px;
+        }
+
+        /* =====================================
+           MAANDELIJKSE ACTIES
+        ===================================== */
+
+        .monthly-actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 15px;
+        }
+
+        .monthly-actions button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 9px 13px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn-export {
+            background: var(--ds-primary-soft);
+            color: var(--ds-primary);
+        }
+
+        .btn-export:hover {
+            background: #dbeafe;
+        }
+
+        .btn-print {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-print:hover {
+            background: #e2e8f0;
+        }
+
+        /* =====================================
+           VERVANGINGSDISCLAIMER
+        ===================================== */
+
+        .replacement-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 11px 13px;
+            margin: 13px 0;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 9px;
+            color: #475569;
+            font-size: 9px;
+            line-height: 1.7;
+        }
+
+        .replacement-note i {
+            margin-top: 2px;
+            color: var(--ds-primary);
+        }
+
+        .replacement-note p {
+            margin: 0;
+        }
+
+        /* =====================================
+           MELDINGEN
+        ===================================== */
+
+        .message {
+            margin: 12px 0;
+            padding: 10px 13px;
+            border-radius: 8px;
+            font-size: 9px;
+        }
+
+        .message.success {
+            color: #167747;
+            background: #e4f6ec;
+        }
+
+        .message.error {
+            color: #b42332;
+            background: #fdebed;
+        }
+
+        /* =====================================
+           MODALS
+        ===================================== */
+
+        .notification-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(15, 23, 42, .48);
+            backdrop-filter: blur(3px);
+        }
+
+        .notification-modal-card {
+            width: min(100%, 520px);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 20px;
+            border: 1px solid var(--ds-border);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, .18);
+        }
+
+        .notification-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--ds-border);
+        }
+
+        .notification-modal-header h2 {
+            margin: 0;
+            color: var(--ds-text);
+            font-size: 15px;
+        }
+
+        .notification-modal-header p {
+            margin: 4px 0 0;
+            color: var(--ds-muted);
+            font-size: 9px;
+        }
+
+        .notification-modal-close {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .notification-modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .notification-modal-form label {
+            color: #475569;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .notification-modal-form select {
+            width: 100%;
+        }
+
+        .notification-modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .notification-modal-actions button {
+            min-height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 8px 13px;
+            border: 0;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .notification-modal-cancel {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .notification-modal-save {
+            background: var(--ds-primary);
+            color: #fff;
+        }
+
+        .notification-modal-save:hover {
+            background: var(--ds-primary-dark);
+        }
+
+        /* =====================================
+           DETAILS DEFECTMELDING
+        ===================================== */
+
+        .defect-details-heading {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            margin-bottom: 14px;
+            border-radius: 9px;
+            background: var(--ds-primary-soft);
+        }
+
+        .defect-type-icon {
+            width: 35px;
+            height: 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #fff;
+            color: var(--ds-primary);
+            font-size: 20px;
+        }
+
+        .defect-details-heading h3 {
+            margin: 0;
+            color: var(--ds-text);
+            font-size: 11px;
+        }
+
+        .defect-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .defect-detail-item {
+            min-width: 0;
+            padding: 10px 11px;
+            border: 1px solid var(--ds-border);
+            border-radius: 8px;
+        }
+
+        .defect-detail-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .defect-detail-item label {
+            color: var(--ds-muted);
+            font-size: 8px;
+        }
+
+        .defect-detail-item p {
+            margin: 4px 0 0;
+            color: var(--ds-text);
+            font-size: 9px;
+            overflow-wrap: anywhere;
+        }
+
+        /* =====================================
+           RESPONSIVE
+        ===================================== */
+
+        @media (max-width: 900px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .caregiver-main {
+                padding: 16px 13px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .page-header {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .page-heading h1 {
+                font-size: 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .notification-tabs {
+                overflow-x: auto;
+            }
+
+            .notification-tab {
+                white-space: nowrap;
+            }
+
+            .defect-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .defect-detail-item.full-width {
+                grid-column: auto;
+            }
+
+            .monthly-actions {
+                justify-content: flex-start;
+            }
+        }
+
+        /* =====================================
+           PRINT
+        ===================================== */
+
+        @media print {
+            @page {
+                size: landscape;
+                margin: 15mm;
+            }
+
+            .caregiver-sidebar,
+            .page-header,
+            .monthly-actions,
+            .notification-tabs {
+                display: none !important;
+            }
+
+            .caregiver-main {
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .content-section {
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+
+            .table-container {
+                overflow: visible !important;
+            }
+
+            table {
+                width: 100% !important;
+                border-collapse: collapse !important;
+            }
+
+            th, td {
+                border: 1px solid #ccc !important;
+                padding: 8px !important;
+                color: #222 !important;
+            }
+
+            tr {
+                break-inside: avoid;
+            }
+
+            .replacement-note {
+                background: white !important;
+                border: 1px solid #ccc !important;
+            }
+
+            body {
+                background: white !important;
+            }
+        }
+    </style><script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.1/jspdf.umd.min.js"></script><script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.2/jspdf.plugin.autotable.min.js"></script><style>
+    /* Rustige indeling: inhoud per tab, compacte statistieken en duidelijke hiërarchie */
+    .combined-tabs { margin: 8px 0 20px; }
+    .combined-panel { display:block; }
+    #appointmentsPanel > .stats-grid { grid-template-columns: repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+    #appointmentsPanel .stat-card, #notificationsPanel .stat-card { display:flex; align-items:center; gap:12px; min-height:76px; padding:14px 16px; }
+    #appointmentsPanel .stat-icon, #notificationsPanel .stat-icon { flex:0 0 36px; width:36px; height:36px; margin:0; }
+    #appointmentsPanel .stat-number { font-size:22px; }
+    #appointmentsPanel .stat-label { font-size:11px; }
+    #appointmentsPanel .section-heading { margin:22px 0 12px; }
+    #appointmentsPanel .content-card { margin-top:0 !important; }
+    #notificationsPanel > .stats-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:18px; }
+    #notificationsPanel .stat-info p { font-size:11px; }
+    #notificationsPanel .stat-info h3 { font-size:22px; margin:2px 0; }
+    #notificationsPanel .notification-tabs { display:flex; flex-wrap:wrap; gap:8px; padding:5px; background:#eef2f7; border-radius:12px; width:fit-content; margin:14px 0 18px; }
+    #notificationsPanel .notification-tab { border:0; border-radius:9px; padding:10px 15px; background:transparent; color:#64748b; font-size:12px; font-weight:600; }
+    #notificationsPanel .notification-tab.active { background:#fff; color:#2563eb; box-shadow:0 1px 5px rgba(15,23,42,.08); }
+    #notificationsPanel .notification-tab-content { margin-top:0; }
+    #notificationsPanel .section-header { margin:0 0 14px; }
+    #notificationsPanel .content-card { margin-top:0; }
+    #workflowTab .stats-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+    #workflowTab .section-heading { margin:0 0 12px; }
+    #workflowTab .info-banner { margin-top:14px; }
+    .table-wrapper, .table-container { overflow-x:auto; }
+    @media(max-width:900px) { #appointmentsPanel > .stats-grid, #workflowTab .stats-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:600px) { #appointmentsPanel > .stats-grid, #workflowTab .stats-grid, #notificationsPanel > .stats-grid { grid-template-columns:1fr; } #notificationsPanel .notification-tabs { width:100%; } #notificationsPanel .notification-tab { flex:1 1 100%; } }
+</style></head>
+<body>
+<div class="caregiver-layout">
+    <aside class="caregiver-sidebar">
+        <div class="sidebar-brand">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h2>Diabetes<span>Stock</span></h2>
+        </div>
+        <nav class="sidebar-navigation">
+            <a class="sidebar-link" href="caregiver-dashboard.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+            <a class="sidebar-link" href="patients.html">
+                <i class="fa-solid fa-users"></i>
+                <span>Patiënten</span>
+            </a>
+            <a class="sidebar-link" href="general-stock.html">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Voorraad materialen</span>
+            </a>
+            <a class="sidebar-link" href="transfer-materials.html">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Materiaal toewijzen</span>
+            </a>
+            <a class="sidebar-link active" href="appointments_notifcations.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Afspraken &amp; meldingen</span>
+            </a>
+            <a class="sidebar-link" href="settings.html">
+                <i class="fa-solid fa-gear"></i>
+                <span>Instellingen</span>
+            </a>
+        </nav>
+        <div class="sidebar-logout">
+            <a class="sidebar-link" href="../../login.html" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Uitloggen</span>
+            </a>
+        </div>
+    </aside>
+    <main class="caregiver-main">
+        <header class="topbar">
+            <div class="page-heading">
+                <div class="page-heading-icon">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <div class="page-heading-content">
+                    <h1>Afspraken &amp; meldingen</h1>
+                    <p>Beheer patiëntafspraken en volg defectmeldingen op één plek.</p>
+                </div>
+            </div>
+            <div class="profile">
+                <div class="profile-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div>
+                    <strong id="caregiverName">Zorgverlener</strong>
+                    <small>Beheeromgeving</small>
+                </div>
+            </div>
+        </header>
+        <div class="message" hidden="" id="appointmentsMessage"></div>
+        <nav aria-label="Paginaonderdelen" class="combined-tabs" role="tablist">
+            <button aria-controls="appointmentsPanel" aria-selected="true" class="combined-tab active" id="appointmentsPageTab" role="tab" type="button"><i class="fa-solid fa-calendar-days"></i> Afspraken</button>
+            <button aria-controls="notificationsPanel" aria-selected="false" class="combined-tab" id="notificationsPageTab" role="tab" type="button"><i class="fa-solid fa-bell"></i> Meldingen</button>
+        </nav>
+        <section aria-labelledby="appointmentsPageTab" class="combined-panel" id="appointmentsPanel" role="tabpanel">
+            <!-- DEFECTSTATISTIEKEN -->
+
+            <!-- GEWONE AFSPRAKEN -->
+
+            <!-- STATISTIEKEN GEWONE AFSPRAKEN -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-number" id="generalTotalCount">0</div>
+                    <div class="stat-label">Totaal afspraken</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-regular fa-clock"></i>
+                    </div>
+                    <div class="stat-number" id="generalPlannedCount">0</div>
+                    <div class="stat-label">Gepland</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-number" id="generalPickedCount">0</div>
+                    <div class="stat-label">Opgehaald</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-ban"></i>
+                    </div>
+                    <div class="stat-number" id="generalCancelledCount">0</div>
+                    <div class="stat-label">Geannuleerd</div>
+                </div>
+            </section>
+            <!-- TABEL GEWONE AFSPRAKEN -->
+            <section class="content-card">
+                <div class="card-header">
+                    <div>
+                        <h3>Overzicht patiëntafspraken</h3>
+                        <p>Automatisch aangemaakte materiaalafhalingen verschijnen hier.</p>
+                    </div>
+                    <div class="table-tools">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input id="generalSearch" placeholder="Zoek patiënt..." type="search"/>
+                        </div>
+                        <select class="filter-select" id="generalSortFilter" aria-label="Sorteer afspraken"><option value="date-desc">Nieuwste eerst</option><option value="date-asc">Oudste eerst</option><option value="patient-asc">Patiënt A–Z</option><option value="patient-desc">Patiënt Z–A</option><option value="type-asc">Type A–Z</option><option value="status">Per status</option></select>
+                        <select class="filter-select" id="generalStatusFilter">
+                            <option value="ALL">Alle statussen</option>
+                            <option value="GEPLAND">Gepland</option>
+                            <option value="GEDEELTELIJK_OVERGEDRAGEN">Gedeeltelijk overgedragen</option>
+                            <option value="OPGEHAALD">Opgehaald</option>
+                            <option value="GEANNULEERD">Geannuleerd</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>PATIËNT</th>
+                            <th>TYPE</th>
+                            <th>DATUM</th>
+                            <th>STATUS</th>
+                            <th>OPMERKING</th>
+                            <th>ACTIE</th>
+                        </tr>
+                        </thead>
+                        <tbody id="generalAppointmentsTable"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="generalAppointmentsEmpty">
+                    <i class="fa-regular fa-calendar-xmark"></i>
+                    <p>Er zijn geen afspraken gevonden.</p>
+                </div>
+            </section>
+            <!-- DEFECTMELDINGEN -->
+
+            <!-- INFOBALK -->
+            <section class="info-banner">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong style="font-size:10px">Materiaalafhaling</strong>
+                    <p>
+                        Automatisch aangemaakte materiaalafhalingen verschijnen
+                        in het afsprakenoverzicht. De zorgverlener bevestigt de
+                        effectieve materiaaloverdracht via
+                        <strong>Materiaal toewijzen</strong>. Een afspraak alleen
+                        verhoogt de patiëntvoorraad niet.
+                    </p>
+                </div>
+            </section>
+            <!-- INFOBALK DEFECTMELDINGEN -->
+
+        </section>
+        <section aria-labelledby="notificationsPageTab" class="combined-panel" hidden="" id="notificationsPanel" role="tabpanel">
+            <!-- Meldingen gebruiken de gedeelde paginaheader. --><!-- STATISTIEKEN --><!-- MELDINGEN --><div aria-live="polite" class="message" hidden="" id="notificationsMessage" role="status">
+        </div><!-- OVERZICHT --><section class="content-section">
+            <div class="section-header">
+                <h2>Overzicht</h2>
+            </div>
+            <!-- TABS -->
+            <div aria-label="Meldingen overzicht" class="notification-tabs" role="tablist"><button aria-controls="workflowTab" aria-selected="true" class="notification-tab active" id="workflowTabButton" role="tab" type="button"><i class="fa-solid fa-calendar-check"></i> Ophaalworkflow</button>
+                <button aria-controls="defectsTab" aria-selected="false" class="notification-tab" id="defectsTabButton" role="tab" type="button">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Defectmeldingen
+
+                </button>
+                <button aria-controls="monthlyTab" aria-selected="false" class="notification-tab" id="monthlyTabButton" role="tab" type="button">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Maandelijkse vervangingslijst
+
+                </button>
+                <button aria-controls="replacementsTab" aria-selected="false" class="notification-tab" id="replacementsTabButton" role="tab" type="button">
+                    <i class="fa-solid fa-repeat"></i>
+                    Sensorvervangingen
+                </button>
+            </div>
+            <!-- TAB 1: DEFECTMELDINGEN -->
+            <div aria-labelledby="workflowTabButton" class="notification-tab-content" id="workflowTab" role="tabpanel"><section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-file-circle-exclamation"></i>
+                    </div>
+                    <div class="stat-number" id="newCount">0</div>
+                    <div class="stat-label">Nieuwe meldingen</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div class="stat-number" id="waitingCount">0</div>
+                    <div class="stat-label">Wachten op patiënt</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-number" id="confirmedCount">0</div>
+                    <div class="stat-label">Afspraak bevestigd</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-number" id="completedCount">0</div>
+                    <div class="stat-label">Afgehandeld</div>
+                </div>
+            </section><section class="content-card" style="margin-top: 17px;">
+                <div class="card-header">
+                    <div>
+                        <h3>Defectmeldingen opvolgen</h3>
+                        <p>Bekijk de meldingen en beheer de ophaalafspraken.</p>
+                    </div>
+                    <div class="table-tools">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input id="appointmentSearch" placeholder="Zoek patiënt of serienummer..." type="search"/>
+                        </div>
+                        <select class="filter-select" id="appointmentStatusFilter">
+                            <option value="ALL">Alle statussen</option>
+                            <option value="NIEUW">Nieuw</option>
+                            <option value="IN_BEHANDELING">In behandeling</option>
+                            <option value="WACHT_OP_PATIENT">Wacht op patiënt</option>
+                            <option value="AFSPRAAK_BEVESTIGD">Afspraak bevestigd</option>
+                            <option value="OPGEHAALD">Opgehaald</option>
+                            <option value="AFGEHANDELD">Afgehandeld</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>PATIËNT</th>
+                            <th>SERIENUMMER</th>
+                            <th>INSTALLATIEDATUM</th>
+                            <th>DEFECTDATUM</th>
+                            <th>REDEN VAN DEFECT</th>
+                            <th>OPHAALDATUM</th>
+                            <th>STATUS</th>
+                            <th>ACTIE</th>
+                        </tr>
+                        </thead>
+                        <tbody id="appointmentsTable"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" id="appointmentsEmpty">
+                    <i class="fa-regular fa-folder-open"></i>
+                    <p>Geen defectmeldingen gevonden.</p>
+                </div>
+            </section><section class="info-banner">
+                <i class="fa-solid fa-circle-info"></i>
+                <div>
+                    <strong style="font-size:10px">Vaste ophaalperiode</strong>
+                    <p>
+                        De ophaling van een defecte sensor vindt plaats tussen
+                        <strong>12:00 en 15:00</strong>. De patiënt kiest één van
+                        de voorgestelde datums. Een defectmelding betekent niet
+                        automatisch dat materiaal effectief werd vervangen.
+                    </p>
+                </div>
+            </section></div><div aria-labelledby="defectsTabButton" class="notification-tab-content" hidden="True" id="defectsTab" role="tabpanel">
+            <div class="section-header">
+                <div>
+                    <h2>Defectmeldingen</h2>
+                    <p>
+                        Bekijk en volg defecte sensoren van patiënten op.
+                    </p>
+                </div>
+            </div>
+            <!-- FILTERS -->
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input aria-label="Zoek op patiënt of serienummer" id="reportSearch" placeholder="Zoek op patiënt of serienummer..." type="search"/>
+                </div>
+                <select aria-label="Sorteer defectmeldingen" id="reportSortFilter"><option value="date-desc">Nieuwste eerst</option><option value="date-asc">Oudste eerst</option><option value="patient-asc">Patiënt A–Z</option><option value="patient-desc">Patiënt Z–A</option><option value="serial-asc">Serienummer A–Z</option><option value="serial-desc">Serienummer Z–A</option><option value="status">Per status</option></select>
+                <input aria-label="Vanaf defectdatum" id="reportDateFrom" type="date" title="Vanaf defectdatum"/>
+                <input aria-label="Tot defectdatum" id="reportDateTo" type="date" title="Tot defectdatum"/>
+                <select aria-label="Filter op status" id="statusFilter">
+                    <option value="ALL">Alle statussen</option>
+                    <option value="NIEUW">Nieuw</option>
+                    <option value="IN_BEHANDELING">
+                        In behandeling
+                    </option>
+                </select>
+                <select aria-label="Filter op maand" id="monthFilter">
+                    <option value="ALL">Alle maanden</option>
+                </select>
+            </div>
+            <!-- DEFECTMELDINGEN TABEL -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                    <tr>
+                        <th>Patiënt</th>
+                        <th>Serienummer</th>
+                        <th>Installatiedatum</th>
+                        <th>Defectdatum</th>
+                        <th>Reden van defect</th>
+                        <th>Ophaaldatum</th>
+                        <th>Status</th>
+                        <th>Actie</th>
+                    </tr>
+                    </thead>
+                    <tbody id="defectReportsTable">
+                    <tr>
+                        <td colspan="8">
+                            Meldingen worden geladen...
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- GEEN RESULTATEN -->
+            <div class="empty-state" hidden="" id="reportsEmpty">
+                <i class="fa-solid fa-inbox"></i>
+                <h3>Geen defectmeldingen gevonden</h3>
+                <p>
+                    Er zijn geen meldingen die aan je filters voldoen.
+                </p>
+            </div>
+        </div>
+            <!-- TAB: SENSORVERVANGINGEN -->
+            <div aria-labelledby="replacementsTabButton" class="notification-tab-content" hidden="" id="replacementsTab" role="tabpanel">
+                <div class="section-header">
+                    <div>
+                        <h2>Sensorvervangingen</h2>
+                        <p>Overzicht van defectmeldingen waarvoor de vervangsensor effectief werd overgedragen.</p>
+                    </div>
+                </div>
+                <div class="replacement-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p>Een vervanging verschijnt hier pas nadat de zorgverlener de effectieve ophaling heeft geregistreerd. Alleen dan wordt één losse sensor van de algemene voorraad naar de patiëntvoorraad overgedragen.</p>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-repeat"></i></div>
+                        <div class="stat-info"><p>Totaal vervangen sensoren</p><h3 id="replacementTotal">0</h3></div>
+                    </article>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead><tr>
+                            <th>Patiënt</th><th>Serienummer defecte sensor</th><th>Defectdatum</th><th>Ophaaldatum</th><th>Effectieve overdracht</th><th>Status</th>
+                        </tr></thead>
+                        <tbody id="sensorReplacementsTable"></tbody>
+                    </table>
+                </div>
+                <div class="empty-state" hidden="" id="sensorReplacementsEmpty">
+                    <i class="fa-solid fa-inbox"></i>
+                    <h3>Nog geen sensorvervangingen</h3>
+                    <p>Sensoren verschijnen hier nadat de effectieve ophaling werd geregistreerd.</p>
+                </div>
+            </div>
+
+            <!-- TAB 2: MAANDELIJKSE VERVANGINGSLIJST -->
+            <div aria-labelledby="monthlyTabButton" class="notification-tab-content" hidden="True" id="monthlyTab" role="tabpanel">
+                <div class="section-header">
+                    <div>
+                        <h2>Maandelijkse vervangingslijst</h2>
+                        <p>
+                            Bekijk de defectmeldingen die in een bepaalde
+                            maand geregistreerd werden.
+                        </p>
+                    </div>
+                </div>
+                <!-- MAAND SELECTEREN -->
+                <div class="filter-bar">
+                    <label for="monthlyMonth">
+                        Selecteer maand
+                    </label>
+                    <input id="monthlyMonth" type="month"/>
+                </div>
+                <!-- MAANDELIJKSE ACTIES -->
+                <div class="monthly-actions">
+                    <button class="btn-export" id="exportMonthlyPdf" type="button">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        PDF downloaden
+
+                    </button>
+                    <button class="btn-print" id="printMonthlyList" type="button">
+                        <i class="fa-solid fa-print"></i>
+                        Afdrukken
+
+                    </button>
+                </div>
+                <!-- UITLEG -->
+                <div class="replacement-note">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p>
+                        Dit overzicht bevat geregistreerde defectmeldingen.
+                        Een defectmelding betekent niet automatisch dat
+                        een sensor effectief vervangen is.
+                    </p>
+                </div>
+                <!-- MAANDELIJKSE STATISTIEKEN -->
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Defectmeldingen in deze maand</p>
+                            <h3 id="monthlyTotal">0</h3>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Nog niet afgehandeld</p>
+                            <h3 id="monthlyOpen">0</h3>
+                        </div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Afgehandeld</p>
+                            <h3 id="monthlyCompleted">0</h3>
+                        </div>
+                    </article>
+                </div>
+                <!-- MAANDELIJKSE TABEL -->
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Patiënt</th>
+                            <th>Serienummer</th>
+                            <th>Defectdatum</th>
+                            <th>Reden</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody id="monthlyReportsTable">
+                        <tr>
+                            <td colspan="5">
+                                Selecteer een maand.
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- GEEN MELDINGEN -->
+                <div class="empty-state" hidden="" id="monthlyEmpty">
+                    <i class="fa-solid fa-calendar-xmark"></i>
+                    <h3>Geen meldingen voor deze maand</h3>
+                    <p>
+                        Er zijn geen defectmeldingen geregistreerd
+                        in deze maand.
+                    </p>
+                </div>
+            </div>
+        </section>
+        </section>
+        <!-- POPUP: STATUS AANPASSEN --><div aria-labelledby="statusModalTitle" aria-modal="true" class="notification-modal" hidden="" id="statusModal" role="dialog">
+        <div class="notification-modal-card">
+            <div class="notification-modal-header">
+                <div>
+                    <h2 id="statusModalTitle">
+                        Status aanpassen
+                    </h2>
+                    <p>
+                        Wijzig de status van deze defectmelding.
+                    </p>
+                </div>
+                <button aria-label="Venster sluiten" class="notification-modal-close" id="closeStatusModal" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="notification-modal-form">
+                <label for="newReportStatus">
+                    Nieuwe status
+                </label>
+                <select id="newReportStatus">
+                    <option value="NIEUW">Nieuw</option>
+                    <option value="IN_BEHANDELING">
+                        In behandeling
+                    </option>
+                </select>
+            </div>
+            <div class="notification-modal-actions">
+                <button class="notification-modal-cancel" id="cancelStatusModal" type="button">
+
+                    Annuleren
+
+                </button>
+                <button class="notification-modal-save" id="saveReportStatus" type="button">
+                    <i class="fa-solid fa-check"></i>
+                    Opslaan
+
+                </button>
+            </div>
+        </div>
+    </div><!-- POPUP: DETAILS DEFECTMELDING --><div aria-labelledby="detailsModalTitle" aria-modal="true" class="notification-modal" hidden="" id="detailsModal" role="dialog">
+        <div class="notification-modal-card">
+            <div class="notification-modal-header">
+                <div>
+                    <h2 id="detailsModalTitle">
+                        Details defectmelding
+                    </h2>
+                    <p>
+                        Volledig overzicht van de defecte sensor.
+                    </p>
+                </div>
+                <button aria-label="Venster sluiten" class="notification-modal-close" id="closeDetailsModal" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="defect-details-content">
+                <div class="defect-details-heading">
+                    <span aria-hidden="true" class="defect-type-icon">◉</span>
+                    <div>
+                        <h3>Defecte glucosesensor</h3>
+                        <span id="detailStatus"></span>
+                    </div>
+                </div>
+                <div class="defect-details-grid">
+                    <div class="defect-detail-item">
+                        <label>Patiënt</label>
+                        <p id="detailPatient">-</p>
+                    </div>
+                    <div class="defect-detail-item">
+                        <label>Serienummer</label>
+                        <p id="detailSerial">-</p>
+                    </div>
+                    <div class="defect-detail-item">
+                        <label>Installatiedatum</label>
+                        <p id="detailInstallationDate">-</p>
+                    </div>
+                    <div class="defect-detail-item">
+                        <label>Defectdatum</label>
+                        <p id="detailDefectDate">-</p>
+                    </div>
+                    <div class="defect-detail-item">
+                        <label>Reden van defect</label>
+                        <p id="detailReason">-</p>
+                    </div>
+                    <div class="defect-detail-item">
+                        <label>Registratiedatum</label>
+                        <p id="detailRegistrationDate">-</p>
+                    </div>
+                    <div class="defect-detail-item full-width">
+                        <label>Opmerking van patiënt</label>
+                        <p id="detailComment">
+                            Geen opmerking toegevoegd.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="notification-modal-actions">
+                <button class="notification-modal-cancel" id="closeDetailsButton" type="button">
+
+                    Sluiten
+
+                </button>
+            </div>
+        </div>
+    </div></main>
+</div>
+<!-- MODAL GEWONE AFSPRAAK -->
+<div class="modal-overlay" hidden="" id="generalAppointmentModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h3 id="generalModalTitle">Afspraak wijzigen</h3>
+                <p>Wijzig de gegevens van deze afspraak.</p>
+            </div>
+            <button class="close-btn" id="closeGeneralModal" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <form id="generalAppointmentForm">
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="generalPatient">Patiënt *</label>
+                        <select id="generalPatient" required="">
+                            <option value="">Selecteer een patiënt</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="generalType">Type afspraak</label>
+                        <select id="generalType" required="">
+                            <option value="MATERIAALOPHALING">
+                                Materiaalophaling
+                            </option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="generalDate">Datum en tijd *</label>
+                        <input id="generalDate" required="" type="datetime-local"/>
+                    </div>
+                    <div class="field">
+                        <label for="generalStatus">Status</label>
+                        <select id="generalStatus">
+                            <option value="GEPLAND">Gepland</option>
+                            <option value="OPGEHAALD">Opgehaald</option>
+                            <option value="GEANNULEERD">Geannuleerd</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label for="generalNote">Opmerking</label>
+                        <textarea id="generalNote" placeholder="Optionele opmerking..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelGeneralModal" type="button">
+                    Annuleren
+                </button>
+                <button class="btn btn-primary" id="saveGeneralAppointment" type="submit">
+                    Opslaan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- MODAL AFSPRAAKDETAILS -->
+<div class="modal-overlay" hidden id="appointmentDetailsModal" role="dialog" aria-modal="true" aria-labelledby="appointmentDetailsTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h3 id="appointmentDetailsTitle">Afspraakdetails</h3>
+                <p>Overzicht van de geselecteerde afspraak.</p>
+            </div>
+            <button class="close-btn" id="closeAppointmentDetails" type="button" aria-label="Venster sluiten">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="appointment-detail-grid">
+                <div class="appointment-detail-card"><label>Patiënt</label><strong id="appointmentDetailPatient">-</strong></div>
+                <div class="appointment-detail-card"><label>Type afspraak</label><strong id="appointmentDetailType">-</strong></div>
+                <div class="appointment-detail-card"><label>Afspraakdatum</label><strong id="appointmentDetailDate">-</strong></div>
+                <div class="appointment-detail-card"><label>Huidige status</label><strong id="appointmentDetailStatus">-</strong></div>
+                <div class="appointment-detail-card full"><label>Opmerking</label><strong id="appointmentDetailNote">-</strong></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="closeAppointmentDetailsButton" type="button">Sluiten</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DEFECTMELDING WORKFLOW -->
+<div class="modal-overlay" hidden="" id="workflowModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div>
+                <h3>Ophaalafspraak beheren</h3>
+                <p id="workflowDescription">
+                    Beheer de volgende stap van deze defectmelding.
+                </p>
+            </div>
+            <button aria-label="Modal sluiten" class="close-btn" id="closeWorkflowModal" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <label>Patiënt</label>
+                    <strong id="modalPatient">-</strong>
+                </div>
+                <div class="detail-item">
+                    <label>Serienummer</label>
+                    <strong id="modalSerial">-</strong>
+                </div>
+                <div class="detail-item">
+                    <label>Defectdatum</label>
+                    <strong id="modalDefectDate">-</strong>
+                </div>
+                <div class="detail-item">
+                    <label>Huidige status</label>
+                    <strong class="status-badge status-pending" id="modalStatus">-</strong>
+                </div>
+            </div>
+            <section id="offerDatesSection">
+                <h4 class="section-title">Ophaaldata voorstellen</h4>
+                <p class="section-description">
+                    Selecteer maximaal drie mogelijke datums.
+                    De patiënt kiest daarna zelf een datum.
+                </p>
+                <div class="date-inputs">
+                    <input aria-label="Eerste mogelijke ophaaldatum" id="pickupDate1" type="date"/>
+                    <input aria-label="Tweede mogelijke ophaaldatum" id="pickupDate2" type="date"/>
+                    <input aria-label="Derde mogelijke ophaaldatum" id="pickupDate3" type="date"/>
+                </div>
+                <div class="pickup-info">
+                    <i class="fa-regular fa-clock"></i>
+                    De vaste ophaalperiode is 12:00–15:00.
+                </div>
+            </section>
+            <section class="appointment-details" hidden="" id="pickupDetailsSection">
+                <h4 class="section-title">Ophaalgegevens</h4>
+                <div class="appointment-row">
+                    <span>Voorgestelde datums</span>
+                    <strong id="modalAvailableDates">-</strong>
+                </div>
+                <div class="appointment-row">
+                    <span>Gekozen datum</span>
+                    <strong id="modalChosenDate">-</strong>
+                </div>
+                <div class="appointment-row">
+                    <span>Ophaalperiode</span>
+                    <strong id="modalPickupPeriod">12:00–15:00</strong>
+                </div>
+                <div class="appointment-row">
+                    <span>Effectief opgehaald op</span>
+                    <strong id="modalPickedUpAt">-</strong>
+                </div>
+            </section>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelWorkflow" type="button">
+                Sluiten
+            </button>
+            <button class="btn btn-primary" id="offerPickupDates" type="button">
+                Ophaaldata voorstellen
+            </button>
+            <button class="btn btn-success" id="markPickedUp" type="button">
+                Ophaling registreren
+            </button>
+            <button class="btn btn-success" id="completeReport" type="button">
+                Melding afhandelen
+            </button>
+        </div>
+    </div>
+</div>
+<script defer="" src="../../js/caregiver/appointments_notifications.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const appointmentsTab = document.getElementById("appointmentsPageTab");
+        const notificationsTab = document.getElementById("notificationsPageTab");
+        const appointmentsPanel = document.getElementById("appointmentsPanel");
+        const notificationsPanel = document.getElementById("notificationsPanel");
+        function showCombinedPanel(which) {
+            const showAppointments = which === "appointments";
+            if (appointmentsPanel) appointmentsPanel.hidden = !showAppointments;
+            if (notificationsPanel) notificationsPanel.hidden = showAppointments;
+            appointmentsTab?.classList.toggle("active", showAppointments);
+            notificationsTab?.classList.toggle("active", !showAppointments);
+            appointmentsTab?.setAttribute("aria-selected", String(showAppointments));
+            notificationsTab?.setAttribute("aria-selected", String(!showAppointments));
+        }
+        appointmentsTab?.addEventListener("click", () => showCombinedPanel("appointments"));
+        notificationsTab?.addEventListener("click", () => showCombinedPanel("notifications"));
+    });
+</script>
+</body>
+</html>
+
