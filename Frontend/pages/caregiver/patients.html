@@ -1,0 +1,1493 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Patiënten</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="../../css/nav.css">
+
+    <script src="../../js/caregiver/patients.js" defer></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --background: #f4f6fb;
+            --white: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #15803d;
+            --green-soft: #f0fdf4;
+            --red: #dc2626;
+            --red-soft: #fef2f2;
+            --orange: #ea580c;
+            --orange-soft: #fff7ed;
+            --shadow: 0 3px 14px rgba(15, 23, 42, .05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT */
+
+        .caregiver-main {
+            min-height: 100vh;
+            padding: 22px 24px;
+        }
+
+        /* HEADER */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-heading-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .page-heading-text h1 {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -.4px;
+            color: var(--text);
+        }
+
+        .page-heading-text p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .profile-menu {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 12px 6px 7px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 9px;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-menu .profile-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 13px;
+        }
+
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .profile-info strong {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .profile-info span {
+            font-size: 8px;
+            color: var(--muted);
+        }
+
+        /* FEEDBACK MESSAGE */
+
+        .message {
+            padding: 11px 14px;
+            margin-bottom: 15px;
+            border-radius: 9px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .message.success {
+            color: #15803d;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .message.error {
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        /* PATIENT OVERVIEW CARD */
+
+        .content-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .section-header {
+            min-height: 70px;
+            padding: 15px 17px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-header h2 {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .section-header p {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 9px;
+            font-weight: 600;
+            transition: all .2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, .15);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #475569;
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+        }
+
+        /* FILTERS */
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            width: min(100%, 340px);
+            height: 37px;
+            padding: 0 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #94a3b8;
+            transition: .2s;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+        }
+
+        .search-box i {
+            font-size: 11px;
+        }
+
+        .search-box input {
+            width: 100%;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            font-size: 9px;
+            color: var(--text);
+        }
+
+        .search-box input::placeholder {
+            color: #94a3b8;
+        }
+
+        #patientStatusFilter {
+            height: 37px;
+            min-width: 155px;
+            padding: 0 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: white;
+            color: #475569;
+            outline: none;
+            font-size: 9px;
+            cursor: pointer;
+        }
+
+        #patientStatusFilter:focus {
+            border-color: var(--primary);
+        }
+
+        /* PATIENT COUNT */
+
+        .patient-list-info {
+            padding: 11px 16px 9px;
+        }
+
+        .patient-list-info span {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        /* TABLE */
+
+        .table-container {
+            width: 100%;
+            max-height: 540px;
+            overflow: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            padding: 12px 15px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: 600;
+            text-align: left;
+            white-space: nowrap;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 12px 15px;
+            font-size: 9px;
+            color: #475569;
+            border-bottom: 1px solid #f0f2f6;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr {
+            transition: background .2s;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .text-muted {
+            color: #94a3b8;
+        }
+
+        .table-container::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* PATIENT INFORMATION */
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .patient-avatar {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .patient-name {
+            color: var(--text);
+            font-weight: 600;
+            font-size: 10px;
+        }
+
+        .national-number {
+            font-size: 9px;
+            color: #64748b;
+            letter-spacing: .3px;
+            white-space: nowrap;
+        }
+
+        /* STATUS BADGES */
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-success {
+            color: #15803d;
+            background: #f0fdf4;
+        }
+
+        .status-danger {
+            color: #b91c1c;
+            background: #fef2f2;
+        }
+
+        .status-warning {
+            color: #c2410c;
+            background: #fff7ed;
+        }
+
+        .status-info {
+            color: #1d4ed8;
+            background: #eff6ff;
+        }
+
+        /* PATIENT ACTIONS */
+
+        .patient-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .patient-action-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 33px;
+            padding: 0 11px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 9px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .patient-action-button i {
+            font-size: 10px;
+        }
+
+        .view-action {
+            color: #2563eb;
+            background: #eff6ff;
+            border-color: #dbeafe;
+        }
+
+        .view-action:hover {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+            box-shadow: 0 3px 8px rgba(37, 99, 235, .15);
+            transform: translateY(-1px);
+        }
+
+        .delete-action {
+            color: #dc2626;
+            background: #fef2f2;
+            border-color: #fee2e2;
+        }
+
+        .delete-action:hover {
+            background: #dc2626;
+            color: white;
+            border-color: #dc2626;
+            box-shadow: 0 3px 8px rgba(220, 38, 38, .15);
+            transform: translateY(-1px);
+        }
+
+        .patient-action-button:active {
+            transform: scale(.97);
+        }
+
+        .patient-action-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--muted);
+        }
+
+        .empty-state-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #eff6ff;
+            color: var(--primary);
+            font-size: 19px;
+        }
+
+        .empty-state > i {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 5px;
+        }
+
+        .empty-state p {
+            font-size: 9px;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* PAGINATION */
+
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border-top: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .pagination-info {
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .pagination-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        .pagination-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 7px 11px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            color: #475569;
+            font-size: 9px;
+            font-weight: 500;
+            transition: .2s;
+        }
+
+        .pagination-button:hover:not(:disabled) {
+            background: var(--primary-soft);
+            border-color: #bfdbfe;
+            color: var(--primary);
+        }
+
+        .pagination-button:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        /* MODAL OVERLAY */
+
+        .patient-modal-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, .48);
+            z-index: 2000;
+        }
+
+        .patient-modal-overlay.show {
+            display: flex;
+        }
+
+        /* MODAL */
+
+        .patient-modal {
+            width: 100%;
+            max-width: 480px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            box-shadow: 0 15px 50px rgba(15, 23, 42, .18);
+            animation: modalAppear .2s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MODAL HEADER */
+
+        .patient-modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 19px 21px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .patient-modal-header h2 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .patient-modal-header p {
+            margin-top: 4px;
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .patient-modal-close {
+            width: 31px;
+            height: 31px;
+            display: grid;
+            place-items: center;
+            border: none;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #64748b;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .patient-modal-close:hover {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        /* MODAL BODY */
+
+        .patient-modal-body {
+            padding: 19px 21px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 39px;
+            padding: 0 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            color: var(--text);
+            font-size: 10px;
+            transition: .2s;
+        }
+
+        .form-group input::placeholder {
+            color: #a0a9b8;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+        }
+
+        /* INVITATION INFO */
+
+        .patient-invitation-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #dbeafe;
+            border-radius: 9px;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .patient-invitation-info > i {
+            font-size: 15px;
+            margin-top: 2px;
+        }
+
+        .patient-invitation-info strong {
+            display: block;
+            font-size: 9px;
+            font-weight: 600;
+        }
+
+        .patient-invitation-info p {
+            margin-top: 4px;
+            font-size: 8px;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        /* FORM ERROR */
+
+        .patient-form-message {
+            margin-top: 13px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        .patient-form-message.error {
+            color: #b91c1c;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        /* MODAL FOOTER */
+
+        .patient-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 13px 21px;
+            border-top: 1px solid var(--border);
+            background: #fafbfd;
+        }
+
+        /* PATIENT CREATED */
+
+        .patient-created-result {
+            padding: 25px 22px;
+            text-align: center;
+        }
+
+        .patient-created-icon {
+            width: 55px;
+            height: 55px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            background: #dcfce7;
+            color: #16a34a;
+            font-size: 22px;
+        }
+
+        .patient-created-result h3 {
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .patient-created-result > p {
+            max-width: 340px;
+            margin: 0 auto 19px;
+            font-size: 9px;
+            line-height: 1.7;
+            color: var(--muted);
+        }
+
+        .patient-created-result > label {
+            display: block;
+            text-align: left;
+            margin-bottom: 7px;
+            font-size: 9px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .invitation-link-container {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .invitation-link-container input {
+            flex: 1;
+            min-width: 0;
+            height: 37px;
+            padding: 0 9px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #f8fafc;
+            color: #475569;
+            font-size: 9px;
+            outline: none;
+        }
+
+        .invitation-link-container button {
+            width: 38px;
+            height: 37px;
+            border: none;
+            border-radius: 7px;
+            background: var(--primary);
+            color: white;
+            transition: .2s;
+        }
+
+        .invitation-link-container button:hover {
+            background: var(--primary-dark);
+        }
+
+        .patient-created-result > .btn {
+            min-width: 120px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .caregiver-main {
+                padding: 18px;
+            }
+
+            .table-container {
+                max-height: 450px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .caregiver-main {
+                padding: 16px 13px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .page-heading-text h1 {
+                font-size: 19px;
+            }
+
+            .page-heading-text p {
+                font-size: 9px;
+            }
+
+            .page-heading-icon {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 16px;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .profile-menu {
+                padding: 5px;
+            }
+
+            .section-header {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .section-header h2 {
+                font-size: 11px;
+            }
+
+            .section-header p {
+                font-size: 8px;
+            }
+
+            .section-header > .btn {
+                width: 100%;
+            }
+
+            .filter-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box,
+            #patientStatusFilter {
+                width: 100%;
+                max-width: none;
+            }
+
+            .patient-actions {
+                gap: 5px;
+            }
+
+            .patient-action-button {
+                padding: 0 8px;
+                font-size: 8px;
+            }
+
+            .pagination-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .pagination-actions {
+                width: 100%;
+            }
+
+            .pagination-button {
+                flex: 1;
+            }
+
+            .patient-modal {
+                max-height: 94vh;
+            }
+
+            .patient-modal-header,
+            .patient-modal-body {
+                padding: 15px;
+            }
+
+            .patient-modal-footer {
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="caregiver-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="caregiver-sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="profile-avatar">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <h2>Diabetes<span>Stock</span></h2>
+
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="caregiver-dashboard.html"
+               class="sidebar-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="patients.html"
+               class="sidebar-link active">
+                <i class="fa-solid fa-users"></i>
+                <span>Patiënten</span>
+            </a>
+
+            <a href="general-stock.html"
+               class="sidebar-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Voorraad materialen</span>
+            </a>
+
+            <a href="transfer-materials.html"
+               class="sidebar-link">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Materiaal toewijzen</span>
+            </a>
+
+            <a class="sidebar-link active" href="appointments_notifcations.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Afspraken &amp; meldingen</span>
+            </a>
+
+            <a href="settings.html"
+               class="sidebar-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-logout">
+
+            <a href="../../login.html"
+               class="sidebar-link"
+               id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Uitloggen</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="caregiver-main">
+
+        <!-- HEADER -->
+
+        <header class="page-header">
+
+            <div class="page-heading">
+
+                <div class="page-heading-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="page-heading-text">
+
+                    <h1>Patiënten</h1>
+
+                    <p>
+                        Beheer de patiëntaccounts en bekijk hun
+                        persoonlijke gegevens en materiaalvoorraad.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="header-actions">
+
+                <div class="profile-menu">
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+
+                    <div class="profile-info">
+
+                        <strong id="caregiverName">
+                            Zorgverlener
+                        </strong>
+
+                        <span>Zorgverlener</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FEEDBACK MELDINGEN -->
+
+        <div id="patientsMessage"
+             class="message"
+             role="status"
+             aria-live="polite"
+             style="display: none;">
+        </div>
+
+
+        <!-- PATIËNTENOVERZICHT -->
+
+        <section class="content-section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <h2>Patiëntenoverzicht</h2>
+
+                    <p>
+                        Bekijk en beheer alle gekoppelde patiënten.
+                    </p>
+
+                </div>
+
+                <button class="btn btn-primary"
+                        type="button"
+                        id="addPatientButton">
+
+                    <i class="fa-solid fa-plus"></i>
+                    Nieuwe patiënt
+
+                </button>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filter-bar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="search"
+                           id="patientSearch"
+                           placeholder="Zoek op naam of rijksregisternummer..."
+                           autocomplete="off">
+
+                </div>
+
+                <select id="patientStatusFilter"
+                        aria-label="Filter patiënten op status">
+
+                    <option value="ALL">Alle patiënten</option>
+                    <option value="ACTIVE">Actief</option>
+                    <option value="INACTIVE">Inactief</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- AANTAL PATIËNTEN -->
+
+            <div class="patient-list-info">
+
+                <span id="patientCount">
+                    Patiënten laden...
+                </span>
+
+            </div>
+
+
+            <!-- PATIËNTENTABEL -->
+
+            <div class="table-container">
+
+                <table class="data-table">
+
+                    <thead>
+                    <tr>
+                        <th>Patiënt</th>
+                        <th>Rijksregisternummer</th>
+                        <th>Laatste afspraak</th>
+                        <th>Status</th>
+                        <th class="text-center">Acties</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="patientsTableBody">
+
+                    <tr>
+                        <td colspan="5">
+
+                            <div class="empty-state">
+
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                <h3>Patiënten laden...</h3>
+
+                                <p>Even geduld.</p>
+
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- GEEN PATIËNTEN GEVONDEN -->
+
+            <div id="noPatientsMessage"
+                 class="empty-state"
+                 style="display: none;">
+
+                <div class="empty-state-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <h3>Geen patiënten gevonden</h3>
+
+                <p>
+                    Er zijn geen patiënten die aan je zoekopdracht
+                    of geselecteerde filter voldoen.
+                </p>
+
+            </div>
+
+
+            <!-- PAGINERING -->
+
+            <div class="pagination-container">
+
+                <div class="pagination-info"
+                     id="paginationInfo">
+                    Pagina 1 van 1
+                </div>
+
+                <div class="pagination-actions">
+
+                    <button type="button"
+                            id="previousPage"
+                            class="pagination-button"
+                            disabled>
+
+                        <i class="fa-solid fa-chevron-left"></i>
+                        Vorige
+
+                    </button>
+
+                    <button type="button"
+                            id="nextPage"
+                            class="pagination-button"
+                            disabled>
+
+                        Volgende
+                        <i class="fa-solid fa-chevron-right"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MODAL: NIEUWE PATIËNT -->
+
+        <div class="patient-modal-overlay"
+             id="addPatientModal"
+             aria-hidden="true">
+
+            <div class="patient-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="addPatientTitle">
+
+
+                <!-- MODAL HEADER -->
+
+                <div class="patient-modal-header">
+
+                    <div>
+
+                        <h2 id="addPatientTitle">
+                            Nieuwe patiënt toevoegen
+                        </h2>
+
+                        <p>
+                            Vul de gegevens van de patiënt in.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="patient-modal-close"
+                            id="closePatientModal"
+                            aria-label="Venster sluiten">
+
+                        <i class="fa-solid fa-xmark"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- FORMULIER -->
+
+                <form id="addPatientForm">
+
+                    <div class="patient-modal-body">
+
+                        <div class="form-group">
+
+                            <label for="newPatientName">
+                                Volledige naam
+                            </label>
+
+                            <input type="text"
+                                   id="newPatientName"
+                                   name="naam"
+                                   placeholder="Voornaam en achternaam"
+                                   autocomplete="name"
+                                   minlength="2"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="newPatientEmail">
+                                E-mailadres
+                            </label>
+
+                            <input type="email"
+                                   id="newPatientEmail"
+                                   name="email"
+                                   placeholder="naam@voorbeeld.be"
+                                   autocomplete="email"
+                                   maxlength="150"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="newPatientNationalNumber">
+                                Rijksregisternummer
+                            </label>
+
+                            <input type="text"
+                                   id="newPatientNationalNumber"
+                                   name="rijksregisternummer"
+                                   placeholder="JJ.MM.DD-XXX.XX"
+                                   maxlength="15"
+                                   required>
+
+                        </div>
+
+
+                        <div class="patient-invitation-info">
+
+                            <i class="fa-solid fa-envelope"></i>
+
+                            <div>
+
+                                <strong>
+                                    Uitnodiging voor de patiënt
+                                </strong>
+
+                                <p>
+                                    Na het aanmaken krijgt de patiënt
+                                    een uitnodigingslink om het account
+                                    te activeren en zelf een wachtwoord
+                                    in te stellen.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div id="addPatientError"
+                             class="patient-form-message error"
+                             role="alert"
+                             hidden>
+                        </div>
+
+                    </div>
+
+
+                    <!-- FOOTER -->
+
+                    <div class="patient-modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary"
+                                id="cancelPatientModal">
+
+                            Annuleren
+
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="savePatientButton">
+
+                            <i class="fa-solid fa-user-plus"></i>
+                            Patiënt aanmaken
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <!-- RESULTAAT NA AANMAKEN -->
+
+                <div id="patientCreatedResult"
+                     class="patient-created-result"
+                     hidden>
+
+                    <div class="patient-created-icon">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <h3>
+                        Patiëntaccount aangemaakt!
+                    </h3>
+
+                    <p>
+                        Het account werd succesvol aangemaakt.
+                        Bezorg de uitnodigingslink aan de patiënt
+                        zodat die zelf een wachtwoord kan instellen.
+                    </p>
+
+                    <label for="invitationLink">
+                        Uitnodigingslink
+                    </label>
+
+                    <div class="invitation-link-container">
+
+                        <input type="text"
+                               id="invitationLink"
+                               readonly
+                               aria-label="Uitnodigingslink">
+
+                        <button type="button"
+                                id="copyInvitationLink"
+                                aria-label="Uitnodigingslink kopiëren">
+
+                            <i class="fa-solid fa-copy"></i>
+
+                        </button>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-primary"
+                            id="finishPatientCreation">
+
+                        Sluiten
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
