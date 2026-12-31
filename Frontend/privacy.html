@@ -5,52 +5,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>DiabetesStock | Privacyverklaring</title>
+    <title>Privacyverklaring | DiabetesStock</title>
 
     <style>
-        :root {
-            --primary: #2563eb;
-            --primary-dark: #1d4ed8;
-            --primary-soft: #eaf2ff;
-            --text: #172033;
-            --text-light: #64748b;
-            --border: #e2e8f0;
-            --background: #f8fafc;
-            --white: #ffffff;
-        }
-
         * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
         body {
-            margin: 0;
-            font-family: 'Poppins', Arial, sans-serif;
-            background: var(--background);
-            color: var(--text);
+            font-family: Poppins, Arial, sans-serif;
+            background: #f4f7fb;
+            color: #334155;
             line-height: 1.7;
         }
 
-        a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        /* HEADER */
-
-        .page-header {
-            background: var(--white);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .header-content {
-            max-width: 1050px;
-            margin: auto;
-            padding: 20px 24px;
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 20px 6%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -58,227 +32,117 @@
         }
 
         .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-logo {
-            width: 42px;
-            height: 42px;
-            display: grid;
-            place-items: center;
-            border-radius: 11px;
-            background: var(--primary);
-            color: white;
-            font-size: 20px;
+            color: #2563eb;
+            font-size: 21px;
             font-weight: 700;
         }
 
-        .brand-name {
-            margin: 0;
-            font-size: 17px;
-            font-weight: 700;
-        }
-
-        .brand-name span {
-            color: var(--primary);
-        }
-
-        .brand-description {
-            margin: 2px 0 0;
-            color: var(--text-light);
-            font-size: 11px;
-        }
-
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 9px 15px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            color: var(--text);
-            font-size: 12px;
-            font-weight: 500;
-            transition: .2s ease;
-        }
-
-        .back-link:hover {
-            background: var(--primary-soft);
-            border-color: #bfdbfe;
-            color: var(--primary);
+        header a {
+            color: #2563eb;
             text-decoration: none;
-        }
-
-        /* MAIN */
-
-        .page-container {
-            width: min(100% - 32px, 1050px);
-            margin: 38px auto;
-        }
-
-        .privacy-card {
-            padding: 42px;
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(15, 23, 42, .04);
-        }
-
-        .privacy-label {
-            display: inline-block;
-            margin-bottom: 12px;
-            padding: 5px 11px;
-            border-radius: 20px;
-            background: var(--primary-soft);
-            color: var(--primary);
-            font-size: 11px;
+            font-size: 13px;
             font-weight: 600;
         }
 
-        .privacy-card h1 {
-            margin: 0 0 12px;
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .privacy-card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 42px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+        }
+
+        h1 {
+            color: #0f172a;
             font-size: 30px;
-            line-height: 1.3;
+            margin-bottom: 10px;
         }
 
         .intro {
+            color: #64748b;
             margin-bottom: 28px;
-            color: var(--text-light);
             font-size: 14px;
         }
 
-        .last-updated {
-            margin-bottom: 30px;
-            padding: 13px 16px;
-            background: var(--background);
-            border-radius: 8px;
-            color: var(--text-light);
+        .updated {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            padding: 6px 12px;
+            border-radius: 6px;
             font-size: 12px;
+            margin-bottom: 28px;
         }
 
-        .notice {
-            margin-bottom: 30px;
-            padding: 16px 18px;
-            background: #fffbeb;
-            border: 1px solid #fde68a;
-            border-radius: 9px;
-            color: #854d0e;
-            font-size: 12px;
+        section {
+            margin-bottom: 28px;
         }
 
-        /* SECTIONS */
-
-        .privacy-section {
-            margin-top: 30px;
-        }
-
-        .privacy-section h2 {
-            margin: 0 0 12px;
-            padding-bottom: 9px;
-            border-bottom: 1px solid var(--border);
+        h2 {
+            color: #1e293b;
             font-size: 18px;
-            color: var(--text);
+            margin-bottom: 10px;
         }
 
-        .privacy-section p,
-        .privacy-section li {
-            color: #475569;
-            font-size: 13px;
+        p {
+            font-size: 14px;
+            margin-bottom: 10px;
         }
 
-        .privacy-section ul {
+        ul {
             padding-left: 22px;
+            margin: 10px 0;
         }
 
-        .privacy-section li {
+        li {
+            font-size: 14px;
             margin-bottom: 7px;
         }
 
-        /* INFO CARDS */
-
-        .info-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 16px;
+        a {
+            color: #2563eb;
         }
 
-        .info-item {
-            padding: 15px;
-            background: var(--background);
-            border: 1px solid var(--border);
-            border-radius: 9px;
+        .info {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 15px 18px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 13px;
         }
 
-        .info-item strong {
-            display: block;
-            margin-bottom: 5px;
-            font-size: 12px;
-            color: var(--text);
-        }
-
-        .info-item span {
-            color: var(--text-light);
-            font-size: 12px;
-        }
-
-        /* CONTACT */
-
-        .contact-card {
-            margin-top: 16px;
-            padding: 20px;
-            background: var(--primary-soft);
-            border-radius: 10px;
-        }
-
-        .contact-card p {
-            margin: 5px 0;
-        }
-
-        /* FOOTER */
-
-        .page-footer {
-            padding: 22px;
-            border-top: 1px solid var(--border);
-            background: var(--white);
+        footer {
             text-align: center;
-            color: var(--text-light);
-            font-size: 11px;
+            padding: 25px 15px;
+            color: #94a3b8;
+            font-size: 12px;
         }
 
-        /* RESPONSIVE */
-
-        @media (max-width: 650px) {
-            .header-content {
-                padding: 16px;
-            }
-
-            .brand-description {
-                display: none;
-            }
-
-            .back-link {
-                padding: 8px 10px;
-                font-size: 11px;
-            }
-
-            .page-container {
-                width: min(100% - 20px, 1050px);
-                margin: 20px auto;
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
             }
 
             .privacy-card {
-                padding: 23px 18px;
+                padding: 25px 20px;
             }
 
-            .privacy-card h1 {
+            h1 {
                 font-size: 24px;
             }
 
-            .info-list {
-                grid-template-columns: 1fr;
+            h2 {
+                font-size: 17px;
             }
         }
     </style>
@@ -286,214 +150,173 @@
 
 <body>
 
-<!-- HEADER -->
+<header>
+    <div class="brand">DiabetesStock</div>
 
-<header class="page-header">
-    <div class="header-content">
-
-        <div class="brand">
-            <div class="brand-logo">D</div>
-
-            <div>
-                <p class="brand-name">
-                    Diabetes<span>Stock</span>
-                </p>
-
-                <p class="brand-description">
-                    Beheer je diabetesmateriaal eenvoudig
-                </p>
-            </div>
-        </div>
-
-        <a href="login.html" class="back-link">
-            ← Terug naar inloggen
-        </a>
-
-    </div>
+    <a href="login.html">
+        ← Terug naar inloggen
+    </a>
 </header>
 
-
-<!-- INHOUD -->
-
-<main class="page-container">
-
-    <article class="privacy-card">
-
-        <span class="privacy-label">
-            Privacy en gegevensbescherming
-        </span>
+<main>
+    <div class="privacy-card">
 
         <h1>Privacyverklaring</h1>
 
         <p class="intro">
-            Bij DiabetesStock vinden we de bescherming van
+            Bij DiabetesStock vinden we de bescherming van uw
             persoonsgegevens belangrijk. In deze privacyverklaring
-            lees je welke gegevens worden verwerkt, waarom dit gebeurt,
-            hoe gegevens worden beschermd en welke privacyrechten je hebt.
+            leggen we uit welke gegevens we verwerken, waarom we
+            dat doen en welke rechten u heeft.
         </p>
 
-        <div class="last-updated">
-            <strong>Laatst bijgewerkt:</strong> [Datum invullen]
-        </div>
+        <span class="updated">
+            Laatst bijgewerkt: [Datum invullen]
+        </span>
 
-        <div class="notice">
-            <strong>Belangrijke opmerking:</strong>
-            Deze privacyverklaring is een projectversie.
-            De identiteit van de verwerkingsverantwoordelijke,
-            de toepasselijke rechtsgronden, bewaartermijnen,
-            contactgegevens en beveiligingsmaatregelen moeten
-            vóór werkelijk gebruik worden gecontroleerd en ingevuld.
-        </div>
-
-
-        <!-- 1. VERWERKINGSVERANTWOORDELIJKE -->
-
-        <section class="privacy-section">
-            <h2>1. Wie is verantwoordelijk voor je gegevens?</h2>
+        <section>
+            <h2>1. Wie is verantwoordelijk voor uw gegevens?</h2>
 
             <p>
-                DiabetesStock is de naam van de toepassing
-                waarmee persoonsgegevens worden verwerkt.
-                De verantwoordelijke organisatie bepaalt waarom
-                en hoe persoonsgegevens binnen de toepassing
-                worden verwerkt.
+                DiabetesStock is de naam van de applicatie die gebruikt
+                wordt voor het beheren van diabetesmateriaal,
+                patiëntgegevens en bijbehorende afspraken.
             </p>
 
-            <div class="info-list">
+            <p>
+                Voor vragen over privacy en de verwerking van
+                persoonsgegevens kunt u contact opnemen via:
+            </p>
 
-                <div class="info-item">
-                    <strong>Organisatie</strong>
-                    <span>DiabetesStock</span>
-                </div>
+            <ul>
+                <li><strong>Organisatie/project:</strong> DiabetesStock</li>
+                <li>
+                    <strong>E-mailadres:</strong>
+                    <a href="mailto:diabetesStock@exemple.be">
+                        diabetesStock@exemple.be
+                    </a>
+                </li>
+            </ul>
 
-                <div class="info-item">
-                    <strong>E-mailadres</strong>
-                    <span>
-                        <a href="mailto:diabetesStock@exemple.be">
-                            diabetesStock@exemple.be
-                        </a>
-                    </span>
-                </div>
-
+            <div class="info">
+                DiabetesStock is momenteel de project- en applicatienaam.
+                Voor effectief gebruik met echte patiëntgegevens moet de
+                juridische identiteit van de verwerkingsverantwoordelijke
+                duidelijk worden vastgelegd.
             </div>
         </section>
 
-
-        <!-- 2. PERSOONSGEGEVENS -->
-
-        <section class="privacy-section">
-            <h2>2. Welke persoonsgegevens verwerken we?</h2>
+        <section>
+            <h2>2. Welke persoonsgegevens verwerken wij?</h2>
 
             <p>
-                Afhankelijk van het gebruik van DiabetesStock
-                kunnen de volgende categorieën gegevens worden verwerkt:
+                Afhankelijk van het gebruik van DiabetesStock kunnen
+                de volgende gegevens worden verwerkt:
             </p>
 
             <ul>
-                <li>
-                    <strong>Identificatiegegevens:</strong>
-                    naam, patiënt-ID en rijksregisternummer.
-                </li>
-
-                <li>
-                    <strong>Contactgegevens:</strong>
-                    e-mailadres.
-                </li>
-
-                <li>
-                    <strong>Accountgegevens:</strong>
-                    gebruikersrol, accountstatus en authenticatiegegevens.
-                </li>
-
-                <li>
-                    <strong>Voorraadgegevens:</strong>
-                    aantallen sensoren, infusiesets en reservoirs,
-                    ontvangen materiaal en materiaalverbruik.
-                </li>
-
-                <li>
-                    <strong>Afspraakgegevens:</strong>
-                    afspraakdatums, afspraaktypes, statussen en opmerkingen.
-                </li>
-
-                <li>
-                    <strong>Defectmeldingen:</strong>
-                    serienummer van een sensor, installatiedatum,
-                    defectdatum, reden en eventuele opmerkingen.
-                </li>
-
-                <li>
-                    <strong>Historiek:</strong>
-                    geregistreerde voorraadbewegingen,
-                    materiaaloverdrachten en relevante activiteiten.
-                </li>
+                <li>Naam en voornaam.</li>
+                <li>E-mailadres.</li>
+                <li>Accountgegevens en gebruikersrol.</li>
+                <li>Intern patiëntnummer.</li>
+                <li>Voorraadgegevens van diabetesmateriaal.</li>
+                <li>Registraties van ontvangen en verbruikt materiaal.</li>
+                <li>Afspraakgegevens.</li>
+                <li>Defectmeldingen van sensoren.</li>
+                <li>Serienummers van sensoren.</li>
+                <li>Installatie- en defectdatums.</li>
+                <li>Redenen van defectmeldingen.</li>
+                <li>Materiaaloverdrachten en bijbehorende statussen.</li>
             </ul>
 
+            <h3>Intern patiëntnummer</h3>
+
             <p>
-                Sommige gegevens, zoals defectmeldingen en gegevens
-                over diabetesmateriaal, kunnen gezondheidsgegevens
-                onthullen. Dit zijn bijzondere categorieën van
-                persoonsgegevens onder de GDPR.
+                DiabetesStock gebruikt een intern patiëntnummer om
+                patiënten binnen de applicatie te identificeren en
+                terug te vinden.
             </p>
+
+            <p>
+                Dit nummer heeft een formaat dat lijkt op het Belgische
+                rijksregisternummer, maar is fictief en vormt geen
+                officieel Belgisch rijksregisternummer.
+            </p>
+
+            <p>
+                Het nummer wordt uitsluitend gebruikt voor de interne
+                identificatie en het beheer van patiëntgegevens binnen
+                DiabetesStock.
+            </p>
+
+            <p>
+                Hoewel het geen officieel rijksregisternummer is,
+                behandelen wij dit nummer als een persoonsgegeven
+                wanneer het aan een identificeerbare patiënt gekoppeld is.
+                Daarom moet het met de nodige vertrouwelijkheid en
+                beveiliging worden verwerkt.
+            </p>
+
+            <div class="info">
+                DiabetesStock maakt gebruik van gegevens die verband
+                kunnen houden met de gezondheid van patiënten.
+                Gezondheidsgegevens worden onder de GDPR beschouwd
+                als bijzondere categorieën van persoonsgegevens.
+            </div>
         </section>
 
-
-        <!-- 3. DOELEINDEN -->
-
-        <section class="privacy-section">
-            <h2>3. Waarom verwerken we deze gegevens?</h2>
+        <section>
+            <h2>3. Waarom verwerken wij deze gegevens?</h2>
 
             <p>
-                DiabetesStock is ontwikkeld om het beheer van
-                diabetesmateriaal en de opvolging tussen patiënten
-                en zorgverleners te ondersteunen.
+                De gegevens worden verwerkt om de functionaliteiten
+                van DiabetesStock mogelijk te maken, waaronder:
             </p>
 
             <ul>
-                <li>Het aanmaken en beheren van gebruikersaccounts.</li>
-                <li>Het beheren van patiëntgegevens.</li>
-                <li>Het opvolgen van de beschikbare materiaalvoorraad.</li>
-                <li>Het registreren van ontvangen en verbruikt materiaal.</li>
-                <li>Het plannen en opvolgen van materiaalafspraken.</li>
-                <li>Het registreren en opvolgen van defectmeldingen.</li>
-                <li>Het beheren van materiaaloverdrachten.</li>
-                <li>Het raadplegen van de voorraadgeschiedenis.</li>
-                <li>Het ondersteunen van de administratieve opvolging.</li>
+                <li>Gebruikersaccounts beheren.</li>
+                <li>Patiënten en zorgverleners identificeren.</li>
+                <li>De voorraad diabetesmateriaal beheren.</li>
+                <li>Ontvangen en verbruikt materiaal registreren.</li>
+                <li>De materiaalbehoefte berekenen.</li>
+                <li>Afspraken beheren en opvolgen.</li>
+                <li>Defecte sensoren registreren en opvolgen.</li>
+                <li>Materiaaloverdrachten beheren.</li>
+                <li>Historische gegevens raadplegen.</li>
+                <li>De werking en beveiliging van de applicatie ondersteunen.</li>
             </ul>
         </section>
 
-
-        <!-- 4. RECHTSGROND -->
-
-        <section class="privacy-section">
-            <h2>4. Op welke rechtsgrond verwerken we gegevens?</h2>
+        <section>
+            <h2>4. Op welke juridische basis verwerken wij gegevens?</h2>
 
             <p>
-                Persoonsgegevens mogen alleen worden verwerkt wanneer
-                daarvoor een geldige rechtsgrond bestaat volgens
-                artikel 6 van de GDPR.
+                De GDPR vereist dat persoonsgegevens op basis van
+                een geldige juridische grondslag worden verwerkt.
             </p>
 
             <p>
-                Voor gezondheidsgegevens is daarnaast een toepasselijke
-                uitzondering op het verwerkingsverbod uit artikel 9
-                van de GDPR noodzakelijk.
+                Voor gewone persoonsgegevens moet een toepasselijke
+                grondslag uit artikel 6 van de GDPR worden vastgesteld.
             </p>
 
             <p>
-                De verwerkingsverantwoordelijke moet voor elke
-                verwerkingsactiviteit bepalen en documenteren welke
-                rechtsgrond en welke toepasselijke uitzondering gelden.
-                Deze rechtsgronden moeten concreet worden vastgesteld
-                vóór DiabetesStock in een echte zorgcontext wordt gebruikt.
+                Omdat DiabetesStock ook gegevens verwerkt die verband
+                kunnen houden met de gezondheid, moet daarnaast een
+                toepasselijke uitzondering uit artikel 9 van de GDPR
+                worden vastgesteld.
             </p>
+
+            <div class="info">
+                De concrete juridische grondslag voor het gebruik van
+                DiabetesStock moet door de verwerkingsverantwoordelijke
+                worden bepaald en gedocumenteerd voordat echte
+                patiëntgegevens worden verwerkt.
+            </div>
         </section>
 
-
-        <!-- 5. TOEGANG -->
-
-        <section class="privacy-section">
-            <h2>5. Wie kan je gegevens bekijken?</h2>
+        <section>
+            <h2>5. Wie heeft toegang tot uw gegevens?</h2>
 
             <p>
                 DiabetesStock maakt onderscheid tussen patiënten
@@ -503,306 +326,301 @@
             <ul>
                 <li>
                     <strong>Patiënten:</strong>
-                    kunnen hun eigen accountgegevens, voorraad,
-                    afspraken, meldingen en historiek raadplegen.
+                    kunnen hun eigen account- en patiëntgegevens
+                    raadplegen en de beschikbare functionaliteiten
+                    gebruiken.
                 </li>
 
                 <li>
                     <strong>Zorgverleners:</strong>
                     kunnen patiëntgegevens raadplegen en beheren
-                    voor zover zij daarvoor bevoegd zijn.
+                    binnen de toegekende toegangsrechten.
                 </li>
             </ul>
 
             <p>
-                Toegang moet worden beperkt tot personen die deze
-                gegevens nodig hebben voor hun toegewezen taken.
-                De daadwerkelijke toegangsrechten worden door de
-                verantwoordelijke organisatie bepaald en gecontroleerd.
+                De toegang tot beschermde onderdelen van de applicatie
+                wordt gecontroleerd via authenticatie en gebruikersrollen.
+            </p>
+
+            <p>
+                Persoonsgegevens mogen niet zonder geldige reden
+                toegankelijk zijn voor onbevoegde personen.
             </p>
         </section>
 
-
-        <!-- 6. BEWARING -->
-
-        <section class="privacy-section">
-            <h2>6. Hoe lang bewaren we je gegevens?</h2>
+        <section>
+            <h2>6. Hoe lang bewaren wij uw gegevens?</h2>
 
             <p>
-                Persoonsgegevens worden niet langer bewaard dan
-                noodzakelijk voor de doeleinden waarvoor ze worden
-                verwerkt, rekening houdend met toepasselijke wettelijke
-                verplichtingen.
+                Persoonsgegevens mogen niet langer worden bewaard
+                dan noodzakelijk voor de doeleinden waarvoor ze
+                worden verwerkt, rekening houdend met eventuele
+                wettelijke bewaarplichten.
             </p>
 
             <p>
-                De concrete bewaartermijnen voor accountgegevens,
-                voorraadgeschiedenis, afspraken en defectmeldingen
-                moeten door de verantwoordelijke organisatie worden
-                vastgesteld.
+                De concrete bewaartermijnen voor accounts,
+                voorraadregistraties, afspraken en defectmeldingen
+                moeten worden vastgesteld en gedocumenteerd door
+                de verwerkingsverantwoordelijke.
             </p>
 
             <p>
-                <strong>Bewaarbeleid:</strong>
-                [Vul hier de goedgekeurde bewaartermijnen en
-                verwijderprocedure in.]
+                Wanneer gegevens niet langer noodzakelijk zijn,
+                moeten ze volgens het vastgelegde beleid worden
+                verwijderd of op een andere passende manier worden
+                verwerkt.
             </p>
         </section>
 
-
-        <!-- 7. BEVEILIGING -->
-
-        <section class="privacy-section">
-            <h2>7. Hoe beveiligen we je gegevens?</h2>
+        <section>
+            <h2>7. Hoe beveiligen wij uw gegevens?</h2>
 
             <p>
-                Persoonsgegevens moeten worden beschermd tegen
-                ongeoorloofde toegang, verlies, wijziging en
-                ongeoorloofde openbaarmaking.
+                DiabetesStock gebruikt technische en organisatorische
+                maatregelen om persoonsgegevens te beschermen tegen
+                ongeoorloofde toegang, verlies, wijziging of openbaarmaking.
             </p>
 
-            <p>
-                De volgende beveiligingsmaatregelen zijn relevant
-                voor DiabetesStock en moeten in de productieomgeving
-                daadwerkelijk worden toegepast en gecontroleerd:
-            </p>
+            <p>De beveiligingsmaatregelen omvatten onder andere:</p>
 
             <ul>
-                <li>Authenticatie voor toegang tot gebruikersaccounts.</li>
-                <li>Rolgebaseerde toegangscontrole voor patiënten en zorgverleners.</li>
-                <li>Controle van toegangsrechten op de backend.</li>
-                <li>Beveiligde communicatie via HTTPS.</li>
-                <li>Veilige opslag en verwerking van wachtwoorden.</li>
-                <li>Beperkte toegang tot persoonsgegevens.</li>
-                <li>Back-ups en procedures voor gegevensherstel.</li>
-                <li>Controle en opvolging van beveiligingsincidenten.</li>
+                <li>Authenticatie voor beschermde onderdelen.</li>
+                <li>Toegangscontrole op basis van gebruikersrollen.</li>
+                <li>Beperking van toegang tot patiëntgegevens.</li>
+                <li>Wachtwoordbeveiliging met BCrypt-hashing.</li>
+                <li>Beveiligde communicatie via HTTPS in productie.</li>
+                <li>Beperking van toegang tot gevoelige gegevens.</li>
+                <li>Back-ups en passende beveiligingsmaatregelen.</li>
             </ul>
+
+            <div class="info">
+                De definitieve beveiligingsmaatregelen moeten worden
+                gecontroleerd en afgestemd op de productieomgeving.
+                Alleen maatregelen die daadwerkelijk zijn geïmplementeerd,
+                mogen als gerealiseerd worden beschouwd.
+            </div>
         </section>
 
-
-        <!-- 8. DERDEN -->
-
-        <section class="privacy-section">
-            <h2>8. Delen we gegevens met derden?</h2>
+        <section>
+            <h2>8. Delen wij uw gegevens met derden?</h2>
 
             <p>
-                Persoonsgegevens worden niet zomaar met derden gedeeld.
-                Indien externe dienstverleners worden ingezet voor
-                hosting, onderhoud, opslag of technische ondersteuning,
-                moeten hun rol en toegang tot gegevens worden beoordeeld.
+                Persoonsgegevens mogen alleen met derden worden gedeeld
+                wanneer daarvoor een geldige reden en juridische basis
+                bestaat.
             </p>
 
             <p>
-                Waar een externe partij persoonsgegevens verwerkt
-                namens de verantwoordelijke organisatie, moeten de
-                toepasselijke afspraken en waarborgen worden vastgelegd.
+                Wanneer externe dienstverleners betrokken zijn bij
+                hosting, opslag, onderhoud of technische ondersteuning,
+                moeten hun rol en verantwoordelijkheden worden vastgelegd.
             </p>
 
             <p>
-                <strong>Gebruikte dienstverleners:</strong>
-                [Vul de werkelijke hosting-, opslag- en andere
-                dienstverleners in.]
+                Waar nodig worden met deze dienstverleners
+                verwerkersovereenkomsten afgesloten.
             </p>
 
             <p>
-                <strong>Doorgifte buiten de Europese Economische Ruimte:</strong>
-                [Vermeld of dergelijke doorgifte plaatsvindt en,
-                indien van toepassing, welke rechtsgrond en
-                beschermingsmaatregelen worden gebruikt.]
+                Ook eventuele doorgifte van persoonsgegevens buiten
+                de Europese Economische Ruimte moet voldoen aan
+                de toepasselijke GDPR-regels.
             </p>
         </section>
 
-
-        <!-- 9. BROWSEROPSLAG -->
-
-        <section class="privacy-section">
-            <h2>9. Cookies en lokale browseropslag</h2>
+        <section>
+            <h2>9. Cookies en lokale opslag</h2>
 
             <p>
                 DiabetesStock gebruikt browseropslag voor bepaalde
-                technische functies van de toepassing.
+                functionaliteiten van de applicatie.
             </p>
 
             <ul>
                 <li>
-                    <strong>sessionStorage:</strong>
-                    wordt gebruikt om tijdens de sessie onder andere
-                    account- en authenticatiegegevens beschikbaar te houden.
+                    <strong>SessionStorage:</strong>
+                    wordt gebruikt om bepaalde sessiegegevens,
+                    zoals authenticatie- en gebruikersinformatie,
+                    tijdelijk in de browser te bewaren.
                 </li>
 
                 <li>
-                    <strong>localStorage:</strong>
-                    kan worden gebruikt om het e-mailadres te onthouden
-                    wanneer de gebruiker de optie 'Remember me' activeert.
+                    <strong>LocalStorage:</strong>
+                    wordt gebruikt om de e-mailvoorkeur van de
+                    functie 'Onthoud mij' te bewaren.
                 </li>
             </ul>
 
             <p>
-                Deze browseropslag is niet hetzelfde als een permanente
-                gegevensopslag op de server. De concrete werking en
-                bewaartermijn moeten worden afgestemd op de gebruikte
-                implementatie.
+                Deze gegevens worden lokaal in de browser opgeslagen.
+                Gebruikers moeten zich ervan bewust zijn dat lokale
+                browseropslag risico's kan meebrengen wanneer
+                onbevoegden toegang krijgen tot hun toestel.
             </p>
         </section>
 
-
-        <!-- 10. RECHTEN -->
-
-        <section class="privacy-section">
-            <h2>10. Welke privacyrechten heb je?</h2>
+        <section>
+            <h2>10. Wat zijn uw privacyrechten?</h2>
 
             <p>
-                Onder de GDPR heb je, afhankelijk van de toepasselijke
+                Onder de GDPR heeft u, afhankelijk van de toepasselijke
                 voorwaarden, verschillende rechten met betrekking
-                tot je persoonsgegevens.
+                tot uw persoonsgegevens.
             </p>
 
             <ul>
                 <li>
                     <strong>Recht op inzage:</strong>
-                    je kunt vragen welke persoonsgegevens worden verwerkt.
+                    u kunt vragen welke persoonsgegevens worden verwerkt.
                 </li>
 
                 <li>
-                    <strong>Recht op verbetering:</strong>
-                    je kunt vragen om onjuiste gegevens te corrigeren.
+                    <strong>Recht op rectificatie:</strong>
+                    u kunt vragen om onjuiste gegevens te corrigeren.
                 </li>
 
                 <li>
                     <strong>Recht op gegevenswissing:</strong>
-                    je kunt in bepaalde omstandigheden vragen om
-                    je persoonsgegevens te laten verwijderen.
+                    u kunt onder bepaalde voorwaarden vragen om
+                    uw persoonsgegevens te laten verwijderen.
                 </li>
 
                 <li>
                     <strong>Recht op beperking:</strong>
-                    je kunt in bepaalde omstandigheden vragen om
-                    de verwerking tijdelijk te beperken.
+                    u kunt in bepaalde situaties vragen om de
+                    verwerking tijdelijk te beperken.
                 </li>
 
                 <li>
-                    <strong>Recht op overdraagbaarheid:</strong>
-                    je kunt, wanneer aan de wettelijke voorwaarden
-                    is voldaan, je gegevens in een gestructureerd
-                    en gangbaar formaat ontvangen.
+                    <strong>Recht op gegevensoverdraagbaarheid:</strong>
+                    onder de voorwaarden van artikel 20 GDPR kunt u
+                    vragen om bepaalde persoonsgegevens in een
+                    gestructureerd, gangbaar en machineleesbaar
+                    formaat te ontvangen.
                 </li>
 
                 <li>
                     <strong>Recht van bezwaar:</strong>
-                    je kunt in bepaalde omstandigheden bezwaar maken
-                    tegen de verwerking van je persoonsgegevens.
-                </li>
-
-                <li>
-                    <strong>Recht om toestemming in te trekken:</strong>
-                    wanneer de verwerking op toestemming is gebaseerd,
-                    kun je die toestemming intrekken.
+                    u kunt in bepaalde situaties bezwaar maken
+                    tegen de verwerking van uw persoonsgegevens.
                 </li>
             </ul>
 
             <p>
-                Deze rechten zijn niet absoluut. In bepaalde situaties
-                kunnen wettelijke verplichtingen of andere uitzonderingen
-                van toepassing zijn.
+                Deze rechten zijn afhankelijk van de toepasselijke
+                wettelijke voorwaarden. Niet elk verzoek kan in
+                iedere situatie automatisch worden ingewilligd.
             </p>
 
             <p>
-                Je kunt een verzoek indienen via de contactgegevens
-                van DiabetesStock in deze verklaring.
+                Om een verzoek in te dienen, kunt u contact opnemen
+                via het e-mailadres:
+                <a href="mailto:diabetesStock@exemple.be">
+                    diabetesStock@exemple.be
+                </a>.
             </p>
         </section>
 
-
-        <!-- 11. KLACHTEN -->
-
-        <section class="privacy-section">
-            <h2>11. Een klacht indienen</h2>
+        <section>
+            <h2>11. Wat gebeurt er bij een datalek?</h2>
 
             <p>
-                Wanneer je van mening bent dat je persoonsgegevens
-                niet correct worden verwerkt, kun je contact opnemen
-                met DiabetesStock.
+                Een datalek is een beveiligingsincident waarbij
+                persoonsgegevens verloren gaan, gewijzigd worden
+                of toegankelijk worden voor onbevoegde personen.
             </p>
 
             <p>
-                Je hebt ook het recht om een klacht in te dienen
-                bij de Belgische Gegevensbeschermingsautoriteit.
+                Bij een datalek moet de verwerkingsverantwoordelijke
+                het incident onderzoeken, de mogelijke gevolgen
+                beoordelen en passende maatregelen nemen om verdere
+                schade te beperken.
             </p>
 
-            <div class="contact-card">
+            <p>
+                Wanneer de GDPR dit vereist, moet het datalek binnen
+                de wettelijke termijn van 72 uur aan de bevoegde
+                toezichthoudende autoriteit worden gemeld.
+            </p>
 
-                <strong>Gegevensbeschermingsautoriteit (GBA)</strong>
-
-                <p>
-                    Website:
-                    <a href="https://www.gegevensbeschermingsautoriteit.be/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        www.gegevensbeschermingsautoriteit.be
-                    </a>
-                </p>
-
-            </div>
+            <p>
+                Wanneer het datalek waarschijnlijk een hoog risico
+                inhoudt voor de rechten en vrijheden van betrokkenen,
+                moeten ook de betrokken personen worden geïnformeerd,
+                tenzij een wettelijke uitzondering van toepassing is.
+            </p>
         </section>
 
+        <section>
+            <h2>12. Klachten indienen</h2>
 
-        <!-- 12. WIJZIGINGEN -->
+            <p>
+                Wanneer u van mening bent dat uw persoonsgegevens
+                niet correct worden verwerkt, kunt u contact opnemen
+                via het e-mailadres van DiabetesStock.
+            </p>
 
-        <section class="privacy-section">
-            <h2>12. Wijzigingen aan deze privacyverklaring</h2>
+            <p>
+                U heeft daarnaast het recht om een klacht in te dienen
+                bij de Belgische Gegevensbeschermingsautoriteit (GBA).
+            </p>
+
+            <p>
+                Meer informatie vindt u op:
+                <a href="https://www.gegevensbeschermingsautoriteit.be/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    www.gegevensbeschermingsautoriteit.be
+                </a>.
+            </p>
+        </section>
+
+        <section>
+            <h2>13. Wijzigingen aan deze privacyverklaring</h2>
 
             <p>
                 Deze privacyverklaring kan worden aangepast wanneer
-                de werking van DiabetesStock of de toepasselijke
-                regelgeving verandert.
+                de functionaliteiten van DiabetesStock, de verwerking
+                van persoonsgegevens of de toepasselijke regelgeving
+                wijzigen.
             </p>
 
             <p>
-                De meest recente versie wordt op deze pagina
-                beschikbaar gemaakt, met vermelding van de datum
-                waarop de verklaring voor het laatst werd bijgewerkt.
+                De meest recente versie van de privacyverklaring
+                wordt via de applicatie beschikbaar gesteld.
             </p>
         </section>
 
-
-        <!-- 13. CONTACT -->
-
-        <section class="privacy-section">
-            <h2>13. Contact</h2>
+        <section>
+            <h2>14. Contact</h2>
 
             <p>
-                Heb je vragen over deze privacyverklaring of over
-                de verwerking van je persoonsgegevens?
-                Neem dan contact op met DiabetesStock.
+                Heeft u vragen over deze privacyverklaring of over
+                de verwerking van uw persoonsgegevens?
             </p>
 
-            <div class="contact-card">
+            <p>
+                Neem dan contact op met DiabetesStock:
+            </p>
 
-                <strong>DiabetesStock – Privacycontact</strong>
-
-                <p>
-                    Organisatie: DiabetesStock
-                </p>
-
-                <p>
-                    E-mail:
+            <ul>
+                <li><strong>Organisatie/project:</strong> DiabetesStock</li>
+                <li>
+                    <strong>E-mail:</strong>
                     <a href="mailto:diabetesStock@exemple.be">
                         diabetesStock@exemple.be
                     </a>
-                </p>
-
-            </div>
+                </li>
+            </ul>
         </section>
 
-    </article>
-
+    </div>
 </main>
 
-
-<!-- FOOTER -->
-
-<footer class="page-footer">
-    © 2026 DiabetesStock – Privacy en gegevensbescherming.
+<footer>
+    © 2026 DiabetesStock. Alle rechten voorbehouden.
 </footer>
 
 </body>
