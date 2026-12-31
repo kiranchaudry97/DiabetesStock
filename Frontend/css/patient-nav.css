@@ -1,0 +1,327 @@
+/* ==========================================
+   DIABETESSTOCK - PATIENT NAVIGATION
+   Gebaseerd op de gedeelde caregiver-navigatiestijl
+   ========================================== */
+
+:root {
+    --patient-nav-width: 250px;
+    --patient-nav-border: #e2e8f0;
+    --patient-nav-text: #475569;
+    --patient-nav-primary: #2563eb;
+    --patient-nav-primary-soft: #eaf2ff;
+}
+
+/* LAYOUT */
+
+.dashboard-layout {
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.dashboard-layout > .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--patient-nav-width);
+    min-width: var(--patient-nav-width);
+    height: 100vh;
+    padding: 24px 16px;
+    background: #fff;
+    border-right: 1px solid var(--patient-nav-border);
+    box-shadow: 3px 0 15px rgba(15, 23, 42, .035);
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* BRAND */
+
+.dashboard-layout .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 9px;
+    margin-bottom: 36px;
+    flex-shrink: 0;
+}
+
+.dashboard-layout .brand-logo {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 11px;
+    background: var(--patient-nav-primary);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.dashboard-layout .brand-text {
+    min-width: 0;
+}
+
+.dashboard-layout .brand-text h2 {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #172033;
+}
+
+.dashboard-layout .brand-text h2 span {
+    color: var(--patient-nav-primary);
+}
+
+.dashboard-layout .brand-text > span {
+    display: block;
+    margin-top: 2px;
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* NAVIGATION */
+
+.dashboard-layout .sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.dashboard-layout .navigation-label {
+    display: block;
+    padding: 0 12px;
+    margin: 0 0 5px;
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.dashboard-layout .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 38px;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--patient-nav-text);
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background .2s ease, color .2s ease;
+    box-sizing: border-box;
+}
+
+.dashboard-layout .nav-item:hover,
+.dashboard-layout .nav-item.active {
+    background: var(--patient-nav-primary-soft);
+    color: var(--patient-nav-primary);
+}
+
+.dashboard-layout .nav-item.active {
+    font-weight: 600;
+}
+
+.dashboard-layout .nav-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    min-width: 19px;
+    height: 19px;
+    color: currentColor;
+    line-height: 1;
+}
+
+.dashboard-layout .nav-icon svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    flex-shrink: 0;
+}
+
+.dashboard-layout .navigation-divider {
+    height: 1px;
+    margin: 12px 4px;
+    background: var(--patient-nav-border);
+}
+
+.dashboard-layout .settings-label {
+    margin-top: 2px;
+}
+
+/* BOTTOM / LOGOUT */
+
+.dashboard-layout .sidebar-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.dashboard-layout .logout-link {
+    color: #dc2626;
+}
+
+.dashboard-layout .logout-link:hover {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.dashboard-layout .sidebar-footer {
+    padding: 0 12px;
+    color: #94a3b8;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+/* MAIN CONTENT */
+
+.dashboard-layout > .main-content {
+    width: calc(100% - var(--patient-nav-width));
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--patient-nav-width);
+    box-sizing: border-box;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+    :root {
+        --patient-nav-width: 68px;
+    }
+
+    .dashboard-layout > .sidebar {
+        width: 68px;
+        min-width: 68px;
+        padding: 18px 7px;
+    }
+
+    .dashboard-layout .sidebar-brand {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-layout .brand-text,
+    .dashboard-layout .navigation-label,
+    .dashboard-layout .nav-item > span:not(.nav-icon),
+    .dashboard-layout .sidebar-footer {
+        display: none;
+    }
+
+    .dashboard-layout .sidebar-navigation {
+        gap: 7px;
+    }
+
+    .dashboard-layout .nav-item {
+        justify-content: center;
+        gap: 0;
+        min-height: 42px;
+        padding: 12px 8px;
+    }
+
+    .dashboard-layout .nav-icon {
+        width: 20px;
+        min-width: 20px;
+        height: 20px;
+    }
+
+    .dashboard-layout .nav-icon svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .dashboard-layout .navigation-divider {
+        margin: 10px 3px;
+    }
+
+    .dashboard-layout .sidebar-bottom {
+        align-items: center;
+    }
+
+    .dashboard-layout > .main-content {
+        width: calc(100% - 68px);
+        margin-left: 68px;
+    }
+}
+
+
+/* CONSISTENTE PATIËNTNAVIGATIE - ICONEN EN COMPATIBILITEIT */
+.dashboard-layout .nav-icon i {
+    display: block;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.dashboard-layout .sidebar-navigation > .nav-item {
+    flex-shrink: 0;
+}
+
+.dashboard-layout .nav-item > span:not(.nav-icon) {
+    min-width: 0;
+}
+
+@media (max-width: 760px) {
+    .dashboard-layout .nav-item {
+        white-space: nowrap;
+    }
+}
+/* LEESBARE TEKSTEN EN CIJFERS */
+
+.dashboard-layout {
+    color: #172033;
+}
+
+.dashboard-layout .main-content {
+    color: #172033;
+}
+
+.dashboard-layout .topbar-title h1,
+.dashboard-layout .welcome-section h2,
+.dashboard-layout .page-heading h2,
+.dashboard-layout .card-header h2,
+.dashboard-layout .summary-information h3,
+.dashboard-layout .material-details h3,
+.dashboard-layout .material-information h3 {
+    color: #172033;
+}
+
+.dashboard-layout .topbar-title p,
+.dashboard-layout .welcome-section p,
+.dashboard-layout .card-header p,
+.dashboard-layout .material-details span,
+.dashboard-layout .material-information p,
+.dashboard-layout .detail-label {
+    color: #475569;
+}
+
+.dashboard-layout .summary-title,
+.dashboard-layout .need-row,
+.dashboard-layout .appointment-information p {
+    color: #334155;
+}
+
+.dashboard-layout .summary-information h3,
+.dashboard-layout .quantity-badge,
+.dashboard-layout .need-row strong {
+    color: #172033;
+}
