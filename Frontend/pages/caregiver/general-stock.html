@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Voorraadmaterialen</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Gemeenschappelijke navigatie -->
+    <link rel="stylesheet" href="../../css/nav.css">
+
+    <!-- Bestaande JavaScript -->
+    <script src="../../js/caregiver/general-stock.js" defer></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --background: #f4f6fb;
+            --white: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #15803d;
+            --green-soft: #f0fdf4;
+            --red: #dc2626;
+            --red-soft: #fef2f2;
+            --orange: #ea580c;
+            --orange-soft: #fff7ed;
+            --purple: #7c3aed;
+            --purple-soft: #f5f3ff;
+            --shadow: 0 3px 14px rgba(15, 23, 42, .05);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        /* PAGINA-INHOUD - NAVIGATIE STAAT IN nav.css */
+
+        .caregiver-main {
+            min-height: 100vh;
+            padding: 22px 24px;
+        }
+
+        /* HEADER */
+
+        .stock-page-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 21px;
+        }
+
+        .stock-heading-icon {
+            width: 43px;
+            height: 43px;
+            min-width: 43px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 18px;
+        }
+
+        .stock-heading-title {
+            flex: 1;
+        }
+
+        .stock-heading-title h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .stock-heading-title p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .stock-heading-user {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 12px 6px 7px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            box-shadow: var(--shadow);
+        }
+
+        .user-avatar {
+            width: 33px;
+            height: 33px;
+            min-width: 33px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .user-details strong {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .user-details span {
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        /* FEEDBACK */
+
+        .stock-page-message {
+            display: none;
+            padding: 11px 14px;
+            margin-bottom: 15px;
+            border-radius: 9px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .stock-page-message:not(:empty) {
+            display: block;
+        }
+
+        /* STATISTIEKEN */
+
+        .stock-design-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 17px;
+        }
+
+        .stock-summary-card {
+            min-height: 88px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow);
+            transition: .2s;
+        }
+
+        .stock-summary-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, .07);
+        }
+
+        .summary-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            font-size: 17px;
+        }
+
+        .summary-blue .summary-icon {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .summary-purple .summary-icon {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .summary-orange .summary-icon {
+            background: var(--orange-soft);
+            color: var(--orange);
+        }
+
+        .summary-content p {
+            margin: 0 0 4px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .summary-content h2 {
+            margin: 0;
+            color: var(--text);
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .summary-content h2 small {
+            color: var(--muted);
+            font-size: 9px;
+            font-weight: 500;
+        }
+
+        /* SECTIES */
+
+        .stock-design-section {
+            margin-bottom: 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .stock-design-section-heading {
+            min-height: 68px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 17px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .design-section-icon {
+            width: 38px;
+            height: 38px;
+            min-width: 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .blue-icon {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .purple-icon {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .design-section-title {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .design-section-title h2 {
+            margin: 0;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .design-section-title p {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .section-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .refresh-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 11px;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 9px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .refresh-button:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+        }
+
+        .refresh-button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        /* TABELLEN */
+
+        .stock-design-table-wrapper {
+            width: 100%;
+            max-height: 430px;
+            overflow: auto;
+        }
+
+        .stock-design-table {
+            width: 100%;
+            min-width: 680px;
+            border-collapse: collapse;
+        }
+
+        .stock-design-table th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 12px 15px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: 600;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stock-design-table td {
+            padding: 13px 15px;
+            color: #475569;
+            font-size: 10px;
+            border-bottom: 1px solid #f0f2f6;
+            vertical-align: middle;
+        }
+
+        .stock-design-table tbody tr {
+            transition: background .2s;
+        }
+
+        .stock-design-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .stock-design-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .stock-design-table-wrapper::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .stock-design-table-wrapper::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        .stock-loading {
+            padding: 28px 15px !important;
+            text-align: center;
+            color: var(--muted) !important;
+        }
+
+        /* MATERIAALICONEN */
+
+        .stock-material-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 160px;
+        }
+
+        .stock-material-icon {
+            width: 37px;
+            height: 37px;
+            min-width: 37px;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .stock-material-icon.sensor {
+            background: var(--purple-soft);
+            color: var(--purple);
+        }
+
+        .stock-material-icon.infusion {
+            background: var(--orange-soft);
+            color: var(--orange);
+        }
+
+        .stock-material-icon.reservoir {
+            background: #ecfeff;
+            color: #0891b2;
+        }
+
+        .stock-material-icon svg {
+            width: 24px;
+            height: 24px;
+            display: block;
+        }
+
+        .stock-material-name {
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* VOORRAAD COUNTER */
+
+        .stock-design-counter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 112px;
+            padding: 4px 6px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .stock-design-counter button {
+            width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+            border: none;
+            border-radius: 6px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 17px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .stock-design-counter button:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+        }
+
+        .stock-design-counter button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .stock-design-counter strong {
+            min-width: 20px;
+            text-align: center;
+            color: var(--text);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* STATUSBADGES */
+
+        .stock-design-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 8px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .stock-design-status.good {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .stock-design-status.low {
+            background: var(--orange-soft);
+            color: var(--orange);
+        }
+
+        .stock-design-status .status-symbol {
+            font-size: 10px;
+        }
+
+        /* FOOTER */
+
+        .dashboard-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 3px;
+            color: #94a3b8;
+            font-size: 8px;
+        }
+
+        /* RESPONSIVE PAGINA-INHOUD */
+
+        @media (max-width: 1000px) {
+            .stock-design-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .caregiver-main {
+                padding: 16px 13px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stock-page-heading {
+                flex-wrap: wrap;
+            }
+
+            .stock-heading-title h1 {
+                font-size: 18px;
+            }
+
+            .stock-heading-user {
+                margin-left: auto;
+            }
+
+            .user-details {
+                display: none;
+            }
+
+            .stock-design-stats {
+                grid-template-columns: 1fr;
+                gap: 9px;
+            }
+
+            .stock-summary-card {
+                min-height: 75px;
+            }
+
+            .stock-design-section-heading {
+                flex-wrap: wrap;
+            }
+
+            .section-type-badge {
+                margin-left: 50px;
+            }
+
+            .dashboard-footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="caregiver-layout">
+
+    <!-- SIDEBAR: dezelfde gedeelde navigatie als de andere pagina's -->
+
+    <aside class="caregiver-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h2>Diabetes<span>Stock</span></h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="caregiver-dashboard.html" class="sidebar-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="patients.html" class="sidebar-link">
+                <i class="fa-solid fa-users"></i>
+                <span>Patiënten</span>
+            </a>
+
+            <a href="general-stock.html" class="sidebar-link active">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Voorraad materialen</span>
+            </a>
+
+            <a href="transfer-materials.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Materiaal toewijzen</span>
+            </a>
+
+            <a class="sidebar-link active" href="appointments_notifcations.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Afspraken &amp; meldingen</span>
+            </a>
+
+            <a href="settings.html" class="sidebar-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-logout">
+            <a href="../../login.html" class="sidebar-link" id="logoutButton">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Uitloggen</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="caregiver-main">
+
+        <!-- HEADER -->
+
+        <header class="stock-page-heading">
+
+            <div class="stock-heading-icon">
+                <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+
+            <div class="stock-heading-title">
+                <h1>Voorraadmaterialen</h1>
+                <p>Beheer de voorraad van diabetesmaterialen.</p>
+            </div>
+
+            <div class="stock-heading-user">
+
+                <div class="user-avatar" id="userAvatar">Z</div>
+
+                <div class="user-details">
+                    <strong id="userName">Zorgverlener</strong>
+                    <span>Mijn account</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FEEDBACK -->
+
+        <div id="stockMessage"
+             class="stock-page-message"
+             role="status"
+             aria-live="polite">
+        </div>
+
+
+        <!-- STATISTIEKEN -->
+
+        <section class="stock-design-stats">
+
+            <article class="stock-summary-card summary-blue">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+
+                <div class="summary-content">
+                    <p>Totaal verpakkingen</p>
+                    <h2 id="totalPackages">—</h2>
+                </div>
+
+            </article>
+
+
+            <article class="stock-summary-card summary-purple">
+
+                <div class="summary-icon">
+                    <svg viewBox="0 0 48 48" width="22" height="22"
+                         aria-hidden="true" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <rect x="11" y="7" width="26" height="34" rx="12"
+                              stroke="currentColor" stroke-width="2.5"/>
+                        <circle cx="24" cy="21" r="5"
+                                stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M24 26v7" stroke="currentColor"
+                              stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="summary-content">
+                    <p>Losse sensoren</p>
+                    <h2 id="looseSensors">—</h2>
+                </div>
+
+            </article>
+
+
+            <article class="stock-summary-card summary-orange">
+
+                <div class="summary-icon">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+
+                <div class="summary-content">
+                    <p>Lage voorraad</p>
+                    <h2>
+                        <span id="lowStockCount">—</span>
+                        <small>materialen</small>
+                    </h2>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- ALGEMENE VOORRAAD -->
+
+        <section class="stock-design-section general-stock-design">
+
+            <div class="stock-design-section-heading">
+
+                <div class="design-section-icon blue-icon">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+
+                <div class="design-section-title">
+                    <h2>Algemene voorraad</h2>
+                    <p>Voor normale materiaalafhaling.</p>
+                </div>
+
+                <span class="section-type-badge">
+                    <i class="fa-solid fa-box"></i>
+                    Volledige verpakkingen
+                </span>
+
+                <button type="button"
+                        id="refreshStock"
+                        class="refresh-button">
+
+                    <i class="fa-solid fa-rotate"></i>
+                    Vernieuwen
+
+                </button>
+
+            </div>
+
+            <div class="stock-design-table-wrapper">
+
+                <table class="stock-design-table">
+
+                    <thead>
+                    <tr>
+                        <th>Materiaal</th>
+                        <th>Inhoud per verpakking</th>
+                        <th>Minimum</th>
+                        <th>Aantal verpakkingen</th>
+                        <th>Totale stuks</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="generalStockTable">
+
+                    <tr>
+                        <td colspan="6" class="stock-loading">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Voorraad wordt geladen...
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOSSE VOORRAAD -->
+
+        <section class="stock-design-section loose-stock-design">
+
+            <div class="stock-design-section-heading">
+
+                <div class="design-section-icon purple-icon">
+                    <svg viewBox="0 0 48 48" width="22" height="22"
+                         aria-hidden="true" fill="none"
+                         xmlns="http://www.w3.org/2000/svg">
+                        <rect x="11" y="7" width="26" height="34" rx="12"
+                              stroke="currentColor" stroke-width="2.5"/>
+                        <circle cx="24" cy="21" r="5"
+                                stroke="currentColor" stroke-width="2.5"/>
+                        <path d="M24 26v7" stroke="currentColor"
+                              stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="design-section-title">
+                    <h2>Losse voorraad – Defecte sensoren</h2>
+                    <p>
+                        Voor het vervangen van één defecte sensor
+                        (individuele stuks).
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="stock-design-table-wrapper">
+
+                <table class="stock-design-table loose-stock-table">
+
+                    <thead>
+                    <tr>
+                        <th>Materiaal</th>
+                        <th>Minimum</th>
+                        <th>Voorraad (stuks)</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="looseStockTable">
+
+                    <tr>
+                        <td colspan="4" class="stock-loading">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Voorraad wordt geladen...
+                        </td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="dashboard-footer">
+
+            <span>
+                © 2026 DiabetesStock. Alle rechten voorbehouden.
+            </span>
+
+            <span>
+                Beheer jouw diabetesmateriaal op één plek.
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
