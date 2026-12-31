@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Materiaal ontvangen</title>
+
+    <link rel="stylesheet" href="../../css/patient.css">
+    <link rel="stylesheet" href="../../css/patient-nav.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="../../js/patient/receive-materials.js" defer></script>
+
+    <style>
+        /* ==========================================
+           MATERIAALBEHOEFTE - MODERN DESIGN
+        ========================================== */
+
+        .material-needs-card {
+            overflow: hidden;
+            padding: 24px;
+        }
+
+        .material-needs-card .card-header {
+            margin-bottom: 22px;
+        }
+
+        .material-needs-card .card-header h2 {
+            color: #24364b;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+
+        .material-needs-card .card-header p {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .material-needs-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid #e5eaf1;
+            border-radius: 14px;
+            background: #ffffff;
+        }
+
+        .material-needs-table-wrapper .data-table {
+            width: 100%;
+            margin: 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .material-needs-table-wrapper .data-table thead th {
+            padding: 16px 18px;
+            background: #f5f8fc;
+            color: #64748b;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid #e8edf4;
+        }
+
+        .material-needs-table-wrapper .data-table tbody td {
+            padding: 17px 18px;
+            color: #475569;
+            font-size: 13px;
+            border-bottom: 1px solid #edf1f6;
+            transition: background 0.2s ease;
+        }
+
+        .material-needs-table-wrapper .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child):hover {
+            background: #f8faff;
+        }
+
+        .material-needs-table-wrapper .data-table tbody tr:first-child td[colspan="4"] {
+            padding: 15px 18px;
+            background: #f0f5ff;
+            color: #315fbd;
+            font-size: 13px;
+            font-weight: 700;
+            border-bottom: 1px solid #e0e9fb;
+        }
+
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child) td:first-child {
+            color: #26364b;
+            font-weight: 600;
+        }
+
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child) td:nth-child(2) {
+            color: #315fbd;
+            font-weight: 700;
+        }
+
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child) td:nth-child(3) {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child) td:nth-child(4) {
+            color: #23804c;
+            font-weight: 700;
+        }
+
+        .material-needs-information {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 20px;
+            margin-top: 20px;
+            background: #f7f9fc;
+            border: 1px solid #e7edf5;
+            border-radius: 14px;
+        }
+
+        .material-needs-information-icon {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #e7efff;
+            color: #315fbd;
+            font-size: 17px;
+        }
+
+        .material-needs-information strong {
+            display: block;
+            margin-bottom: 10px;
+            color: #26364b;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .material-needs-information p {
+            margin: 0 0 9px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .material-needs-information p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* ==========================================
+           VOLGENDE MATERIAALAFHALING - MODERN DESIGN
+        ========================================== */
+
+        .next-appointment-card {
+            position: relative;
+            overflow: hidden;
+            padding: 26px;
+            border: 1px solid #e4eaf3;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #ffffff 0%, #fbfdff 100%);
+            box-shadow: 0 8px 24px rgba(31, 55, 90, 0.06);
+        }
+
+        .next-appointment-card::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 4px;
+            background: #3974d6;
+        }
+
+        .next-appointment-card .card-header {
+            margin-bottom: 20px;
+        }
+
+        .next-appointment-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .next-appointment-icon {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: #edf4ff;
+            color: #2863bd;
+            font-size: 22px;
+        }
+
+        .next-appointment-card .card-header h2 {
+            margin: 1px 0 7px;
+            color: #24364b;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .next-appointment-card .card-header p {
+            max-width: 720px;
+            margin: 0;
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .next-appointment-current {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            margin: 0 0 22px;
+            padding: 14px 16px;
+            border: 1px solid #dce8fa;
+            border-radius: 12px;
+            background: #f3f7ff;
+            color: #365b91;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .next-appointment-current::before {
+            content: "ⓘ";
+            display: grid;
+            place-items: center;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            border-radius: 50%;
+            background: #e0ebff;
+            color: #2863bd;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .next-appointment-card .form-group {
+            max-width: 520px;
+            margin-bottom: 20px;
+        }
+
+        .next-appointment-card .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #34445a;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .next-appointment-card input[type="date"] {
+            width: 100%;
+            min-height: 48px;
+            padding: 11px 14px;
+            border: 1px solid #d7e0ec;
+            border-radius: 10px;
+            background: #fff;
+            color: #26364b;
+            font: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+
+        .next-appointment-card input[type="date"]:focus {
+            outline: none;
+            border-color: #3974d6;
+            box-shadow: 0 0 0 3px rgba(57, 116, 214, .13);
+        }
+
+        .next-appointment-card .form-actions {
+            margin-top: 4px;
+        }
+
+        .next-appointment-card .btn-primary {
+            min-height: 44px;
+            padding: 11px 19px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .next-appointment-card .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(49, 95, 189, .18);
+        }
+
+        .next-appointment-card .form-message:empty {
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            .next-appointment-card {
+                padding: 20px 17px;
+            }
+
+            .next-appointment-heading {
+                gap: 11px;
+            }
+
+            .next-appointment-icon {
+                width: 40px;
+                height: 40px;
+                min-width: 40px;
+                border-radius: 12px;
+                font-size: 19px;
+            }
+
+            .next-appointment-card .card-header h2 {
+                width: 18px;
+                height: 18px;
+            }
+
+            .next-appointment-card .btn-primary {
+                width: 100%;
+            }
+        }
+
+
+        /* ==========================================
+           BERICHTEN VAN DE ZORGVERLENER
+        ========================================== */
+
+        .provider-notifications-card {
+            overflow: hidden;
+        }
+
+        .provider-notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .provider-notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 18px;
+            border: 1px solid #dce9df;
+            border-radius: 14px;
+            background: #f7fbf8;
+        }
+
+        .provider-notification-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            background: #e4f3e8;
+            color: #23804c;
+            font-size: 18px;
+        }
+
+        .provider-notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .provider-notification-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .provider-notification-heading strong {
+            color: #26364b;
+            font-size: 14px;
+        }
+
+        .provider-notification-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            border-radius: 20px;
+            background: #e4f3e8;
+            color: #23804c;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .provider-notification-date {
+            display: block;
+            margin-bottom: 9px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        .provider-notification-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        .provider-notification-message {
+            margin-top: 10px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+
+        /* ==========================================
+           MATERIAALHISTORIEK
+        ========================================== */
+
+        .material-history-card {
+            overflow: hidden;
+        }
+
+        .material-history-scroll {
+            height: 420px;
+            max-height: 420px;
+            min-height: 0;
+            display: block;
+            overflow-y: scroll !important;
+            overflow-x: hidden;
+            padding: 4px 12px 4px 4px;
+            box-sizing: border-box;
+            scrollbar-width: auto;
+            scrollbar-color: #b8c5d6 #f1f5f9;
+            scrollbar-gutter: stable;
+            overscroll-behavior: contain;
+        }
+
+        .material-history-scroll::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .material-history-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .material-history-scroll::-webkit-scrollbar-thumb {
+            background: #b8c5d6;
+            border-radius: 10px;
+        }
+
+        .material-history-scroll::-webkit-scrollbar-thumb:hover {
+            background: #8798ad;
+        }
+
+        .material-history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .material-history-item {
+            display: grid;
+            grid-template-columns: 14px minmax(0, 1fr);
+            gap: 14px;
+            padding: 16px;
+            border: 1px solid #e8edf3;
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .material-history-marker {
+            width: 10px;
+            height: 10px;
+            margin-top: 6px;
+            border-radius: 50%;
+            background: #315fbd;
+        }
+
+        .material-history-heading {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .material-history-heading strong {
+            color: #26364b;
+        }
+
+        .material-history-details {
+            display: grid;
+            gap: 5px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .material-history-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 9px;
+            border-radius: 20px;
+            background: #eef3ff;
+            color: #315fbd;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .material-history-status.completed {
+            background: #e8f7ee;
+            color: #237a45;
+        }
+
+        .material-history-status.warning {
+            background: #fff5df;
+            color: #9a6700;
+        }
+
+        .material-history-status.cancelled {
+            background: #f1f3f5;
+            color: #667085;
+        }
+
+
+        /* ==========================================
+           RESPONSIVE
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            .material-needs-card {
+                padding: 16px;
+            }
+
+            .material-needs-table-wrapper .data-table th,
+            .material-needs-table-wrapper .data-table td {
+                padding: 13px 12px;
+            }
+
+            .material-needs-information {
+                padding: 15px;
+            }
+
+            .material-history-scroll {
+                height: 350px;
+                max-height: 350px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .material-history-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+
+        /* ==========================================
+           TEKSTKLEUREN - ZWART / DONKERGRIJS
+           Alleen tekstkleuren aangepast.
+           Achtergronden en statuskleuren behouden.
+        ========================================== */
+
+        /* Algemene teksten in de kaarten */
+        .main-content .dashboard-card,
+        .main-content .dashboard-card p,
+        .main-content .dashboard-card label,
+        .main-content .dashboard-card small {
+            color: #222222;
+        }
+
+        /* Kaarttitels */
+        .main-content .card-header h2,
+        .material-needs-card .card-header h2,
+        .next-appointment-card .card-header h2 {
+            color: #111111;
+        }
+
+        /* Beschrijvingen */
+        .main-content .card-header p,
+        .material-needs-card .card-header p,
+        .next-appointment-card .card-header p {
+            color: #333333;
+        }
+
+        /* Tabelkoppen */
+        .material-needs-table-wrapper .data-table thead th {
+            color: #222222;
+        }
+
+        /* Tabelinhoud */
+        .material-needs-table-wrapper .data-table tbody td {
+            color: #222222;
+        }
+
+        /* Materiaalnamen */
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child) td:first-child {
+            color: #222222;
+        }
+
+        /* Benodigd */
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child) td:nth-child(2) {
+            color: #222222;
+        }
+
+        /* Huidige voorraad */
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child) td:nth-child(3) {
+            color: #222222;
+        }
+
+        /* Tekort blijft groen */
+        .material-needs-table-wrapper .data-table tbody tr:not(:first-child) td:nth-child(4) {
+            color: #23804c;
+        }
+
+        /* Berekeningsperiode */
+        .material-needs-table-wrapper .data-table tbody tr:first-child td[colspan="4"] {
+            color: #222222;
+        }
+
+        /* Informatievak */
+        .material-needs-information strong {
+            color: #111111;
+        }
+
+        .material-needs-information p {
+            color: #333333;
+        }
+
+        /* Volgende materiaalafhaling */
+        .next-appointment-card .card-header h2,
+        .next-appointment-card .form-group label {
+            color: #111111;
+        }
+
+        .next-appointment-card .card-header p,
+        .next-appointment-current {
+            color: #333333;
+        }
+
+        .next-appointment-card input[type="date"] {
+            color: #222222;
+        }
+
+        /* Berichten van de zorgverlener */
+        .provider-notification-heading strong {
+            color: #111111;
+        }
+
+        .provider-notification-date,
+        .provider-notification-details,
+        .provider-notification-message {
+            color: #222222;
+        }
+
+        /* Status blijft groen */
+        .provider-notification-status {
+            color: #23804c;
+        }
+
+        /* Activiteiten en ontvangstgeschiedenis */
+        .material-history-heading strong {
+            color: #111111;
+        }
+
+        .material-history-details {
+            color: #222222;
+        }
+
+        /* Eerste voorraadregistratie */
+        .receive-form-card .card-header h2,
+        .receive-form-card .form-group label {
+            color: #111111;
+        }
+
+        .receive-form-card .card-header p,
+        .receive-form-card .form-group small {
+            color: #333333;
+        }
+
+        /* Invoervelden */
+        .main-content input,
+        .main-content select,
+        .main-content textarea {
+            color: #222222;
+        }
+
+        /* Behoud groene historische status */
+        .material-history-status.completed {
+            color: #237a45;
+        }
+
+        .material-history-status.warning {
+            color: #9a6700;
+        }
+
+        .material-history-status.cancelled {
+            color: #667085;
+        }
+
+
+        /* Kleine toevoegingen: inklapbare kaarten en topbar-icoon */
+        .collapsible-card {
+            width: 100%;
+        }
+
+        .collapsible-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            list-style: none;
+            user-select: none;
+        }
+
+        .collapsible-card-header::-webkit-details-marker {
+            display: none;
+        }
+
+        .collapsible-card-header::marker {
+            content: "";
+        }
+
+        .collapsible-card-header::after {
+            content: "⌄";
+            flex: 0 0 28px;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #dce4ee;
+            border-radius: 8px;
+            background: #f7f9fc;
+            color: #222222;
+            font-size: 18px;
+            transition: transform .2s ease;
+        }
+
+        .collapsible-card:not([open]) .collapsible-card-header::after {
+            transform: rotate(-90deg);
+        }
+
+        .collapsible-card-header:focus-visible {
+            outline: 2px solid #3974d6;
+            outline-offset: 4px;
+            border-radius: 8px;
+        }
+
+        .collapsible-card-content {
+            padding-top: 4px;
+        }
+
+        .provider-notifications-card .collapsible-card-header,
+        .material-needs-card .collapsible-card-header {
+            margin-bottom: 16px;
+        }
+
+        /* Topbar: dezelfde transparante header als defect-reports */
+        .topbar {
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        .topbar-title {
+            background: transparent !important;
+        }
+
+        .topbar-title h1 {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .topbar-title h1::before {
+            content: none !important;
+            display: none !important;
+        }
+
+        .topbar-title h1 > svg {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: #eaf2ff;
+            color: #2863bd;
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .section-heading-icon {
+            width: 19px;
+            height: 19px;
+            margin-right: 9px;
+            color: #3974d6;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            vertical-align: -3px;
+        }
+
+        .nav-icon svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        @media (max-width: 600px) {
+            .topbar-title h1 > svg {
+                width: 36px;
+                height: 36px;
+                min-width: 36px;
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body class="stock-page">
+
+<div class="dashboard-layout">
+
+    <!-- ==========================================
+         SIDEBAR
+    ========================================== -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+
+            <div class="brand-logo">D</div>
+
+            <div class="brand-text">
+                <h2>DiabetesStock</h2>
+                <span>Materiaalbeheer</span>
+            </div>
+
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="patient-dashboard.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-house"></i>
+                </span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="stock.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                </span>
+                <span>Mijn voorraad</span>
+            </a>
+
+            <a href="receive-materials.html" class="nav-item active">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-plus"></i>
+                </span>
+                <span>Materialen ontvangen</span>
+            </a>
+
+            <a href="defect-reports.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+                <span>Defect melden</span>
+            </a>
+
+            <a href="appointments.html" class="nav-item active">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </span>
+                <span>Mijn afspraken en meldingen</span>
+            </a>
+
+
+            <div class="navigation-divider"></div>
+
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-gear"></i>
+                </span>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="../../login.html"
+               class="nav-item logout-link"
+               id="logoutButton">
+
+                <span class="nav-icon" aria-hidden="true">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </span>
+
+                <span>Uitloggen</span>
+
+            </a>
+
+            <div class="sidebar-footer">
+                DiabetesStock © 2026
+            </div>
+
+        </div>
+
+    </aside>
+    </aside>
+
+
+    <!-- ==========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-title">
+
+                <h1><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5-9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/></svg>Materiaal ontvangen</h1>
+
+                <p>
+                    Beheer je beginvoorraad, ontvangsten
+                    en toekomstige materiaalbehoefte.
+                </p>
+
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-avatar" id="userAvatar">P</div>
+
+                <div class="user-details">
+                    <strong id="userName">Patiënt</strong>
+                    <span>Mijn account</span>
+                </div>
+
+                <span class="user-arrow">▾</span>
+
+            </div>
+
+        </header>
+
+
+        <div class="content-wrapper">
+
+            <!-- ==========================================
+                 BERICHTEN VAN DE ZORGVERLENER
+            ========================================== -->
+
+            <section class="dashboard-card provider-notifications-card">
+
+                <details class="collapsible-card" open>
+                    <summary class="card-header collapsible-card-header">
+                        <div>
+                            <h2>Berichten van je zorgverlener</h2>
+                            <p>
+                                Bekijk wanneer je zorgverlener materiaal aan jou heeft meegegeven.
+                            </p>
+                        </div>
+                    </summary>
+
+                    <div class="collapsible-card-content">
+                        <div
+                                id="providerNotificationsList"
+                                class="provider-notification-list"
+                                aria-live="polite">
+
+                            <div class="empty-state">
+                                <p>Berichten worden geladen...</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </details>
+
+            </section>
+
+
+            <!-- ==========================================
+                 EERSTE VOORRAADREGISTRATIE
+            ========================================== -->
+
+            <section
+                    class="dashboard-card receive-form-card"
+                    id="initialStockSection">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2><i class="fa-solid fa-boxes-stacked section-heading-icon" aria-hidden="true"></i>Eerste voorraadregistratie</h2>
+
+                        <p>
+                            Registreer hoeveel diabetesmateriaal je momenteel
+                            beschikbaar hebt. Dit doe je slechts één keer.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div
+                        class="stock-message"
+                        id="initialStockInfo"
+                        role="status"
+                        aria-live="polite">
+
+                    <p>
+                        Je eerste voorraad is al geregistreerd.
+                    </p>
+
+                    <p>
+                        Eerste materiaalafhaling:
+                        <strong id="initialPickupDate">
+                            Datum wordt geladen...
+                        </strong>
+                    </p>
+
+                </div>
+
+
+                <form id="initialStockForm">
+
+                    <div class="form-group">
+
+                        <label for="sensorQuantity">Sensoren</label>
+
+                        <input
+                                type="number"
+                                id="sensorQuantity"
+                                name="sensorQuantity"
+                                min="0"
+                                step="1"
+                                value="0"
+                                required
+                        >
+
+                        <small>
+                            6 sensoren per verpakking.
+                            Vul het aantal losse sensoren in.
+                        </small>
+
+                        <small id="sensorPackagePreview"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="infusionQuantity">Infusiesets</label>
+
+                        <input
+                                type="number"
+                                id="infusionQuantity"
+                                name="infusionQuantity"
+                                min="0"
+                                step="1"
+                                value="0"
+                                required
+                        >
+
+                        <small>
+                            10 infusiesets per verpakking.
+                            Vul het aantal losse infusiesets in.
+                        </small>
+
+                        <small id="infusionPackagePreview"></small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="reservoirQuantity">Reservoirs</label>
+
+                        <input
+                                type="number"
+                                id="reservoirQuantity"
+                                name="reservoirQuantity"
+                                min="0"
+                                step="1"
+                                value="0"
+                                required
+                        >
+
+                        <small>
+                            10 reservoirs per verpakking.
+                            Vul het aantal losse reservoirs in.
+                        </small>
+
+                        <small id="reservoirPackagePreview"></small>
+
+                    </div>
+
+
+                    <div
+                            class="stock-message"
+                            id="initialPickupPreview"
+                            aria-live="polite">
+                    </div>
+
+                    <div
+                            class="form-message"
+                            id="initialStockMessage"
+                            role="alert">
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                                type="submit"
+                                class="btn-primary"
+                                id="initialStockSubmitButton">
+                            Beginvoorraad opslaan
+                        </button>
+
+                        <button type="reset" class="btn-secondary">
+                            Annuleren
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==========================================
+                 VOLGENDE MATERIAALAFHALING PLANNEN
+            ========================================== -->
+
+            <section
+                    class="dashboard-card receive-form-card next-appointment-card"
+                    id="nextAppointmentSection">
+
+                <div class="card-header">
+                    <div class="next-appointment-heading">
+                        <div class="next-appointment-icon" aria-hidden="true">▦</div>
+                        <div>
+                            <h2><i class="fa-solid fa-calendar-plus section-heading-icon" aria-hidden="true"></i>Volgende materiaalafhaling plannen</h2>
+                            <p>
+                                Kies wanneer je jouw volgende materiaal wilt afhalen.
+                                Staat er al een afspraak gepland? Dan kun je hier alvast een datum
+                                voor de daaropvolgende cyclus kiezen. Je bestaande afspraak blijft behouden.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <p
+                        id="nextAppointmentCurrentInfo"
+                        class="next-appointment-current"
+                        role="status"
+                        aria-live="polite">
+
+                    De geplande materiaalafhaling wordt geladen...
+
+                </p>
+
+                <form id="nextAppointmentForm">
+
+                    <div class="form-group">
+
+                        <label for="nextAppointmentDate">
+                            Kies de datum van je volgende materiaalafhaling
+                        </label>
+
+                        <input
+                                type="date"
+                                id="nextAppointmentDate"
+                                name="nextAppointmentDate"
+                                required
+                        >
+
+                    </div>
+
+                    <div
+                            class="form-message"
+                            id="nextAppointmentMessage"
+                            role="status"
+                            aria-live="polite">
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button
+                                type="submit"
+                                class="btn-primary"
+                                id="nextAppointmentSubmitButton">
+
+                            Volgende afspraak opslaan
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==========================================
+                 MATERIAALBEHOEFTE
+            ========================================== -->
+
+            <section class="dashboard-card material-needs-card">
+
+                <details class="collapsible-card" open>
+                    <summary class="card-header collapsible-card-header">
+                        <div>
+                            <h2><i class="fa-solid fa-chart-pie section-heading-icon" aria-hidden="true"></i>Materiaalbehoefte</h2>
+
+                            <p>
+                                Bekijk hoeveel diabetesmateriaal je nodig hebt
+                                voor de volgende periode en vergelijk dit met je huidige voorraad.
+                            </p>
+                        </div>
+                    </summary>
+
+                    <div class="collapsible-card-content">
+
+                        <div class="material-needs-table-wrapper">
+
+                            <table class="data-table">
+
+                                <thead>
+
+                                <tr>
+                                    <th>Materiaal</th>
+                                    <th>Benodigd</th>
+                                    <th>Huidige voorraad</th>
+                                    <th>Tekort</th>
+                                </tr>
+
+                                </thead>
+
+                                <tbody id="materialNeedsTableBody">
+
+                                <tr>
+                                    <td colspan="4">
+                                        Materiaalbehoefte wordt geladen...
+                                    </td>
+                                </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <div class="material-needs-information">
+
+                            <div class="material-needs-information-icon">
+                                ⓘ
+                            </div>
+
+                            <div>
+
+                                <strong>Hoe werkt het?</strong>
+
+                                <p>
+                                    Je registreert je huidige voorraad slechts één keer.
+                                    Daarna wordt je voorraad aangepast wanneer je nieuw
+                                    materiaal ontvangt.
+                                </p>
+
+                                <p>
+                                    Wanneer je nieuw materiaal ontvangt, kies je de datum
+                                    van de bijbehorende geplande materiaalafhaling.
+                                    DiabetesStock berekent automatisch hoeveel materiaal
+                                    je nodig hebt.
+                                </p>
+
+                                <p>
+                                    Een afspraak verhoogt je voorraad niet automatisch.
+                                    Je voorraad wordt aangepast wanneer materiaal daadwerkelijk is geregistreerd.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </details>
+
+            </section>
+
+
+            <!-- ==========================================
+                 ACTIVITEITEN EN ONTVANGSTGESCHIEDENIS
+            ========================================== -->
+
+            <section class="dashboard-card material-history-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h2><i class="fa-solid fa-clock-rotate-left section-heading-icon" aria-hidden="true"></i>Activiteiten en ontvangstgeschiedenis</h2>
+
+                        <p>
+                            Bekijk chronologisch wat er met je diabetesmateriaal
+                            is gebeurd en op welke datum.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div
+                        class="form-message"
+                        id="materialHistoryMessage"
+                        role="status">
+                </div>
+
+                <div class="material-history-scroll">
+
+                    <div
+                            id="materialHistoryList"
+                            class="material-history-list">
+
+                        <div class="empty-state">
+
+                            <p>
+                                Je materiaalhistoriek wordt geladen...
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TERUG NAAR DASHBOARD -->
+
+            <div class="back-link">
+
+                <a href="patient-dashboard.html">
+                    ← Terug naar Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+
+        <footer class="main-footer">
+
+            <p>
+                © 2026 DiabetesStock. Alle rechten voorbehouden.
+            </p>
+
+            <span>
+                Beheer jouw diabetesmateriaal op één plek.
+            </span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
