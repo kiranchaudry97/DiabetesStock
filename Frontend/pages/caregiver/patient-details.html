@@ -1,0 +1,1217 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DiabetesStock | Patiëntdetails</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Gedeelde navigatie zoals de andere zorgverlenerpagina's -->
+    <link rel="stylesheet" href="../../css/nav.css">
+
+    <script src="../../js/caregiver/patient-details.js" defer></script>
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-soft: #eff6ff;
+            --background: #f4f6fb;
+            --white: #ffffff;
+            --text: #172033;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --green: #15803d;
+            --green-soft: #f0fdf4;
+            --red: #dc2626;
+            --red-soft: #fef2f2;
+            --orange: #ea580c;
+            --orange-soft: #fff7ed;
+            --shadow: 0 3px 14px rgba(15, 23, 42, .05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background);
+            color: var(--text);
+            font-size: 12px;
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* MAIN CONTENT */
+
+        .caregiver-main {
+            min-height: 100vh;
+            width: calc(100% - var(--nav-width));
+            padding: 22px 24px;
+        }
+
+        /* HEADER */
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .topbar-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .topbar-title-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: grid;
+            place-items: center;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-radius: 11px;
+            font-size: 18px;
+        }
+
+        .topbar-title h1 {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: -.4px;
+        }
+
+        .topbar-title p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .topbar-user {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 12px 6px 7px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            box-shadow: var(--shadow);
+        }
+
+        .user-avatar {
+            width: 33px;
+            height: 33px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .user-details strong {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .user-details span {
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        /* PAGE CONTENT */
+
+        .page-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 0;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary-dark);
+            transform: translateX(-2px);
+        }
+
+        /* PATIENT PROFILE */
+
+        .patient-profile-section {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .patient-profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 19px;
+        }
+
+        .patient-profile-avatar {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .patient-profile-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .patient-profile-info h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .patient-profile-info p {
+            margin: 4px 0 8px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .patient-account-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .account-status-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 34px;
+            padding: 0 13px;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 9px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .account-status-button:hover:not(:disabled) {
+            background: var(--primary);
+            color: white;
+        }
+
+        .account-status-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        /* STATUS BADGES */
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #f1f5f9;
+            color: #64748b;
+            font-size: 8px;
+            font-weight: 600;
+        }
+
+        .status-badge.active,
+        .status-badge.status-active,
+        .status-badge.success {
+            background: var(--green-soft);
+            color: var(--green);
+        }
+
+        .status-badge.inactive,
+        .status-badge.status-inactive,
+        .status-badge.danger {
+            background: var(--red-soft);
+            color: var(--red);
+        }
+
+        /* TABS */
+
+        .patient-tabs {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+        }
+
+        .patient-tab {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: 500;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .patient-tab:hover {
+            background: #f8fafc;
+            color: var(--primary);
+        }
+
+        .patient-tab.active {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, .15);
+        }
+
+        /* FEEDBACK MESSAGE */
+
+        .message {
+            display: none;
+            padding: 11px 14px;
+            border-radius: 9px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .message.success {
+            display: block;
+            color: var(--green);
+            background: var(--green-soft);
+            border: 1px solid #bbf7d0;
+        }
+
+        .message.error {
+            display: block;
+            color: #b91c1c;
+            background: var(--red-soft);
+            border: 1px solid #fecaca;
+        }
+
+        /* TAB CONTENT */
+
+        .patient-tab-content {
+            display: none;
+            flex-direction: column;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .patient-tab-content.active {
+            display: flex;
+        }
+
+        /* SECTION HEADERS */
+
+        .section-header {
+            padding: 3px 1px 2px;
+        }
+
+        .section-header h2 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        /* OVERVIEW GRID */
+
+        .patient-overview-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .detail-card {
+            min-width: 0;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-header h3 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        /* PERSONAL DETAILS */
+
+        .patient-detail-list {
+            display: flex;
+            flex-direction: column;
+            padding: 4px 16px;
+        }
+
+        .patient-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .patient-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .patient-detail-item > i {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .patient-detail-item div {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+        .patient-detail-item span {
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        .patient-detail-item strong {
+            color: var(--text);
+            font-size: 10px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        /* LAST APPOINTMENT */
+
+        .last-appointment-info {
+            min-height: 130px;
+            padding: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* TABLES */
+
+        .table-responsive {
+            width: 100%;
+            max-height: 390px;
+            overflow: auto;
+        }
+
+        .table-responsive table {
+            width: 100%;
+            min-width: 550px;
+            border-collapse: collapse;
+        }
+
+        .table-responsive th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 11px 13px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 9px;
+            font-weight: 600;
+            text-align: left;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-responsive td {
+            padding: 11px 13px;
+            color: #475569;
+            font-size: 9px;
+            border-bottom: 1px solid #f0f2f6;
+            vertical-align: middle;
+        }
+
+        .table-responsive tbody tr {
+            transition: .2s;
+        }
+
+        .table-responsive tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .table-responsive tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-responsive::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* STOCK CARDS */
+
+        .patient-stock-cards {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .stock-card {
+            padding: 15px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow);
+            transition: .2s;
+        }
+
+        .stock-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, .07);
+        }
+
+        .stock-card-icon {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .stock-card h3 {
+            margin-bottom: 5px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .stock-card p {
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        .stock-card strong {
+            display: block;
+            margin-top: 10px;
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stock-card .stock-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 9px;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background: var(--green-soft);
+            color: var(--green);
+            font-size: 8px;
+            font-weight: 600;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 5px;
+            color: var(--text);
+            font-size: 11px;
+        }
+
+        .empty-state p {
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .patient-overview-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .patient-stock-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .caregiver-main {
+                padding: 16px 13px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar-title-group {
+                gap: 9px;
+            }
+
+            .topbar-title-icon {
+                width: 38px;
+                height: 38px;
+                min-width: 38px;
+                font-size: 16px;
+            }
+
+            .topbar-title h1 {
+                font-size: 19px;
+            }
+
+            .topbar-title p {
+                font-size: 9px;
+            }
+
+            .user-details {
+                display: none;
+            }
+
+            .topbar-user {
+                padding: 5px;
+            }
+
+            .patient-profile-header {
+                flex-wrap: wrap;
+            }
+
+            .patient-account-actions {
+                width: 100%;
+            }
+
+            .account-status-button {
+                width: 100%;
+            }
+
+            .patient-tabs {
+                gap: 3px;
+            }
+
+            .patient-tab {
+                padding: 9px 11px;
+                font-size: 8px;
+            }
+
+            .patient-stock-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .patient-detail-item strong {
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="caregiver-layout">
+
+    <!-- SIDEBAR: GEDEELDE NAVIGATIE -->
+
+    <aside class="caregiver-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="profile-avatar">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <h2>Diabetes<span>Stock</span></h2>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <a href="caregiver-dashboard.html" class="sidebar-link">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="patients.html" class="sidebar-link active">
+                <i class="fa-solid fa-users"></i>
+                <span>Patiënten</span>
+            </a>
+
+            <a href="general-stock.html" class="sidebar-link">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <span>Voorraad materialen</span>
+            </a>
+
+            <a href="transfer-materials.html" class="sidebar-link">
+                <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                <span>Materiaal toewijzen</span>
+            </a>
+
+            <a class="sidebar-link active" href="appointments_notifcations.html">
+                <i class="fa-solid fa-calendar-check"></i>
+                <span>Afspraken &amp; meldingen</span>
+            </a>
+
+            <a href="settings.html" class="sidebar-link">
+                <i class="fa-solid fa-gear"></i>
+                <span>Instellingen</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-logout">
+            <a href="../../login.html" class="sidebar-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Uitloggen</span>
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="caregiver-main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-title-group">
+
+                <div class="topbar-title-icon">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+
+                <div class="topbar-title">
+                    <h1>Patiëntdetails</h1>
+                    <p>Bekijk de gegevens en het materiaalbeheer van de patiënt.</p>
+                </div>
+
+            </div>
+
+            <div class="topbar-user">
+
+                <div class="user-avatar">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+
+                <div class="user-details">
+                    <strong id="caregiverName">Zorgverlener</strong>
+                    <span>Zorgverlener</span>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="page-content">
+
+            <div class="page-header">
+                <a href="patients.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Terug naar patiënten
+                </a>
+            </div>
+
+
+            <!-- PATIËNTPROFIEL -->
+
+            <section class="patient-profile-section">
+
+                <div class="patient-profile-header">
+
+                    <div class="patient-profile-avatar" id="patientAvatar">
+                        P
+                    </div>
+
+                    <div class="patient-profile-info">
+
+                        <h2 id="patientName">Patiënt laden...</h2>
+
+                        <p id="patientEmail">--</p>
+
+                        <span class="status-badge" id="patientStatus">
+                            Status laden...
+                        </span>
+
+                    </div>
+
+                    <div class="patient-account-actions">
+
+                        <button
+                                type="button"
+                                id="accountStatusButton"
+                                class="account-status-button"
+                                disabled>
+
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            Status laden...
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TABS -->
+
+            <div class="patient-tabs">
+
+                <button class="patient-tab active" data-tab="overview">
+                    <i class="fa-solid fa-user"></i>
+                    Overzicht
+                </button>
+
+                <button class="patient-tab" data-tab="stock">
+                    <i class="fa-solid fa-syringe"></i>
+                    Voorraad
+                </button>
+
+                <button class="patient-tab" data-tab="reports">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Defectmeldingen
+                </button>
+
+                <button class="patient-tab" data-tab="appointments">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    Afspraken
+                </button>
+
+                <button class="patient-tab" data-tab="history">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Historiek
+                </button>
+
+            </div>
+
+
+            <!-- FEEDBACK -->
+
+            <div id="patientDetailsMessage" class="message"></div>
+
+
+            <!-- TAB 1: OVERZICHT -->
+
+            <section id="overviewTab" class="patient-tab-content active">
+
+                <div class="patient-overview-grid">
+
+                    <!-- PERSOONLIJKE GEGEVENS -->
+
+                    <div class="detail-card">
+
+                        <div class="card-header">
+                            <h3>
+                                <i class="fa-solid fa-user" style="color:#2563eb;margin-right:7px"></i>
+                                Persoonlijke gegevens
+                            </h3>
+                        </div>
+
+                        <div class="patient-detail-list">
+
+                            <div class="patient-detail-item">
+                                <i class="fa-solid fa-user"></i>
+                                <div>
+                                    <span>Naam</span>
+                                    <strong id="overviewName">--</strong>
+                                </div>
+                            </div>
+
+                            <div class="patient-detail-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <div>
+                                    <span>E-mailadres</span>
+                                    <strong id="overviewEmail">--</strong>
+                                </div>
+                            </div>
+
+                            <div class="patient-detail-item">
+                                <i class="fa-solid fa-id-card"></i>
+                                <div>
+                                    <span>Patiënt-ID</span>
+                                    <strong id="overviewId">--</strong>
+                                </div>
+                            </div>
+
+                            <div class="patient-detail-item">
+                                <i class="fa-solid fa-address-card"></i>
+                                <div>
+                                    <span>Rijksregisternummer</span>
+                                    <strong id="overviewNationalNumber">--</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LAATSTE AFSPRAAK -->
+
+                    <div class="detail-card">
+
+                        <div class="card-header">
+                            <h3>
+                                <i class="fa-solid fa-calendar-check" style="color:#2563eb;margin-right:7px"></i>
+                                Laatste afspraak
+                            </h3>
+                        </div>
+
+                        <div class="last-appointment-info">
+                            <div id="lastAppointmentContent">
+                                Afspraken worden geladen...
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <!-- VOORRAADOVERZICHT -->
+
+                    <div class="detail-card">
+
+                        <div class="card-header">
+                            <h3>
+                                <i class="fa-solid fa-boxes-stacked" style="color:#2563eb;margin-right:7px"></i>
+                                Voorraad overzicht
+                            </h3>
+                        </div>
+
+                        <div class="table-responsive">
+
+                            <table>
+
+                                <thead>
+                                <tr>
+                                    <th>Materiaal</th>
+                                    <th>Aantal</th>
+                                </tr>
+                                </thead>
+
+                                <tbody id="overviewStockBody">
+                                <tr>
+                                    <td colspan="2">
+                                        Voorraad wordt geladen...
+                                    </td>
+                                </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TAB 2: VOORRAAD -->
+
+            <section id="stockTab" class="patient-tab-content">
+
+                <div class="section-header">
+                    <h2>Voorraad van de patiënt</h2>
+                    <p>Bekijk de beschikbare diabetesmaterialen.</p>
+                </div>
+
+                <div id="patientStockCards" class="patient-stock-cards">
+                    <p>Voorraad wordt geladen...</p>
+                </div>
+
+                <div class="detail-card">
+
+                    <div class="card-header">
+                        <h3>
+                            <i class="fa-solid fa-boxes-stacked" style="color:#2563eb;margin-right:7px"></i>
+                            Voorraadoverzicht
+                        </h3>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Materiaal</th>
+                                <th>Aantal</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="stockTableBody">
+                            <tr>
+                                <td colspan="3">
+                                    Voorraad wordt geladen...
+                                </td>
+                            </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TAB 3: DEFECTMELDINGEN -->
+
+            <section id="reportsTab" class="patient-tab-content">
+
+                <div class="section-header">
+                    <h2>Defectmeldingen</h2>
+                    <p>Bekijk de defectmeldingen die door deze patiënt zijn ingediend.</p>
+                </div>
+
+                <div class="detail-card">
+
+                    <div class="card-header">
+                        <h3>
+                            <i class="fa-solid fa-triangle-exclamation" style="color:#ea580c;margin-right:7px"></i>
+                            Overzicht defectmeldingen
+                        </h3>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Materiaal</th>
+                                <th>Serienummer</th>
+                                <th>Installatiedatum</th>
+                                <th>Defectdatum</th>
+                                <th>Reden</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="defectReportsBody">
+                            <tr>
+                                <td colspan="6">
+                                    Defectmeldingen worden geladen...
+                                </td>
+                            </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TAB 4: AFSPRAKEN -->
+
+            <section id="appointmentsTab" class="patient-tab-content">
+
+                <div class="section-header">
+                    <h2>Afspraken</h2>
+                    <p>Bekijk de geplande en eerdere materiaalafspraken.</p>
+                </div>
+
+                <div class="detail-card">
+
+                    <div class="card-header">
+                        <h3>
+                            <i class="fa-solid fa-calendar-days" style="color:#2563eb;margin-right:7px"></i>
+                            Afspraakoverzicht
+                        </h3>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Datum</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Opmerking</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="appointmentsBody">
+                            <tr>
+                                <td colspan="4">
+                                    Afspraken worden geladen...
+                                </td>
+                            </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- TAB 5: HISTORIEK -->
+
+            <section id="historyTab" class="patient-tab-content">
+
+                <div class="section-header">
+                    <h2>Voorraadhistoriek</h2>
+                    <p>Bekijk de geregistreerde voorraadbewegingen van de patiënt.</p>
+                </div>
+
+                <div class="detail-card">
+
+                    <div class="card-header">
+                        <h3>
+                            <i class="fa-solid fa-clock-rotate-left" style="color:#2563eb;margin-right:7px"></i>
+                            Historiek materiaalbeheer
+                        </h3>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                            <tr>
+                                <th>Datum</th>
+                                <th>Materiaal</th>
+                                <th>Type beweging</th>
+                                <th>Aantal</th>
+                                <th>Opmerking</th>
+                            </tr>
+                            </thead>
+
+                            <tbody id="historyTableBody">
+                            <tr>
+                                <td colspan="5">
+                                    Historiek wordt geladen...
+                                </td>
+                            </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
