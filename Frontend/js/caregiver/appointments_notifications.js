@@ -1,430 +1,428 @@
 
-/* DiabetesStock – gecombineerde afspraken- en meldingenlogica
- * De bestaande modules blijven afzonderlijk afgeschermd om naamconflicten te voorkomen.
- */
+
 
 /* ==================== AFSPRAKEN ==================== */
 document.addEventListener("DOMContentLoaded", () => {
     const API = "http://localhost:8080/api";
     const APPOINTMENTS_URL = `${API}/appointments`;
-    const USERS_URL = `${API}/users`;
-    const DEFECT_URL = `${API}/defect-reports`;
+const USERS_URL = `${API}/users`;
+const DEFECT_URL = `${API}/defect-reports`;
 
-    const auth = sessionStorage.getItem("basicAuth");
-    const role = sessionStorage.getItem("userRole");
-    const $ = id => document.getElementById(id);
+const auth = sessionStorage.getItem("basicAuth");
+const role = sessionStorage.getItem("userRole");
+const $ = id => document.getElementById(id);
 
-    const el = {
-        caregiverName: $("caregiverName"),
-        message: $("appointmentsMessage"),
-        logout: $("logoutButton"),
+const el = {
+    caregiverName: $("caregiverName"),
+    message: $("appointmentsMessage"),
+    logout: $("logoutButton"),
 
-        // Gewone afspraken
-        generalTable: $("generalAppointmentsTable"),
-        generalEmpty: $("generalAppointmentsEmpty"),
-        generalSearch: $("generalSearch"),
-        generalFilter: $("generalStatusFilter"),
-        generalSort: $("generalSortFilter"),
-        totalCount: $("generalTotalCount"),
-        plannedCount: $("generalPlannedCount"),
-        pickedCount: $("generalPickedCount"),
-        cancelledCount: $("generalCancelledCount"),
-        generalModal: $("generalAppointmentModal"),
-        generalForm: $("generalAppointmentForm"),
-        generalModalTitle: $("generalModalTitle"),
-        appointmentDetailsModal: $("appointmentDetailsModal"),
-        closeAppointmentDetails: $("closeAppointmentDetails"),
-        closeAppointmentDetailsButton: $("closeAppointmentDetailsButton"),
-        appointmentDetailPatient: $("appointmentDetailPatient"),
-        appointmentDetailType: $("appointmentDetailType"),
-        appointmentDetailDate: $("appointmentDetailDate"),
-        appointmentDetailStatus: $("appointmentDetailStatus"),
-        appointmentDetailNote: $("appointmentDetailNote"),
-        patient: $("generalPatient"),
-        type: $("generalType"),
-        date: $("generalDate"),
-        status: $("generalStatus"),
-        note: $("generalNote"),
-        saveGeneral: $("saveGeneralAppointment"),
+    // Gewone afspraken
+    generalTable: $("generalAppointmentsTable"),
+    generalEmpty: $("generalAppointmentsEmpty"),
+    generalSearch: $("generalSearch"),
+    generalFilter: $("generalStatusFilter"),
+    generalSort: $("generalSortFilter"),
+    totalCount: $("generalTotalCount"),
+    plannedCount: $("generalPlannedCount"),
+    pickedCount: $("generalPickedCount"),
+    cancelledCount: $("generalCancelledCount"),
+    generalModal: $("generalAppointmentModal"),
+    generalForm: $("generalAppointmentForm"),
+    generalModalTitle: $("generalModalTitle"),
+    appointmentDetailsModal: $("appointmentDetailsModal"),
+    closeAppointmentDetails: $("closeAppointmentDetails"),
+    closeAppointmentDetailsButton: $("closeAppointmentDetailsButton"),
+    appointmentDetailPatient: $("appointmentDetailPatient"),
+    appointmentDetailType: $("appointmentDetailType"),
+    appointmentDetailDate: $("appointmentDetailDate"),
+    appointmentDetailStatus: $("appointmentDetailStatus"),
+    appointmentDetailNote: $("appointmentDetailNote"),
+    patient: $("generalPatient"),
+    type: $("generalType"),
+    date: $("generalDate"),
+    status: $("generalStatus"),
+    note: $("generalNote"),
+    saveGeneral: $("saveGeneralAppointment"),
 
-        // Defectmeldingen
-        newCount: $("newCount"),
-        waitingCount: $("waitingCount"),
-        confirmedCount: $("confirmedCount"),
-        completedCount: $("completedCount"),
-        defectSearch: $("appointmentSearch"),
-        defectFilter: $("appointmentStatusFilter"),
-        defectTable: $("appointmentsTable"),
-        defectEmpty: $("appointmentsEmpty"),
-        workflowModal: $("workflowModal"),
-        workflowDescription: $("workflowDescription"),
-        modalPatient: $("modalPatient"),
-        modalSerial: $("modalSerial"),
-        modalDefectDate: $("modalDefectDate"),
-        modalStatus: $("modalStatus"),
-        offerSection: $("offerDatesSection"),
-        detailsSection: $("pickupDetailsSection"),
-        date1: $("pickupDate1"),
-        date2: $("pickupDate2"),
-        date3: $("pickupDate3"),
-        availableDates: $("modalAvailableDates"),
-        chosenDate: $("modalChosenDate"),
-        pickupPeriod: $("modalPickupPeriod"),
-        pickedUpAt: $("modalPickedUpAt"),
-        offerButton: $("offerPickupDates"),
-        pickupButton: $("markPickedUp"),
-        completeButton: $("completeReport")
-    };
+    // Defectmeldingen
+    newCount: $("newCount"),
+    waitingCount: $("waitingCount"),
+    confirmedCount: $("confirmedCount"),
+    completedCount: $("completedCount"),
+    defectSearch: $("appointmentSearch"),
+    defectFilter: $("appointmentStatusFilter"),
+    defectTable: $("appointmentsTable"),
+    defectEmpty: $("appointmentsEmpty"),
+    workflowModal: $("workflowModal"),
+    workflowDescription: $("workflowDescription"),
+    modalPatient: $("modalPatient"),
+    modalSerial: $("modalSerial"),
+    modalDefectDate: $("modalDefectDate"),
+    modalStatus: $("modalStatus"),
+    offerSection: $("offerDatesSection"),
+    detailsSection: $("pickupDetailsSection"),
+    date1: $("pickupDate1"),
+    date2: $("pickupDate2"),
+    date3: $("pickupDate3"),
+    availableDates: $("modalAvailableDates"),
+    chosenDate: $("modalChosenDate"),
+    pickupPeriod: $("modalPickupPeriod"),
+    pickedUpAt: $("modalPickedUpAt"),
+    offerButton: $("offerPickupDates"),
+    pickupButton: $("markPickedUp"),
+    completeButton: $("completeReport")
+};
 
-    let patients = [];
-    let generalAppointments = [];
-    let reports = [];
-    let editingAppointmentId = null;
-    let selectedReportId = null;
+let patients = [];
+let generalAppointments = [];
+let reports = [];
+let editingAppointmentId = null;
+let selectedReportId = null;
 
-    // Controleer login en rol
-    if (!auth || !auth.startsWith("Basic ") || role !== "CAREGIVER") {
-        sessionStorage.clear();
-        window.location.href = "../../login.html";
+// Controleer login en rol
+if (!auth || !auth.startsWith("Basic ") || role !== "CAREGIVER") {
+    sessionStorage.clear();
+    window.location.href = "../../login.html";
+    return;
+}
+
+const headers = {
+    Authorization: auth,
+    "Content-Type": "application/json",
+    Accept: "application/json"
+};
+
+if (el.caregiverName) {
+    el.caregiverName.textContent =
+        sessionStorage.getItem("userName") || "Zorgverlener";
+}
+
+// -------------------------
+// Algemene helpers
+// -------------------------
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+function unwrapList(data) {
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data?.data)) return data.data;
+    if (Array.isArray(data?.content)) return data.content;
+    if (Array.isArray(data?.patients)) return data.patients;
+    return [];
+}
+
+async function readResponse(response) {
+    if (response.status === 401) {
+        throw new Error("Je sessie is verlopen. Log opnieuw in.");
+    }
+
+    if (response.status === 403) {
+        throw new Error("Je hebt geen toegang tot deze gegevens.");
+    }
+
+    if (!response.ok) {
+        let message = `Serverfout (${response.status}).`;
+
+        try {
+            const data = await response.json();
+            message = data.message || data.error || message;
+        } catch (_) {}
+
+        throw new Error(message);
+    }
+
+    if (response.status === 204) return null;
+
+    const contentType = response.headers.get("content-type") || "";
+
+    return contentType.includes("application/json")
+        ? response.json()
+        : null;
+}
+
+async function api(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        headers: {
+            ...headers,
+            ...(options.headers || {})
+        }
+    });
+
+    return readResponse(response);
+}
+
+function showMessage(message, type = "success") {
+    if (!el.message) return;
+
+    el.message.textContent = message;
+    el.message.className = `message ${type}`;
+    el.message.hidden = false;
+
+    window.clearTimeout(showMessage.timer);
+
+    showMessage.timer = window.setTimeout(() => {
+        el.message.hidden = true;
+    }, 6000);
+}
+
+function getPatientId(patient) {
+    return patient.id ?? patient.userId ?? patient.patientId;
+}
+
+function getPatientName(patient) {
+    return patient.naam ||
+        patient.name ||
+        [patient.voornaam, patient.familienaam]
+            .filter(Boolean)
+            .join(" ") ||
+        `Patiënt ${getPatientId(patient)}`;
+}
+
+function patientNameById(id) {
+    const patient = patients.find(
+        p => String(getPatientId(p)) === String(id)
+    );
+
+    return patient
+        ? getPatientName(patient)
+        : `Patiënt ${id ?? "-"}`;
+}
+
+function formatDate(value) {
+    if (!value) return "-";
+
+    const raw = String(value);
+    const datePart = raw.includes("T")
+        ? raw.split("T")[0]
+        : raw;
+
+    const parts = datePart.split("-");
+
+    return parts.length === 3
+        ? `${parts[2]}/${parts[1]}/${parts[0]}`
+        : raw;
+}
+
+function formatDateTime(value) {
+    if (!value) return "-";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(value);
+    }
+
+    return new Intl.DateTimeFormat("nl-BE", {
+        dateStyle: "short",
+        timeStyle: "short"
+    }).format(date);
+}
+
+function toDateTimeInput(value) {
+    if (!value) return "";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return String(value).slice(0, 16);
+    }
+
+    const local = new Date(
+        date.getTime() - date.getTimezoneOffset() * 60000
+    );
+
+    return local.toISOString().slice(0, 16);
+}
+
+function statusLabel(status) {
+    return ({
+        GEPLAND: "Gepland",
+        GEDEELTELIJK_OVERGEDRAGEN: "Gedeeltelijk overgedragen",
+        OPGEHAALD: "Opgehaald",
+        GEANNULEERD: "Geannuleerd",
+        NIEUW: "Nieuw",
+        IN_BEHANDELING: "In behandeling",
+        WACHT_OP_PATIENT: "Wacht op patiënt",
+        AFSPRAAK_BEVESTIGD: "Afspraak bevestigd",
+        AFGEHANDELD: "Afgehandeld"
+    })[String(status || "").toUpperCase()] || status || "-";
+}
+
+function statusClass(status) {
+    const value = String(status || "").toUpperCase();
+
+    if (
+        value === "OPGEHAALD" ||
+        value === "AFGEHANDELD"
+    ) {
+        return "status-completed";
+    }
+
+    if (value === "GEANNULEERD") {
+        return "status-cancelled";
+    }
+
+    if (value === "NIEUW") {
+        return "status-new";
+    }
+
+    return "status-pending";
+}
+
+// Herken beide mogelijke namen voor een materiaalafspraak.
+function isMaterialPickup(appointment) {
+    const type = String(appointment?.type || "").toUpperCase();
+
+    return (
+        type === "MATERIAAL" ||
+        type === "MATERIAALOPHALING"
+    );
+}
+
+// -------------------------
+// GEWONE AFSPRAKEN
+// -------------------------
+
+async function loadPatients() {
+    const data = await api(`${USERS_URL}/patients`);
+
+    patients = unwrapList(data);
+
+    el.patient.innerHTML =
+        '<option value="">Selecteer een patiënt</option>';
+
+    patients.forEach(patient => {
+        const id = getPatientId(patient);
+
+        if (id == null) return;
+
+        const option = document.createElement("option");
+
+        option.value = id;
+        option.textContent = getPatientName(patient);
+
+        el.patient.appendChild(option);
+    });
+}
+
+async function loadGeneralAppointments() {
+    if (!patients.length) {
+        generalAppointments = [];
+        renderGeneralAppointments();
         return;
     }
 
-    const headers = {
-        Authorization: auth,
-        "Content-Type": "application/json",
-        Accept: "application/json"
-    };
-
-    if (el.caregiverName) {
-        el.caregiverName.textContent =
-            sessionStorage.getItem("userName") || "Zorgverlener";
-    }
-
-    // -------------------------
-    // Algemene helpers
-    // -------------------------
-
-    function escapeHTML(value) {
-        return String(value ?? "").replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        })[char]);
-    }
-
-    function unwrapList(data) {
-        if (Array.isArray(data)) return data;
-        if (Array.isArray(data?.data)) return data.data;
-        if (Array.isArray(data?.content)) return data.content;
-        if (Array.isArray(data?.patients)) return data.patients;
-        return [];
-    }
-
-    async function readResponse(response) {
-        if (response.status === 401) {
-            throw new Error("Je sessie is verlopen. Log opnieuw in.");
-        }
-
-        if (response.status === 403) {
-            throw new Error("Je hebt geen toegang tot deze gegevens.");
-        }
-
-        if (!response.ok) {
-            let message = `Serverfout (${response.status}).`;
-
-            try {
-                const data = await response.json();
-                message = data.message || data.error || message;
-            } catch (_) {}
-
-            throw new Error(message);
-        }
-
-        if (response.status === 204) return null;
-
-        const contentType = response.headers.get("content-type") || "";
-
-        return contentType.includes("application/json")
-            ? response.json()
-            : null;
-    }
-
-    async function api(url, options = {}) {
-        const response = await fetch(url, {
-            ...options,
-            headers: {
-                ...headers,
-                ...(options.headers || {})
-            }
-        });
-
-        return readResponse(response);
-    }
-
-    function showMessage(message, type = "success") {
-        if (!el.message) return;
-
-        el.message.textContent = message;
-        el.message.className = `message ${type}`;
-        el.message.hidden = false;
-
-        window.clearTimeout(showMessage.timer);
-
-        showMessage.timer = window.setTimeout(() => {
-            el.message.hidden = true;
-        }, 6000);
-    }
-
-    function getPatientId(patient) {
-        return patient.id ?? patient.userId ?? patient.patientId;
-    }
-
-    function getPatientName(patient) {
-        return patient.naam ||
-            patient.name ||
-            [patient.voornaam, patient.familienaam]
-                .filter(Boolean)
-                .join(" ") ||
-            `Patiënt ${getPatientId(patient)}`;
-    }
-
-    function patientNameById(id) {
-        const patient = patients.find(
-            p => String(getPatientId(p)) === String(id)
-        );
-
-        return patient
-            ? getPatientName(patient)
-            : `Patiënt ${id ?? "-"}`;
-    }
-
-    function formatDate(value) {
-        if (!value) return "-";
-
-        const raw = String(value);
-        const datePart = raw.includes("T")
-            ? raw.split("T")[0]
-            : raw;
-
-        const parts = datePart.split("-");
-
-        return parts.length === 3
-            ? `${parts[2]}/${parts[1]}/${parts[0]}`
-            : raw;
-    }
-
-    function formatDateTime(value) {
-        if (!value) return "-";
-
-        const date = new Date(value);
-
-        if (Number.isNaN(date.getTime())) {
-            return String(value);
-        }
-
-        return new Intl.DateTimeFormat("nl-BE", {
-            dateStyle: "short",
-            timeStyle: "short"
-        }).format(date);
-    }
-
-    function toDateTimeInput(value) {
-        if (!value) return "";
-
-        const date = new Date(value);
-
-        if (Number.isNaN(date.getTime())) {
-            return String(value).slice(0, 16);
-        }
-
-        const local = new Date(
-            date.getTime() - date.getTimezoneOffset() * 60000
-        );
-
-        return local.toISOString().slice(0, 16);
-    }
-
-    function statusLabel(status) {
-        return ({
-            GEPLAND: "Gepland",
-            GEDEELTELIJK_OVERGEDRAGEN: "Gedeeltelijk overgedragen",
-            OPGEHAALD: "Opgehaald",
-            GEANNULEERD: "Geannuleerd",
-            NIEUW: "Nieuw",
-            IN_BEHANDELING: "In behandeling",
-            WACHT_OP_PATIENT: "Wacht op patiënt",
-            AFSPRAAK_BEVESTIGD: "Afspraak bevestigd",
-            AFGEHANDELD: "Afgehandeld"
-        })[String(status || "").toUpperCase()] || status || "-";
-    }
-
-    function statusClass(status) {
-        const value = String(status || "").toUpperCase();
-
-        if (
-            value === "OPGEHAALD" ||
-            value === "AFGEHANDELD"
-        ) {
-            return "status-completed";
-        }
-
-        if (value === "GEANNULEERD") {
-            return "status-cancelled";
-        }
-
-        if (value === "NIEUW") {
-            return "status-new";
-        }
-
-        return "status-pending";
-    }
-
-    // Herken beide mogelijke namen voor een materiaalafspraak.
-    function isMaterialPickup(appointment) {
-        const type = String(appointment?.type || "").toUpperCase();
-
-        return (
-            type === "MATERIAAL" ||
-            type === "MATERIAALOPHALING"
-        );
-    }
-
-    // -------------------------
-    // GEWONE AFSPRAKEN
-    // -------------------------
-
-    async function loadPatients() {
-        const data = await api(`${USERS_URL}/patients`);
-
-        patients = unwrapList(data);
-
-        el.patient.innerHTML =
-            '<option value="">Selecteer een patiënt</option>';
-
-        patients.forEach(patient => {
+    const results = await Promise.allSettled(
+        patients.map(async patient => {
             const id = getPatientId(patient);
 
-            if (id == null) return;
-
-            const option = document.createElement("option");
-
-            option.value = id;
-            option.textContent = getPatientName(patient);
-
-            el.patient.appendChild(option);
-        });
-    }
-
-    async function loadGeneralAppointments() {
-        if (!patients.length) {
-            generalAppointments = [];
-            renderGeneralAppointments();
-            return;
-        }
-
-        const results = await Promise.allSettled(
-            patients.map(async patient => {
-                const id = getPatientId(patient);
-
-                const data = await api(
-                    `${APPOINTMENTS_URL}/user/${encodeURIComponent(id)}`
-                );
-
-                return unwrapList(data).map(item => ({
-                    ...item,
-                    patientId: item.userId ?? id,
-                    patientName:
-                        item.patientNaam ||
-                        item.userName ||
-                        getPatientName(patient)
-                }));
-            })
-        );
-
-        const failed = results.filter(
-            result => result.status === "rejected"
-        );
-
-        generalAppointments = results
-            .filter(result => result.status === "fulfilled")
-            .flatMap(result => result.value)
-            .filter(item => item.type !== "DEFECT_SENSOR_OPHALING");
-
-        renderGeneralAppointments();
-
-        if (failed.length && !generalAppointments.length) {
-            throw new Error(
-                "De afspraken konden niet worden geladen. Controleer de patiëntkoppelingen en API."
+            const data = await api(
+                `${APPOINTMENTS_URL}/user/${encodeURIComponent(id)}`
             );
-        }
+
+            return unwrapList(data).map(item => ({
+                ...item,
+                patientId: item.userId ?? id,
+                patientName:
+                    item.patientNaam ||
+                    item.userName ||
+                    getPatientName(patient)
+            }));
+        })
+    );
+
+    const failed = results.filter(
+        result => result.status === "rejected"
+    );
+
+    generalAppointments = results
+        .filter(result => result.status === "fulfilled")
+        .flatMap(result => result.value)
+        .filter(item => item.type !== "DEFECT_SENSOR_OPHALING");
+
+    renderGeneralAppointments();
+
+    if (failed.length && !generalAppointments.length) {
+        throw new Error(
+            "De afspraken konden niet worden geladen. Controleer de patiëntkoppelingen en API."
+        );
     }
+}
 
-    function filteredGeneralAppointments() {
-        const query = el.generalSearch.value.trim().toLowerCase();
-        const status = el.generalFilter.value;
+function filteredGeneralAppointments() {
+    const query = el.generalSearch.value.trim().toLowerCase();
+    const status = el.generalFilter.value;
 
-        return generalAppointments
-            .filter(item => {
-                const name =
-                    item.patientName ||
-                    patientNameById(item.userId);
-
-                const matchesText =
-                    name.toLowerCase().includes(query) ||
-                    String(item.opmerking || "")
-                        .toLowerCase()
-                        .includes(query);
-
-                return matchesText &&
-                    (status === "ALL" || item.status === status);
-            })
-            .sort((a, b) => {
-                const mode = el.generalSort?.value || "date-asc";
-                const nameA = String(a.patientName || patientNameById(a.userId)).toLocaleLowerCase("nl");
-                const nameB = String(b.patientName || patientNameById(b.userId)).toLocaleLowerCase("nl");
-                if (mode === "patient-asc") return nameA.localeCompare(nameB, "nl");
-                if (mode === "patient-desc") return nameB.localeCompare(nameA, "nl");
-                if (mode === "type-asc") return String(a.type || "").localeCompare(String(b.type || ""), "nl");
-                if (mode === "status") return String(a.status || "").localeCompare(String(b.status || ""), "nl");
-                const byDate = String(a.datum || "").localeCompare(String(b.datum || ""));
-                return mode === "date-desc" ? -byDate : byDate;
-            });
-    }
-
-    function renderGeneralAppointments() {
-        if (!el.generalTable || !el.generalEmpty) return;
-        const filtered = filteredGeneralAppointments();
-
-        el.generalTable.innerHTML = "";
-        el.generalEmpty.hidden = filtered.length !== 0;
-
-        el.totalCount.textContent = generalAppointments.length;
-
-        el.plannedCount.textContent =
-            generalAppointments.filter(
-                a => a.status === "GEPLAND"
-            ).length;
-
-        el.pickedCount.textContent =
-            generalAppointments.filter(
-                a => a.status === "OPGEHAALD"
-            ).length;
-
-        el.cancelledCount.textContent =
-            generalAppointments.filter(
-                a => a.status === "GEANNULEERD"
-            ).length;
-
-        filtered.forEach(item => {
-            const row = document.createElement("tr");
-
-            const patientName =
+    return generalAppointments
+        .filter(item => {
+            const name =
                 item.patientName ||
                 patientNameById(item.userId);
 
-            row.innerHTML = `
+            const matchesText =
+                name.toLowerCase().includes(query) ||
+                String(item.opmerking || "")
+                    .toLowerCase()
+                    .includes(query);
+
+            return matchesText &&
+                (status === "ALL" || item.status === status);
+        })
+        .sort((a, b) => {
+            const mode = el.generalSort?.value || "date-asc";
+            const nameA = String(a.patientName || patientNameById(a.userId)).toLocaleLowerCase("nl");
+            const nameB = String(b.patientName || patientNameById(b.userId)).toLocaleLowerCase("nl");
+            if (mode === "patient-asc") return nameA.localeCompare(nameB, "nl");
+            if (mode === "patient-desc") return nameB.localeCompare(nameA, "nl");
+            if (mode === "type-asc") return String(a.type || "").localeCompare(String(b.type || ""), "nl");
+            if (mode === "status") return String(a.status || "").localeCompare(String(b.status || ""), "nl");
+            const byDate = String(a.datum || "").localeCompare(String(b.datum || ""));
+            return mode === "date-desc" ? -byDate : byDate;
+        });
+}
+
+function renderGeneralAppointments() {
+    if (!el.generalTable || !el.generalEmpty) return;
+    const filtered = filteredGeneralAppointments();
+
+    el.generalTable.innerHTML = "";
+    el.generalEmpty.hidden = filtered.length !== 0;
+
+    el.totalCount.textContent = generalAppointments.length;
+
+    el.plannedCount.textContent =
+        generalAppointments.filter(
+            a => a.status === "GEPLAND"
+        ).length;
+
+    el.pickedCount.textContent =
+        generalAppointments.filter(
+            a => a.status === "OPGEHAALD"
+        ).length;
+
+    el.cancelledCount.textContent =
+        generalAppointments.filter(
+            a => a.status === "GEANNULEERD"
+        ).length;
+
+    filtered.forEach(item => {
+        const row = document.createElement("tr");
+
+        const patientName =
+            item.patientName ||
+            patientNameById(item.userId);
+
+        row.innerHTML = `
                 <td>
                     <div class="patient-cell">
                         <div class="patient-avatar">
@@ -443,10 +441,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <td>
                     ${escapeHTML(
-                isMaterialPickup(item)
-                    ? "Materiaalophaling"
-                    : item.type || "-"
-            )}
+            isMaterialPickup(item)
+                ? "Materiaalophaling"
+                : item.type || "-"
+        )}
                 </td>
 
                 <td>${escapeHTML(formatDateTime(item.datum))}</td>
@@ -464,9 +462,9 @@ document.addEventListener("DOMContentLoaded", () => {
                         <i class="fa-solid fa-eye"></i> Details bekijken
                     </button>
                     ${
-                isMaterialPickup(item)
-                    ? '<span class="subtext">Bevestigen via Materiaal toewijzen</span>'
-                    : `
+            isMaterialPickup(item)
+                ? '<span class="subtext">Bevestigen via Materiaal toewijzen</span>'
+                : `
                                 <button
                                     class="btn-manage"
                                     type="button"
@@ -485,198 +483,198 @@ document.addEventListener("DOMContentLoaded", () => {
                                     <i class="fa-solid fa-trash"></i>
                                 </button>
                             `
-            }
+        }
                 </td>
             `;
 
-            el.generalTable.appendChild(row);
-        });
-    }
+        el.generalTable.appendChild(row);
+    });
+}
 
-    function openAppointmentDetails(appointment) {
-        if (!appointment || !el.appointmentDetailsModal) return;
+function openAppointmentDetails(appointment) {
+    if (!appointment || !el.appointmentDetailsModal) return;
 
-        el.appointmentDetailPatient.textContent =
-            appointment.patientName || patientNameById(appointment.userId);
-        el.appointmentDetailType.textContent =
-            isMaterialPickup(appointment) ? "Materiaalophaling" : (appointment.type || "-");
-        el.appointmentDetailDate.textContent = formatDateTime(appointment.datum);
-        el.appointmentDetailStatus.textContent = statusLabel(appointment.status);
-        el.appointmentDetailNote.textContent = appointment.opmerking || "-";
+    el.appointmentDetailPatient.textContent =
+        appointment.patientName || patientNameById(appointment.userId);
+    el.appointmentDetailType.textContent =
+        isMaterialPickup(appointment) ? "Materiaalophaling" : (appointment.type || "-");
+    el.appointmentDetailDate.textContent = formatDateTime(appointment.datum);
+    el.appointmentDetailStatus.textContent = statusLabel(appointment.status);
+    el.appointmentDetailNote.textContent = appointment.opmerking || "-";
 
-        el.appointmentDetailsModal.hidden = false;
-    }
+    el.appointmentDetailsModal.hidden = false;
+}
 
-    function closeAppointmentDetails() {
-        if (el.appointmentDetailsModal) el.appointmentDetailsModal.hidden = true;
-    }
+function closeAppointmentDetails() {
+    if (el.appointmentDetailsModal) el.appointmentDetailsModal.hidden = true;
+}
 
-    function openGeneralModal(appointment = null) {
-        editingAppointmentId = appointment?.id ?? null;
+function openGeneralModal(appointment = null) {
+    editingAppointmentId = appointment?.id ?? null;
 
-        if (!appointment) return;
+    if (!appointment) return;
 
-        el.generalModalTitle.textContent = "Afspraak wijzigen";
+    el.generalModalTitle.textContent = "Afspraak wijzigen";
 
-        el.generalForm.reset();
+    el.generalForm.reset();
 
-        el.patient.value = appointment?.userId ?? "";
-        el.type.value = appointment?.type || "MATERIAALOPHALING";
-        el.date.value = toDateTimeInput(appointment?.datum);
-        el.status.value = appointment?.status || "GEPLAND";
-        el.note.value = appointment?.opmerking || "";
+    el.patient.value = appointment?.userId ?? "";
+    el.type.value = appointment?.type || "MATERIAALOPHALING";
+    el.date.value = toDateTimeInput(appointment?.datum);
+    el.status.value = appointment?.status || "GEPLAND";
+    el.note.value = appointment?.opmerking || "";
 
-        el.patient.disabled = Boolean(appointment);
-        el.generalModal.hidden = false;
-    }
+    el.patient.disabled = Boolean(appointment);
+    el.generalModal.hidden = false;
+}
 
-    function closeGeneralModal() {
-        el.generalModal.hidden = true;
-        el.patient.disabled = false;
-        editingAppointmentId = null;
-    }
+function closeGeneralModal() {
+    el.generalModal.hidden = true;
+    el.patient.disabled = false;
+    editingAppointmentId = null;
+}
 
-    async function saveGeneralAppointment(event) {
-        event.preventDefault();
+async function saveGeneralAppointment(event) {
+    event.preventDefault();
 
-        if (editingAppointmentId === null) return;
+    if (editingAppointmentId === null) return;
 
-        const payload = {
-            type: el.type.value,
-            datum: el.date.value,
-            status: el.status.value,
-            opmerking: el.note.value.trim() || null
-        };
+    const payload = {
+        type: el.type.value,
+        datum: el.date.value,
+        status: el.status.value,
+        opmerking: el.note.value.trim() || null
+    };
 
-        el.saveGeneral.disabled = true;
-        el.saveGeneral.textContent = "Opslaan...";
+    el.saveGeneral.disabled = true;
+    el.saveGeneral.textContent = "Opslaan...";
 
-        try {
-            await api(
-                `${APPOINTMENTS_URL}/${encodeURIComponent(editingAppointmentId)}`,
-                {
-                    method: "PUT",
-                    body: JSON.stringify(payload)
-                }
-            );
-
-            showMessage("De afspraak is bijgewerkt.");
-
-            closeGeneralModal();
-            await loadGeneralAppointments();
-
-        } catch (error) {
-            showMessage(error.message, "error");
-
-        } finally {
-            el.saveGeneral.disabled = false;
-            el.saveGeneral.textContent = "Opslaan";
-        }
-    }
-
-    async function deleteGeneralAppointment(id) {
-        const appointment = generalAppointments.find(
-            item => String(item.id) === String(id)
+    try {
+        await api(
+            `${APPOINTMENTS_URL}/${encodeURIComponent(editingAppointmentId)}`,
+            {
+                method: "PUT",
+                body: JSON.stringify(payload)
+            }
         );
 
-        if (!appointment) return;
+        showMessage("De afspraak is bijgewerkt.");
 
-        // Automatische materiaalafspraken mogen niet via deze pagina
-        // verwijderd worden. De voorraadworkflow beheert deze afspraken.
-        if (isMaterialPickup(appointment)) {
-            showMessage(
-                "Beheer deze materiaalafhaling via Materiaal toewijzen.",
-                "error"
-            );
-            return;
-        }
+        closeGeneralModal();
+        await loadGeneralAppointments();
 
-        const patientName =
-            appointment.patientName ||
-            patientNameById(appointment.userId);
+    } catch (error) {
+        showMessage(error.message, "error");
 
-        if (!window.confirm(
-            `Wil je de afspraak van ${patientName} verwijderen?`
-        )) {
-            return;
-        }
+    } finally {
+        el.saveGeneral.disabled = false;
+        el.saveGeneral.textContent = "Opslaan";
+    }
+}
 
-        try {
-            await api(
-                `${APPOINTMENTS_URL}/${encodeURIComponent(id)}`,
-                { method: "DELETE" }
-            );
+async function deleteGeneralAppointment(id) {
+    const appointment = generalAppointments.find(
+        item => String(item.id) === String(id)
+    );
 
-            showMessage("De afspraak is verwijderd.");
+    if (!appointment) return;
 
-            await loadGeneralAppointments();
-
-        } catch (error) {
-            showMessage(error.message, "error");
-        }
+    // Automatische materiaalafspraken mogen niet via deze pagina
+    // verwijderd worden. De voorraadworkflow beheert deze afspraken.
+    if (isMaterialPickup(appointment)) {
+        showMessage(
+            "Beheer deze materiaalafhaling via Materiaal toewijzen.",
+            "error"
+        );
+        return;
     }
 
-    // -------------------------
-    // DEFECTMELDINGEN
-    // -------------------------
+    const patientName =
+        appointment.patientName ||
+        patientNameById(appointment.userId);
 
-    function reportStatus(report) {
-        return String(report.status || "").toUpperCase();
+    if (!window.confirm(
+        `Wil je de afspraak van ${patientName} verwijderen?`
+    )) {
+        return;
     }
 
-    function reportPatient(report) {
-        return report.patientNaam ||
-            report.patientName ||
-            "-";
+    try {
+        await api(
+            `${APPOINTMENTS_URL}/${encodeURIComponent(id)}`,
+            { method: "DELETE" }
+        );
+
+        showMessage("De afspraak is verwijderd.");
+
+        await loadGeneralAppointments();
+
+    } catch (error) {
+        showMessage(error.message, "error");
     }
+}
 
-    function reportSerial(report) {
-        return report.serienummer ||
-            report.serialNumber ||
-            "-";
-    }
+// -------------------------
+// DEFECTMELDINGEN
+// -------------------------
 
-    function reportDefectDate(report) {
-        return report.defectdatum ||
-            report.defectDate ||
-            null;
-    }
+function reportStatus(report) {
+    return String(report.status || "").toUpperCase();
+}
 
-    function updateDefectStatistics() {
-        const count = status =>
-            reports.filter(
-                report => reportStatus(report) === status
-            ).length;
+function reportPatient(report) {
+    return report.patientNaam ||
+        report.patientName ||
+        "-";
+}
 
-        el.newCount.textContent = count("NIEUW");
-        el.waitingCount.textContent = count("WACHT_OP_PATIENT");
-        el.confirmedCount.textContent = count("AFSPRAAK_BEVESTIGD");
-        el.completedCount.textContent = count("AFGEHANDELD");
-    }
+function reportSerial(report) {
+    return report.serienummer ||
+        report.serialNumber ||
+        "-";
+}
 
-    function renderDefectTable() {
-        if (!el.defectTable || !el.defectEmpty || !el.defectSearch || !el.defectFilter) return;
-        const query = el.defectSearch.value.trim().toLowerCase();
-        const statusFilter = el.defectFilter.value;
+function reportDefectDate(report) {
+    return report.defectdatum ||
+        report.defectDate ||
+        null;
+}
 
-        const filtered = reports.filter(report => {
-            const matchesSearch =
-                reportPatient(report).toLowerCase().includes(query) ||
-                reportSerial(report).toLowerCase().includes(query);
+function updateDefectStatistics() {
+    const count = status =>
+        reports.filter(
+            report => reportStatus(report) === status
+        ).length;
 
-            return matchesSearch &&
-                (statusFilter === "ALL" ||
-                    reportStatus(report) === statusFilter);
-        });
+    el.newCount.textContent = count("NIEUW");
+    el.waitingCount.textContent = count("WACHT_OP_PATIENT");
+    el.confirmedCount.textContent = count("AFSPRAAK_BEVESTIGD");
+    el.completedCount.textContent = count("AFGEHANDELD");
+}
 
-        el.defectTable.innerHTML = "";
-        el.defectEmpty.hidden = filtered.length !== 0;
+function renderDefectTable() {
+    if (!el.defectTable || !el.defectEmpty || !el.defectSearch || !el.defectFilter) return;
+    const query = el.defectSearch.value.trim().toLowerCase();
+    const statusFilter = el.defectFilter.value;
 
-        filtered.forEach(report => {
-            const status = reportStatus(report);
-            const row = document.createElement("tr");
+    const filtered = reports.filter(report => {
+        const matchesSearch =
+            reportPatient(report).toLowerCase().includes(query) ||
+            reportSerial(report).toLowerCase().includes(query);
 
-            row.innerHTML = `
+        return matchesSearch &&
+            (statusFilter === "ALL" ||
+                reportStatus(report) === statusFilter);
+    });
+
+    el.defectTable.innerHTML = "";
+    el.defectEmpty.hidden = filtered.length !== 0;
+
+    filtered.forEach(report => {
+        const status = reportStatus(report);
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
                 <td>${escapeHTML(reportPatient(report))}</td>
 
                 <td>${escapeHTML(reportSerial(report))}</td>
@@ -703,389 +701,389 @@ document.addEventListener("DOMContentLoaded", () => {
                 </td>
             `;
 
-            row.querySelector("button").addEventListener(
-                "click",
-                () => openWorkflow(report)
-            );
-
-            el.defectTable.appendChild(row);
-        });
-    }
-
-    async function loadReports() {
-        const data = await api(DEFECT_URL);
-
-        reports = unwrapList(data);
-
-        updateDefectStatistics();
-        renderDefectTable();
-    }
-
-    function openWorkflow(report) {
-        selectedReportId = report.id;
-
-        const status = reportStatus(report);
-
-        el.modalPatient.textContent = reportPatient(report);
-        el.modalSerial.textContent = reportSerial(report);
-        el.modalDefectDate.textContent =
-            formatDate(reportDefectDate(report));
-
-        el.modalStatus.textContent = statusLabel(status);
-        el.modalStatus.className =
-            `status-badge ${statusClass(status)}`;
-
-        const canOffer = [
-            "NIEUW",
-            "IN_BEHANDELING",
-            "WACHT_OP_PATIENT"
-        ].includes(status);
-
-        const canPickup = status === "AFSPRAAK_BEVESTIGD";
-        const canComplete = status === "OPGEHAALD";
-
-        el.offerSection.hidden = !canOffer;
-
-        el.detailsSection.hidden = ![
-            "WACHT_OP_PATIENT",
-            "AFSPRAAK_BEVESTIGD",
-            "OPGEHAALD",
-            "AFGEHANDELD"
-        ].includes(status);
-
-        el.offerButton.hidden = !canOffer;
-        el.pickupButton.hidden = !canPickup;
-        el.completeButton.hidden = !canComplete;
-
-        const dates = report.beschikbareOphaaldata || [];
-
-        el.date1.value = dates[0] || "";
-        el.date2.value = dates[1] || "";
-        el.date3.value = dates[2] || "";
-
-        el.availableDates.textContent = dates.length
-            ? dates.map(formatDate).join(", ")
-            : "-";
-
-        el.chosenDate.textContent =
-            formatDate(report.gekozenOphaaldatum);
-
-        el.pickupPeriod.textContent =
-            report.ophaalperiode || "12:00–15:00";
-
-        el.pickedUpAt.textContent =
-            formatDateTime(report.opgehaaldOp);
-
-        if (status === "WACHT_OP_PATIENT") {
-            el.workflowDescription.textContent =
-                "De patiënt moet nog een ophaaldatum kiezen.";
-
-        } else if (status === "AFSPRAAK_BEVESTIGD") {
-            el.workflowDescription.textContent =
-                "De patiënt heeft een datum gekozen. Registreer de ophaling wanneer deze effectief heeft plaatsgevonden.";
-
-        } else if (status === "OPGEHAALD") {
-            el.workflowDescription.textContent =
-                "De ophaling is geregistreerd. Je kunt de melding nu afhandelen.";
-
-        } else {
-            el.workflowDescription.textContent =
-                "Beheer de ophaalafspraak voor deze defectmelding.";
-        }
-
-        el.workflowModal.hidden = false;
-    }
-
-    function closeWorkflowModal() {
-        el.workflowModal.hidden = true;
-        selectedReportId = null;
-    }
-
-    async function performDefectAction(
-        endpoint,
-        method,
-        body,
-        button,
-        successText
-    ) {
-        if (selectedReportId == null) return;
-
-        const originalText = button.textContent;
-
-        button.disabled = true;
-        button.textContent = "Bezig...";
-
-        try {
-            await api(
-                `${DEFECT_URL}/${encodeURIComponent(selectedReportId)}/${endpoint}`,
-                {
-                    method,
-                    ...(body
-                        ? { body: JSON.stringify(body) }
-                        : {})
-                }
-            );
-
-            closeWorkflowModal();
-
-            await loadReports();
-
-            showMessage(successText);
-
-        } catch (error) {
-            showMessage(error.message, "error");
-
-        } finally {
-            button.disabled = false;
-            button.textContent = originalText;
-        }
-    }
-
-    async function offerPickupDates() {
-        const dates = [
-            el.date1.value,
-            el.date2.value,
-            el.date3.value
-        ];
-
-        const uniqueDates = [
-            ...new Set(dates.filter(Boolean))
-        ].sort();
-
-        if (!uniqueDates.length) {
-            showMessage(
-                "Selecteer minstens één ophaaldatum.",
-                "error"
-            );
-            return;
-        }
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const invalid = uniqueDates.some(value => {
-            const date = new Date(`${value}T00:00:00`);
-
-            return Number.isNaN(date.getTime()) ||
-                date < today;
-        });
-
-        if (invalid) {
-            showMessage(
-                "Kies alleen toekomstige ophaaldata.",
-                "error"
-            );
-            return;
-        }
-
-        await performDefectAction(
-            "pickup-options",
-            "POST",
-            { beschikbareOphaaldata: uniqueDates },
-            el.offerButton,
-            "De ophaaldata zijn voorgesteld."
-        );
-    }
-
-    async function markPickedUp() {
-        const report = reports.find(
-            item => String(item.id) === String(selectedReportId)
+        row.querySelector("button").addEventListener(
+            "click",
+            () => openWorkflow(report)
         );
 
-        if (
-            !report ||
-            reportStatus(report) !== "AFSPRAAK_BEVESTIGD"
-        ) {
-            showMessage(
-                "Er is nog geen bevestigde ophaalafspraak.",
-                "error"
-            );
-            return;
-        }
+        el.defectTable.appendChild(row);
+    });
+}
 
-        await performDefectAction(
-            "mark-picked-up",
-            "PUT",
-            null,
-            el.pickupButton,
-            "De ophaling werd geregistreerd."
-        );
+async function loadReports() {
+    const data = await api(DEFECT_URL);
+
+    reports = unwrapList(data);
+
+    updateDefectStatistics();
+    renderDefectTable();
+}
+
+function openWorkflow(report) {
+    selectedReportId = report.id;
+
+    const status = reportStatus(report);
+
+    el.modalPatient.textContent = reportPatient(report);
+    el.modalSerial.textContent = reportSerial(report);
+    el.modalDefectDate.textContent =
+        formatDate(reportDefectDate(report));
+
+    el.modalStatus.textContent = statusLabel(status);
+    el.modalStatus.className =
+        `status-badge ${statusClass(status)}`;
+
+    const canOffer = [
+        "NIEUW",
+        "IN_BEHANDELING",
+        "WACHT_OP_PATIENT"
+    ].includes(status);
+
+    const canPickup = status === "AFSPRAAK_BEVESTIGD";
+    const canComplete = status === "OPGEHAALD";
+
+    el.offerSection.hidden = !canOffer;
+
+    el.detailsSection.hidden = ![
+        "WACHT_OP_PATIENT",
+        "AFSPRAAK_BEVESTIGD",
+        "OPGEHAALD",
+        "AFGEHANDELD"
+    ].includes(status);
+
+    el.offerButton.hidden = !canOffer;
+    el.pickupButton.hidden = !canPickup;
+    el.completeButton.hidden = !canComplete;
+
+    const dates = report.beschikbareOphaaldata || [];
+
+    el.date1.value = dates[0] || "";
+    el.date2.value = dates[1] || "";
+    el.date3.value = dates[2] || "";
+
+    el.availableDates.textContent = dates.length
+        ? dates.map(formatDate).join(", ")
+        : "-";
+
+    el.chosenDate.textContent =
+        formatDate(report.gekozenOphaaldatum);
+
+    el.pickupPeriod.textContent =
+        report.ophaalperiode || "12:00–15:00";
+
+    el.pickedUpAt.textContent =
+        formatDateTime(report.opgehaaldOp);
+
+    if (status === "WACHT_OP_PATIENT") {
+        el.workflowDescription.textContent =
+            "De patiënt moet nog een ophaaldatum kiezen.";
+
+    } else if (status === "AFSPRAAK_BEVESTIGD") {
+        el.workflowDescription.textContent =
+            "De patiënt heeft een datum gekozen. Registreer de ophaling wanneer deze effectief heeft plaatsgevonden.";
+
+    } else if (status === "OPGEHAALD") {
+        el.workflowDescription.textContent =
+            "De ophaling is geregistreerd. Je kunt de melding nu afhandelen.";
+
+    } else {
+        el.workflowDescription.textContent =
+            "Beheer de ophaalafspraak voor deze defectmelding.";
     }
 
-    async function completeReport() {
-        const report = reports.find(
-            item => String(item.id) === String(selectedReportId)
+    el.workflowModal.hidden = false;
+}
+
+function closeWorkflowModal() {
+    el.workflowModal.hidden = true;
+    selectedReportId = null;
+}
+
+async function performDefectAction(
+    endpoint,
+    method,
+    body,
+    button,
+    successText
+) {
+    if (selectedReportId == null) return;
+
+    const originalText = button.textContent;
+
+    button.disabled = true;
+    button.textContent = "Bezig...";
+
+    try {
+        await api(
+            `${DEFECT_URL}/${encodeURIComponent(selectedReportId)}/${endpoint}`,
+            {
+                method,
+                ...(body
+                    ? { body: JSON.stringify(body) }
+                    : {})
+            }
         );
 
-        if (!report || reportStatus(report) !== "OPGEHAALD") {
-            showMessage(
-                "Registreer eerst de effectieve ophaling.",
-                "error"
-            );
-            return;
-        }
+        closeWorkflowModal();
 
-        await performDefectAction(
-            "complete",
-            "PUT",
-            null,
-            el.completeButton,
-            "De defectmelding werd afgehandeld."
+        await loadReports();
+
+        showMessage(successText);
+
+    } catch (error) {
+        showMessage(error.message, "error");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = originalText;
+    }
+}
+
+async function offerPickupDates() {
+    const dates = [
+        el.date1.value,
+        el.date2.value,
+        el.date3.value
+    ];
+
+    const uniqueDates = [
+        ...new Set(dates.filter(Boolean))
+    ].sort();
+
+    if (!uniqueDates.length) {
+        showMessage(
+            "Selecteer minstens één ophaaldatum.",
+            "error"
         );
+        return;
     }
 
-    // -------------------------
-    // EVENTS
-    // -------------------------
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
 
-    $("closeGeneralModal")?.addEventListener(
-        "click",
-        closeGeneralModal
-    );
+    const invalid = uniqueDates.some(value => {
+        const date = new Date(`${value}T00:00:00`);
 
-    $("cancelGeneralModal")?.addEventListener(
-        "click",
-        closeGeneralModal
-    );
-
-    el.closeAppointmentDetails?.addEventListener("click", closeAppointmentDetails);
-    el.closeAppointmentDetailsButton?.addEventListener("click", closeAppointmentDetails);
-    el.appointmentDetailsModal?.addEventListener("click", event => {
-        if (event.target === el.appointmentDetailsModal) closeAppointmentDetails();
+        return Number.isNaN(date.getTime()) ||
+            date < today;
     });
 
-    el.generalModal?.addEventListener("click", event => {
-        if (event.target === el.generalModal) {
+    if (invalid) {
+        showMessage(
+            "Kies alleen toekomstige ophaaldata.",
+            "error"
+        );
+        return;
+    }
+
+    await performDefectAction(
+        "pickup-options",
+        "POST",
+        { beschikbareOphaaldata: uniqueDates },
+        el.offerButton,
+        "De ophaaldata zijn voorgesteld."
+    );
+}
+
+async function markPickedUp() {
+    const report = reports.find(
+        item => String(item.id) === String(selectedReportId)
+    );
+
+    if (
+        !report ||
+        reportStatus(report) !== "AFSPRAAK_BEVESTIGD"
+    ) {
+        showMessage(
+            "Er is nog geen bevestigde ophaalafspraak.",
+            "error"
+        );
+        return;
+    }
+
+    await performDefectAction(
+        "mark-picked-up",
+        "PUT",
+        null,
+        el.pickupButton,
+        "De ophaling werd geregistreerd."
+    );
+}
+
+async function completeReport() {
+    const report = reports.find(
+        item => String(item.id) === String(selectedReportId)
+    );
+
+    if (!report || reportStatus(report) !== "OPGEHAALD") {
+        showMessage(
+            "Registreer eerst de effectieve ophaling.",
+            "error"
+        );
+        return;
+    }
+
+    await performDefectAction(
+        "complete",
+        "PUT",
+        null,
+        el.completeButton,
+        "De defectmelding werd afgehandeld."
+    );
+}
+
+// -------------------------
+// EVENTS
+// -------------------------
+
+$("closeGeneralModal")?.addEventListener(
+    "click",
+    closeGeneralModal
+);
+
+$("cancelGeneralModal")?.addEventListener(
+    "click",
+    closeGeneralModal
+);
+
+el.closeAppointmentDetails?.addEventListener("click", closeAppointmentDetails);
+el.closeAppointmentDetailsButton?.addEventListener("click", closeAppointmentDetails);
+el.appointmentDetailsModal?.addEventListener("click", event => {
+    if (event.target === el.appointmentDetailsModal) closeAppointmentDetails();
+});
+
+el.generalModal?.addEventListener("click", event => {
+    if (event.target === el.generalModal) {
+        closeGeneralModal();
+    }
+});
+
+el.generalForm?.addEventListener(
+    "submit",
+    saveGeneralAppointment
+);
+
+el.generalSearch?.addEventListener(
+    "input",
+    renderGeneralAppointments
+);
+
+el.generalFilter?.addEventListener(
+    "change",
+    renderGeneralAppointments
+);
+
+el.generalSort?.addEventListener("change", renderGeneralAppointments);
+
+el.generalTable?.addEventListener("click", event => {
+    const detailsButton = event.target.closest("[data-details]");
+    if (detailsButton) {
+        const item = generalAppointments.find(a => String(a.id) === detailsButton.dataset.details);
+        if (item) {
+            openAppointmentDetails(item);
+        }
+    }
+    const editButton = event.target.closest("[data-edit]");
+    const deleteButton = event.target.closest("[data-delete]");
+
+    if (editButton) {
+        const appointment = generalAppointments.find(
+            item => String(item.id) === editButton.dataset.edit
+        );
+
+        if (appointment && !isMaterialPickup(appointment)) {
+            openGeneralModal(appointment);
+        }
+    }
+
+    if (deleteButton) {
+        deleteGeneralAppointment(deleteButton.dataset.delete);
+    }
+});
+
+$("closeWorkflowModal")?.addEventListener(
+    "click",
+    closeWorkflowModal
+);
+
+$("cancelWorkflow")?.addEventListener(
+    "click",
+    closeWorkflowModal
+);
+
+el.workflowModal?.addEventListener("click", event => {
+    if (event.target === el.workflowModal) {
+        closeWorkflowModal();
+    }
+});
+
+el.defectSearch?.addEventListener(
+    "input",
+    renderDefectTable
+);
+
+el.defectFilter?.addEventListener(
+    "change",
+    renderDefectTable
+);
+
+el.offerButton?.addEventListener(
+    "click",
+    offerPickupDates
+);
+
+el.pickupButton?.addEventListener(
+    "click",
+    markPickedUp
+);
+
+el.completeButton?.addEventListener(
+    "click",
+    completeReport
+);
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        if (!el.generalModal.hidden) {
             closeGeneralModal();
         }
-    });
 
-    el.generalForm?.addEventListener(
-        "submit",
-        saveGeneralAppointment
-    );
-
-    el.generalSearch?.addEventListener(
-        "input",
-        renderGeneralAppointments
-    );
-
-    el.generalFilter?.addEventListener(
-        "change",
-        renderGeneralAppointments
-    );
-
-    el.generalSort?.addEventListener("change", renderGeneralAppointments);
-
-    el.generalTable?.addEventListener("click", event => {
-        const detailsButton = event.target.closest("[data-details]");
-        if (detailsButton) {
-            const item = generalAppointments.find(a => String(a.id) === detailsButton.dataset.details);
-            if (item) {
-                openAppointmentDetails(item);
-            }
-        }
-        const editButton = event.target.closest("[data-edit]");
-        const deleteButton = event.target.closest("[data-delete]");
-
-        if (editButton) {
-            const appointment = generalAppointments.find(
-                item => String(item.id) === editButton.dataset.edit
-            );
-
-            if (appointment && !isMaterialPickup(appointment)) {
-                openGeneralModal(appointment);
-            }
-        }
-
-        if (deleteButton) {
-            deleteGeneralAppointment(deleteButton.dataset.delete);
-        }
-    });
-
-    $("closeWorkflowModal")?.addEventListener(
-        "click",
-        closeWorkflowModal
-    );
-
-    $("cancelWorkflow")?.addEventListener(
-        "click",
-        closeWorkflowModal
-    );
-
-    el.workflowModal?.addEventListener("click", event => {
-        if (event.target === el.workflowModal) {
+        if (!el.workflowModal.hidden) {
             closeWorkflowModal();
         }
-    });
+    }
+});
 
-    el.defectSearch?.addEventListener(
-        "input",
-        renderDefectTable
-    );
+el.logout?.addEventListener("click", () => {
+    sessionStorage.clear();
+});
 
-    el.defectFilter?.addEventListener(
-        "change",
-        renderDefectTable
-    );
+// -------------------------
+// INITIALISATIE
+// -------------------------
 
-    el.offerButton?.addEventListener(
-        "click",
-        offerPickupDates
-    );
+async function initialize() {
+    try {
+        await loadPatients();
 
-    el.pickupButton?.addEventListener(
-        "click",
-        markPickedUp
-    );
+        await Promise.all([
+            loadGeneralAppointments(),
+            loadReports()
+        ]);
 
-    el.completeButton?.addEventListener(
-        "click",
-        completeReport
-    );
+    } catch (error) {
+        console.error(error);
 
-    document.addEventListener("keydown", event => {
-        if (event.key === "Escape") {
-            if (!el.generalModal.hidden) {
-                closeGeneralModal();
-            }
+        showMessage(error.message, "error");
 
-            if (!el.workflowModal.hidden) {
-                closeWorkflowModal();
-            }
-        }
-    });
-
-    el.logout?.addEventListener("click", () => {
-        sessionStorage.clear();
-    });
-
-    // -------------------------
-    // INITIALISATIE
-    // -------------------------
-
-    async function initialize() {
-        try {
-            await loadPatients();
-
-            await Promise.all([
-                loadGeneralAppointments(),
-                loadReports()
-            ]);
-
-        } catch (error) {
-            console.error(error);
-
-            showMessage(error.message, "error");
-
-            if (error.message.includes("sessie")) {
-                sessionStorage.clear();
-                window.location.href = "../../login.html";
-            }
+        if (error.message.includes("sessie")) {
+            sessionStorage.clear();
+            window.location.href = "../../login.html";
         }
     }
+}
 
-    initialize();
+initialize();
 });
 
 
@@ -2577,8 +2575,9 @@ document.addEventListener("DOMContentLoaded", () => {
         doc.setFontSize(10);
         doc.text(`Totaal aantal defecte sensoren: ${total}`, 14, 50);
 
+        // Alleen serienummer en oorzaak van defect opnemen.
+        // De patiëntnaam wordt bewust niet in de PDF weergegeven.
         const tableData = monthlyReports.map(report => [
-            getPatientName(report),
             getSerialNumber(report),
             getReason(report)
         ]);
@@ -2590,7 +2589,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         doc.autoTable({
             startY: 60,
-            head: [["Patiënt", "Serienummer", "Reden van defect"]],
+            head: [["Serienummer", "Oorzaak van defect"]],
             body: tableData,
             theme: "grid",
             styles: { fontSize: 9, cellPadding: 3, overflow: "linebreak" },
@@ -2661,4 +2660,5 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 });
+
 
