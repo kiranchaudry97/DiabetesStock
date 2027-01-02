@@ -1,5 +1,5 @@
-
 const API_BASE_URL = "http://localhost:8080/api";
+
 
 // ==========================================
 // PAGINA INITIALISEREN
@@ -141,17 +141,21 @@ function displayPatientStock(stockItems) {
     let reservoirQuantity = 0;
 
     stockItems.forEach(item => {
-        const materialName = (item.materialNaam || "").toLowerCase();
+
+        const materialName =
+            (item.materialNaam || "").trim().toLowerCase();
+
         const quantity = Number(item.aantal) || 0;
 
         if (materialName.includes("sensor")) {
-            sensorQuantity = quantity;
+            // Gewone en losse sensoren samen optellen.
+            sensorQuantity += quantity;
         }
         else if (materialName.includes("infusie")) {
-            infusionQuantity = quantity;
+            infusionQuantity += quantity;
         }
         else if (materialName.includes("reservoir")) {
-            reservoirQuantity = quantity;
+            reservoirQuantity += quantity;
         }
     });
 
