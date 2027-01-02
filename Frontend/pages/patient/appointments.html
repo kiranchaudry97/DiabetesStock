@@ -17,7 +17,6 @@
     <style>
         [hidden] { display: none !important; }
 
-        /* Poppins en transparante bovenbalk */
         html,
         body,
         button,
@@ -338,6 +337,7 @@
             }
         }
     </style>
+
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -425,13 +425,20 @@
         </div>
 
     </aside>
-    </aside>
 
     <main class="main-content">
 
         <header class="topbar">
             <div class="topbar-title">
-                <h1><span class="topbar-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 5 2 2 4-4"/></svg></span>Mijn afspraken en meldingen</h1>
+                <h1>
+                    <span class="topbar-page-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="16" rx="2"/>
+                            <path d="M16 3v4M8 3v4M3 10h18m-13 5 2 2 4-4"/>
+                        </svg>
+                    </span>
+                    Mijn afspraken en meldingen
+                </h1>
                 <p>Bekijk je geplande afspraken en ingediende defectmeldingen.</p>
             </div>
 
@@ -537,7 +544,7 @@
                     Via deze pagina kun je je geplande materiaalafspraken bekijken
                     en de status van je defectmeldingen opvolgen. Wanneer je
                     zorgverlener ophaaldata voorstelt, kun je hier zelf één datum kiezen.
-                    De vaste ophaalperiode is 12:00–16:00.
+                    De vaste ophaalperiode is 12:00–15:00.
                 </p>
             </section>
 
@@ -582,7 +589,7 @@
 
             <div class="pickup-modal-info">
                 <strong>Vaste ophaalperiode</strong><br>
-                12:00–16:00
+                12:00–15:00
             </div>
 
             <p class="pickup-modal-error" id="pickupModalError" hidden></p>
